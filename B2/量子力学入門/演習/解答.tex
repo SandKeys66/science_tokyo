@@ -1,0 +1,1140 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{量子力学入門演習解答}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+\section*{第1回　古典力学の限界}
+\subsection*{1.1}
+\begin{enumerate}
+\item[(1)] \(m^\alpha e^\beta\epsilon_0^\gamma\)が長さの次元を持つと仮定すると：
+\begin{align*}
+  \alpha-\gamma&=0,&
+  \beta+2\gamma&=0,&
+  -3\gamma&=1,&
+  \beta+4\gamma&=0。
+\end{align*}
+後二式は両立しないため、\(m,e,\epsilon_0\)のみから長さは作れない。
+\item[(2)] \(m^\alpha e^\beta\epsilon_0^\gamma h^\delta\)の次元を比較すると、長さの次元を持つ量は：
+\begin{align*}
+  \frac{\epsilon_0h^2}{me^2}。
+\end{align*}
+\item[(3)] Bohr半径は：
+\begin{align*}
+  a_0=\frac{4\pi\epsilon_0\hbar^2}{me^2}=\frac{\epsilon_0h^2}{\pi me^2}。
+\end{align*}
+したがって、次元解析の結果と無次元係数を除いて一致する。
+\end{enumerate}
+\subsection*{1.2}
+\begin{enumerate}
+\item[(1)] エネルギーを極小化する条件は：
+\begin{align*}
+  \bbn{E}{r_*}&=-\frac{\hbar^2}{mr_*^3}+\frac{e^2}{4\pi\epsilon_0r_*^2}=0。
+\end{align*}
+よって：
+\begin{align*}
+  r_*=\frac{4\pi\epsilon_0\hbar^2}{me^2}。
+\end{align*}
+\item[(2)] これはBohr半径\(a_0\)に一致する。
+\end{enumerate}
+\section*{第2回　Dirac記法入門}
+\subsection*{2.1}
+\begin{enumerate}
+\item[(1)] 内積の線形性より：
+\begin{align*}
+  f_\psi(\alpha_1\ket{\phi_1}+\alpha_2\ket{\phi_2})
+  =\alpha_1f_\psi(\ket{\phi_1})+\alpha_2f_\psi(\ket{\phi_2})。
+\end{align*}
+また、\(f_\psi=f_\chi\)ならば任意の\(\ket{\phi}\)に対して\(\braket{\psi|\phi}=\braket{\chi|\phi}\)であり、\(\ket{\phi}=\ket{\psi}-\ket{\chi}\)と取ることで\(\ket{\psi}=\ket{\chi}\)を得る。
+\item[(2)] 正規直交基底\(\{\ket{e_i}\}\)を用いて：
+\begin{align*}
+  \ket{\psi}=\sum_i f(\ket{e_i})^*\ket{e_i}
+\end{align*}
+と置けば、任意の\(\ket{\phi}\)に対して\(f(\ket{\phi})=\braket{\psi|\phi}\)が成り立つ。一意性は(1)による。
+\item[(3)] 対応\(\ket{\psi}\leftrightarrow f_\psi\)は一対一である。また：
+\begin{align*}
+  (\alpha f+\beta g)(\ket{\phi})=\alpha f(\ket{\phi})+\beta g(\ket{\phi})
+\end{align*}
+により、\(H^*\)は複素線形空間を成す。
+\end{enumerate}
+\subsection*{2.2}
+\begin{enumerate}
+\item[(1)] 対応するbraベクトルは：
+\begin{align*}
+  \alpha\ket{\psi}+\beta\ket{\phi}
+  \longleftrightarrow
+  \alpha^*\bra{\psi}+\beta^*\bra{\phi}。
+\end{align*}
+\item[(2)] 内積の性質は：
+\begin{align*}
+  \bra{\psi}(\alpha\ket{\phi}+\beta\ket{\chi})
+  &=\alpha\braket{\psi|\phi}+\beta\braket{\psi|\chi},\\
+  (\alpha\bra{\phi}+\beta\bra{\chi})\ket{\psi}
+  &=\alpha\braket{\phi|\psi}+\beta\braket{\chi|\psi},\\
+  \braket{\psi|\phi}^*&=\braket{\phi|\psi},\\
+  \braket{\psi|\psi}&\geq0,\qquad
+  \braket{\psi|\psi}=0\Longleftrightarrow\ket{\psi}=0。
+\end{align*}
+\end{enumerate}
+\subsection*{2.3}
+\begin{enumerate}
+\item[(1)] Hermite共役の定義より：
+\begin{align*}
+  \hat A^{\dagger\dagger}&=\hat A,\\
+  (\alpha\hat A+\beta\hat B)^\dagger&=\alpha^*\hat A^\dagger+\beta^*\hat B^\dagger,\\
+  (\hat A\hat B)^\dagger&=\hat B^\dagger\hat A^\dagger。
+\end{align*}
+\item[(2)] 対応するbraベクトルは：
+\begin{align*}
+  \hat A\ket{\psi}&\longleftrightarrow\bra{\psi}\hat A^\dagger,\\
+  \alpha\hat A\hat B\hat C\ket{\psi}+\beta\hat D\ket{\phi}
+  &\longleftrightarrow
+  \alpha^*\bra{\psi}\hat C^\dagger\hat B^\dagger\hat A^\dagger
+  +\beta^*\bra{\phi}\hat D^\dagger。
+\end{align*}
+\item[(3)] 結合則より：
+\begin{align*}
+  \bra{\psi}(\hat A\ket{\phi})=(\bra{\psi}\hat A)\ket{\phi}
+  =\bra{\psi}\hat A\ket{\phi}。
+\end{align*}
+同様に\(\bra{\psi}\hat A\hat B\ket{\phi}\)にも不定性はない。
+\item[(4)] Hermite共役の定義より：
+\begin{align*}
+  \mel{\phi}{\hat A}{\psi}^*=\mel{\psi}{\hat A^\dagger}{\phi}。
+\end{align*}
+\end{enumerate}
+\subsection*{2.4}
+\begin{enumerate}
+\item[(1)] 任意の\(\ket{\psi}\)に作用させると：
+\begin{align*}
+  \sum_{i=1}^{N}\ket{e_i}\braket{e_i|\psi}=\ket{\psi}。
+\end{align*}
+したがって：
+\begin{align*}
+  \hat 1=\sum_{i=1}^{N}\ket{e_i}\bra{e_i}。
+\end{align*}
+\item[(2)] 展開係数は：
+\begin{align*}
+  \psi_i=\braket{e_i|\psi}。
+\end{align*}
+\item[(3)] 各成分は：
+\begin{align*}
+  \phi_i^*&=\braket{\phi|e_i},&
+  \phi_i&=\braket{e_i|\phi},&
+  A_{ij}&=\mel{e_i}{\hat A}{e_j}。
+\end{align*}
+\item[(4)] 行列表示は：
+\begin{align*}
+  \mel{\phi}{\hat A}{\psi}
+  =
+  \begin{bmatrix}\phi_1^*&\cdots&\phi_N^*\end{bmatrix}
+  \begin{bmatrix}
+    A_{11}&\cdots&A_{1N}\\
+    \vdots&\ddots&\vdots\\
+    A_{N1}&\cdots&A_{NN}
+  \end{bmatrix}
+  \begin{bmatrix}\psi_1\\ \vdots\\ \psi_N\end{bmatrix}。
+\end{align*}
+\end{enumerate}
+\subsection*{2.5}
+\begin{enumerate}
+\item[(1)] 任意の\(\ket{\psi}\)に作用させることで：
+\begin{align*}
+  \hat 1=\int_{-\infty}^{\infty}\dd{\lambda}\ket{\lambda}\bra{\lambda}。
+\end{align*}
+\item[(2)] 成分は：
+\begin{align*}
+  \psi(\lambda)=\braket{\lambda|\psi}。
+\end{align*}
+\item[(3)] 内積は：
+\begin{align*}
+  \braket{\phi|\psi}
+  =\int_{-\infty}^{\infty}\dd{\lambda}\,\phi(\lambda)^*\psi(\lambda)。
+\end{align*}
+\item[(4)] \(\hat A_1\)については：
+\begin{align*}
+  \mel{\phi}{\hat A_1}{\psi}
+  =\int\dd{\lambda}\,\phi^*\lambda\psi
+  =\mel{\hat A_1\phi}{\psi}
+\end{align*}
+よりHermite演算子である。一方、部分積分により：
+\begin{align*}
+  \int\dd{\lambda}\,\phi^*\bbn{\psi}{\lambda}
+  =-\int\dd{\lambda}\,\bbn{\phi^*}{\lambda}\psi
+\end{align*}
+であるため、\(\hat A_2^\dagger=-\hat A_2\)であり、\(\hat A_2\)はHermite演算子ではない。
+\end{enumerate}
+\section*{第3回　固有値問題と測定と射影}
+\subsection*{3.1}
+\begin{enumerate}
+\item[(1)] 対応するbraベクトルの式は：
+\begin{align*}
+  \bra{\lambda}\hat L^\dagger=\lambda^*\bra{\lambda}。
+\end{align*}
+\item[(2)] 成分表示では右固有値は\(\det(L-\lambda I)=0\)、左固有値は\(\det(L^{\mathrm T}-\sigma I)=0\)を満たす。行列式は転置で不変であるため、両者の集合は等しい。
+\end{enumerate}
+\subsection*{3.2}
+\begin{enumerate}
+\item[(1)] \(\hat L=\hat L^\dagger\)より、固有ketと固有braは対応する。また：
+\begin{align*}
+  (\lambda_j-\lambda_i^*)\braket{\lambda_i|\lambda_j}=0
+\end{align*}
+であり、固有値は実数であるから異なる固有値の固有状態は直交する。縮退部分空間ではGram--Schmidtの直交化法を用いればよい。
+\item[(2)] 完全性と固有値方程式より：
+\begin{align*}
+  \hat L&=\sum_{i\in\mathbb N}a_i\ket{a_i}\bra{a_i}
+  +\int_{\lambda\in\mathbb R}\dd{\lambda}\,\lambda\ket{\lambda}\bra{\lambda},\\
+  \hat 1&=\sum_{i\in\mathbb N}\ket{a_i}\bra{a_i}
+  +\int_{\lambda\in\mathbb R}\dd{\lambda}\,\ket{\lambda}\bra{\lambda}。
+\end{align*}
+\end{enumerate}
+\subsection*{3.3}
+\begin{enumerate}
+\item[(1)] \(\hat U\ket{\psi_k}=u_k\ket{\psi_k}\)とすると、ノルム保存より\(|u_k|=1\)である。したがって：
+\begin{align*}
+  u_k=e^{i\theta_k},\qquad \theta_k\in\mathbb R。
+\end{align*}
+\item[(2)] 冪級数の積および項別微分により：
+\begin{align*}
+  \hat U(a)\hat U^\dagger(a)&=\hat 1,\\
+  \hat U(a)\hat U(a')&=\hat U(a+a'),\\
+  \bbn{\hat U(a)}{a}&=i\hat A\hat U(a)=i\hat U(a)\hat A。
+\end{align*}
+\item[(3)] 完全性より：
+\begin{align*}
+  \hat U^\dagger\hat U
+  =\sum_i\ket{f_i}\bra{f_i}
+  =\hat 1,\qquad
+  \hat U\hat U^\dagger
+  =\sum_i\ket{e_i}\bra{e_i}
+  =\hat 1。
+\end{align*}
+\item[(4)] \(\hat F=\sum_i f_i\ket{f_i}\bra{f_i}\)より：
+\begin{align*}
+  \hat U\hat F\hat U^\dagger=\sum_i f_i\ket{e_i}\bra{e_i}。
+\end{align*}
+\end{enumerate}
+\subsection*{3.4}
+\begin{enumerate}
+\item[(1)] 同時固有基底が存在すれば交換子はゼロである。逆に\([\hat X,\hat Y]=0\)ならば、\(\hat X\)の各固有空間は\(\hat Y\)で不変であり、その内部で\(\hat Y\)を対角化できるため、同時固有基底が存在する。
+\item[(2)] 同時固有基底\(\{\ket{n}\}\)を用いると：
+\begin{align*}
+  \hat X=\sum_nx_n\ket{n}\bra{n},\qquad
+  \hat Y=\sum_ny_n\ket{n}\bra{n}。
+\end{align*}
+\item[(3)] 直接展開することで：
+\begin{align*}
+  [\hat X,\hat Y]^\dagger&=-[\hat X^\dagger,\hat Y^\dagger],\\
+  [\hat X,\hat Y\hat Z]&=[\hat X,\hat Y]\hat Z+\hat Y[\hat X,\hat Z],\\
+  [\hat X\hat Y,\hat Z]&=[\hat X,\hat Z]\hat Y+\hat X[\hat Y,\hat Z],\\
+  [\hat X,[\hat Y,\hat Z]]+[\hat Y,[\hat Z,\hat X]]+[\hat Z,[\hat X,\hat Y]]&=0。
+\end{align*}
+\end{enumerate}
+\subsection*{3.5}
+\begin{enumerate}
+\item[(1)] Bornの確率規則に代入すると：
+\begin{align*}
+  \frac{|\braket{n|\lambda\psi}|^2}{\braket{\lambda\psi|\lambda\psi}}
+  =\frac{|\lambda|^2|\braket{n|\psi}|^2}{|\lambda|^2\braket{\psi|\psi}}
+  =\frac{|\braket{n|\psi}|^2}{\braket{\psi|\psi}}。
+\end{align*}
+\item[(2)] スペクトル分解を用いると：
+\begin{align*}
+  \langle\hat X\rangle_\psi
+  =\sum_nx_n|\braket{n|\psi}|^2
+  =\mel{\psi}{\hat X}{\psi}。
+\end{align*}
+\end{enumerate}
+\subsection*{3.6}
+\begin{enumerate}
+\item[(1)] 定義より：
+\begin{align*}
+  \langle\Delta\hat X\rangle_\psi&=0,\\
+  \langle(\Delta\hat X)^2\rangle_\psi
+  &=\mel{\psi}{\hat X^2}{\psi}-\mel{\psi}{\hat X}{\psi}^2。
+\end{align*}
+\item[(2)] 分散がゼロならば：
+\begin{align*}
+  \norm{\Delta\hat X\ket{\psi}}^2=0
+\end{align*}
+であるから、\(\hat X\ket{\psi}=\langle\hat X\rangle_\psi\ket{\psi}\)である。
+\item[(3)] 同時固有状態\(\ket{x,y}\)を取れば、\(\hat X\)と\(\hat Y\)の分散はいずれもゼロになる。
+\end{enumerate}
+\section*{第4回　位置座標演算子と運動量演算子}
+\subsection*{4.1}
+\begin{enumerate}
+\item[(1)] ノルムの非負性より：
+\begin{align*}
+  0&\leq\norm{(\Delta\hat X-i\lambda\Delta\hat Y)\ket{\psi}}^2\\
+  &=(\Delta X)_\psi^2+\lambda^2(\Delta Y)_\psi^2
+  -\lambda\mel{\psi}{\hat Z}{\psi}。
+\end{align*}
+この二次式の判別式が非正であることから：
+\begin{align*}
+  (\Delta X)_\psi(\Delta Y)_\psi
+  \geq\frac{|\mel{\psi}{\hat Z}{\psi}|}{2}。
+\end{align*}
+\item[(2)] \([\hat X,\hat Y]=ik\)ならば：
+\begin{align*}
+  (\Delta X)_\psi(\Delta Y)_\psi\geq\frac{|k|}{2}。
+\end{align*}
+\(\hat Z\)が演算子ならば下限は状態\(\ket{\psi}\)に依存する。
+\end{enumerate}
+\subsection*{4.2}
+\begin{enumerate}
+\item[(1)] 測定確率は：
+\begin{align*}
+  p_+=|c_+|^2,\qquad p_-=|c_-|^2。
+\end{align*}
+\item[(2)] 量子的期待値は：
+\begin{align*}
+  \langle\hat A\rangle_\psi
+  &=|c_+|^2\mel{+}{\hat A}{+}+|c_-|^2\mel{-}{\hat A}{-}\\
+  &\quad+c_+^*c_-\mel{+}{\hat A}{-}+c_-^*c_+\mel{-}{\hat A}{+}。
+\end{align*}
+古典的混合では最後の干渉項が存在しない。
+\item[(3)] \(\hat\sigma_z\)については：
+\begin{align*}
+  \langle\hat\sigma_z\rangle_\psi
+  =\langle\hat\sigma_z\rangle_{\mathrm{classical}}
+  =|c_+|^2-|c_-|^2。
+\end{align*}
+一方、\(\hat\sigma_x\)については：
+\begin{align*}
+  \langle\hat\sigma_x\rangle_\psi
+  =c_+^*c_-+c_-^*c_+,\qquad
+  \langle\hat\sigma_x\rangle_{\mathrm{classical}}=0。
+\end{align*}
+\end{enumerate}
+\subsection*{4.3}
+\begin{enumerate}
+\item[(1)] 正準交換関係の行列要素を取ると：
+\begin{align*}
+  \mel{x}{[\hat x,\hat p]}{x'}
+  &=(x-x')\mel{x}{\hat p}{x'}=i\hbar\delta(x-x')。
+\end{align*}
+したがって：
+\begin{align*}
+  \mel{x}{\hat p}{x'}=-i\hbar\delta'(x-x'),\qquad
+  \mel{p}{\hat x}{p'}=i\hbar\delta'(p-p')。
+\end{align*}
+\item[(2)] 固有値方程式から：
+\begin{align*}
+  -i\hbar\hb{}{x}\braket{x|p}=p\braket{x|p}。
+\end{align*}
+規格化条件を課すと：
+\begin{align*}
+  \braket{x|p}=e^{i\theta}\frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}。
+\end{align*}
+\end{enumerate}
+\subsection*{4.4}
+\begin{enumerate}
+\item[(1)] 恒等演算子を挿入すると：
+\begin{align*}
+  \psi(x)&=\int_{-\infty}^{\infty}\frac{\dd{p}}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}\widetilde\psi(p),\\
+  \widetilde\psi(p)&=\int_{-\infty}^{\infty}\frac{\dd{x}}{\sqrt{2\pi\hbar}}e^{-ipx/\hbar}\psi(x)。
+\end{align*}
+\item[(2)] 各演算子の成分表示は：
+\begin{align*}
+  \mel{x}{\hat x}{\psi}&=x\psi(x),&
+  \mel{x}{\hat p}{\psi}&=-i\hbar\hb{\psi(x)}{x},\\
+  \mel{p}{\hat x}{\psi}&=i\hbar\hb{\widetilde\psi(p)}{p},&
+  \mel{p}{\hat p}{\psi}&=p\widetilde\psi(p)。
+\end{align*}
+\end{enumerate}
+\subsection*{4.5}
+\begin{enumerate}
+\item[(1)] 確率密度は：
+\begin{align*}
+  |\psi(x)|^2=\frac{1}{\sqrt{2\pi\sigma^2}}e^{-x^2/(2\sigma^2)},\qquad
+  \int_{-\infty}^{\infty}\dd{x}\,|\psi(x)|^2=1。
+\end{align*}
+\item[(2)] Fourier変換により：
+\begin{align*}
+  \widetilde\psi(p)
+  =\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}
+  e^{-\sigma^2p^2/\hbar^2}。
+\end{align*}
+\item[(3)] \(\langle\hat x\rangle=0\)、\(\langle\hat x^2\rangle=\sigma^2\)より：
+\begin{align*}
+  \Delta x=\sigma。
+\end{align*}
+\item[(4)] \(\langle\hat p\rangle=0\)、\(\langle\hat p^2\rangle=\hbar^2/(4\sigma^2)\)より：
+\begin{align*}
+  \Delta p=\frac{\hbar}{2\sigma},\qquad
+  \Delta x\Delta p=\frac{\hbar}{2}。
+\end{align*}
+\end{enumerate}
+\subsection*{4.6}
+\begin{enumerate}
+\item[(1)] 積状態は：
+\begin{align*}
+  \ket{\chi}
+  =ac\ket{++}+ad\ket{+-}+bc\ket{-+}+bd\ket{--}。
+\end{align*}
+したがって：
+\begin{align*}
+  \begin{bmatrix}a\\b\end{bmatrix}\otimes
+  \begin{bmatrix}c\\d\end{bmatrix}
+  =
+  \begin{bmatrix}ac\\ad\\bc\\bd\end{bmatrix}。
+\end{align*}
+\item[(2)] 成分表示は：
+\begin{align*}
+  \hat\sigma_{x;1}
+  &=
+  \begin{bmatrix}
+    0&0&1&0\\
+    0&0&0&1\\
+    1&0&0&0\\
+    0&1&0&0
+  \end{bmatrix},&
+  \hat\sigma_{x;2}
+  &=
+  \begin{bmatrix}
+    0&1&0&0\\
+    1&0&0&0\\
+    0&0&0&1\\
+    0&0&1&0
+  \end{bmatrix}。
+\end{align*}
+\end{enumerate}
+\subsection*{4.7}
+\begin{enumerate}
+\item[(1)] 積状態における系1の期待値は：
+\begin{align*}
+  \mel{\chi}{\hat X_1\otimes\hat 1_2}{\chi}
+  =\mel{\psi}{\hat X_1}{\psi}_1\braket{\phi|\phi}_2。
+\end{align*}
+したがって、規格化された状態では系2に依存しない。
+\item[(2)] 測定値が\(+1\)ならば：
+\begin{align*}
+  \ket{B}\longrightarrow\ket{++}。
+\end{align*}
+測定値が\(-1\)ならば：
+\begin{align*}
+  \ket{B}\longrightarrow\ket{--}。
+\end{align*}
+いずれの確率も\(1/2\)である。
+\end{enumerate}
+\subsection*{4.8}
+\begin{enumerate}
+\item[(1)] 操作後の状態は：
+\begin{align*}
+  \hat H_1\hat C_{12}\ket{\Psi}
+  =\frac{1}{2}\bigl[
+  &\ket{++}_{12}(a\ket{-}_3+b\ket{+}_3)
+  +\ket{+-}_{12}(a\ket{+}_3+b\ket{-}_3)\\
+  &+\ket{-+}_{12}(a\ket{-}_3-b\ket{+}_3)
+  +\ket{--}_{12}(-a\ket{+}_3+b\ket{-}_3)
+  \bigr]。
+\end{align*}
+\item[(2)] \(\ket{+}_1\ket{+}_2\)を観測した場合、系3の状態は：
+\begin{align*}
+  \frac{1}{2}\left(a\ket{-}_3+b\ket{+}_3\right)。
+\end{align*}
+\end{enumerate}
+\section*{第5回　Schrödinger方程式と自由粒子の運動}
+\subsection*{5.1}
+\begin{enumerate}
+\item[(1)] 位置座標表示および運動量表示では：
+\begin{align*}
+  i\hbar\hb{\psi(t,x)}{t}
+  &=\left[-\frac{\hbar^2}{2m}\nhb{2}{}{x}+V(x)\right]\psi(t,x),\\
+  i\hbar\hb{\widetilde\psi(t,p)}{t}
+  &=\frac{p^2}{2m}\widetilde\psi(t,p)
+  +\frac{1}{\sqrt{2\pi\hbar}}\int\dd{x}\,e^{-ipx/\hbar}V(x)\psi(t,x)。
+\end{align*}
+\item[(2)] 初期状態が\(\ket{E_n}\)ならば：
+\begin{align*}
+  \ket{\psi(t)}=e^{-iE_nt/\hbar}\ket{E_n}。
+\end{align*}
+\item[(3)] \(\ket{\psi(0)}=\sum_nc_n\ket{E_n}\)と展開すると：
+\begin{align*}
+  \ket{\psi(t)}=\sum_nc_ne^{-iE_nt/\hbar}\ket{E_n},\qquad
+  c_n=\braket{E_n|\psi(0)}。
+\end{align*}
+\item[(4)] 固有状態では：
+\begin{align*}
+  |\psi(t,x)|^2=|e^{-iE_nt/\hbar}\psi_n(x)|^2=|\psi_n(x)|^2。
+\end{align*}
+\end{enumerate}
+\subsection*{5.2}
+\begin{enumerate}
+\item[(1)] 時間発展は：
+\begin{align*}
+  \ket{\psi(t)}=\hat U(t)\ket{\psi(0)},\qquad
+  \hat U(t)=e^{-i\hat Ht/\hbar}。
+\end{align*}
+\item[(2)] ユニタリー性より：
+\begin{align*}
+  \braket{\psi(t)|\psi(t)}
+  =\mel{\psi(0)}{\hat U^\dagger(t)\hat U(t)}{\psi(0)}
+  =\braket{\psi(0)|\psi(0)}。
+\end{align*}
+\item[(3)] Heisenberg描像では：
+\begin{align*}
+  \bbn{}{t}\ket{\psi}_{\mathrm H}&=0,\\
+  \bbn{\hat A_{\mathrm H}}{t}
+  &=\frac{i}{\hbar}[\hat H,\hat A_{\mathrm H}]。
+\end{align*}
+\item[(4)] 期待値は：
+\begin{align*}
+  \mel{\psi(t)}{\hat A_{\mathrm S}}{\psi(t)}_{\mathrm S}
+  =\mel{\psi}{\hat A_{\mathrm H}(t)}{\psi}_{\mathrm H}。
+\end{align*}
+\end{enumerate}
+\subsection*{5.3}
+\begin{enumerate}
+\item[(1)] \([\hat A_{\mathrm S},\hat H]=0\)ならば：
+\begin{align*}
+  \bbn{\hat A_{\mathrm H}}{t}=0。
+\end{align*}
+\item[(2)] Heisenberg方程式より：
+\begin{align*}
+  \bbn{\hat x(t)}{t}=\frac{\hat p(t)}{m},\qquad
+  \bbn{\hat p(t)}{t}=-V'(\hat x(t))。
+\end{align*}
+\item[(3)] 調和振動子では：
+\begin{align*}
+  \hat x(t)&=\hat x(0)\cos(\omega t)+\frac{\hat p(0)}{m\omega}\sin(\omega t),\\
+  \hat p(t)&=\hat p(0)\cos(\omega t)-m\omega\hat x(0)\sin(\omega t)。
+\end{align*}
+\item[(4)] 交換子は：
+\begin{align*}
+  [\hat x(t),\hat p(t')]=i\hbar\cos\!\left(\omega(t-t')\right)。
+\end{align*}
+\end{enumerate}
+\subsection*{5.4}
+\begin{enumerate}
+\item[(1)] Schrödinger方程式とその複素共役の差を取ると：
+\begin{align*}
+  \hb{\rho}{t}+\hb{j}{x}=0,\qquad
+  j=\frac{\hbar}{2mi}\left(\psi^*\hb{\psi}{x}-\psi\hb{\psi^*}{x}\right)。
+\end{align*}
+\item[(2)] 部分積分により：
+\begin{align*}
+  \int_{-\infty}^{\infty}\dd{x}\,mj
+  =\int_{-\infty}^{\infty}\dd{x}\,\psi^*(-i\hbar\partial_x)\psi
+  =\langle\hat p\rangle。
+\end{align*}
+\item[(3)] \(\psi=\sqrt{\rho}\,e^{i\phi}\)を代入すると：
+\begin{align*}
+  j=\frac{\hbar}{m}\rho\hb{\phi}{x}。
+\end{align*}
+\end{enumerate}
+\subsection*{5.5}
+\begin{enumerate}
+\item[(1)] 初期状態では：
+\begin{align*}
+  \rho(0,x)&=\frac{1}{\sqrt{2\pi\sigma^2}}e^{-x^2/(2\sigma^2)},\\
+  j(0,x)&=\frac{p_0}{m}\rho(0,x)。
+\end{align*}
+\item[(2)] Fourier係数は：
+\begin{align*}
+  f(p)=\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}
+  \exp\left[-\frac{\sigma^2(p-p_0)^2}{\hbar^2}\right]。
+\end{align*}
+\item[(3)] 波束は：
+\begin{align*}
+  \psi(t,x)
+  =Ne^{-iE_{p_0}t/\hbar}e^{ip_0x/\hbar}
+  \frac{\sigma}{\sigma(t)}
+  \exp\left[-\frac{(x-p_0t/m)^2}{4\sigma(t)^2}\right],
+  \qquad
+  \sigma(t)^2=\sigma^2+\frac{i\hbar t}{2m}。
+\end{align*}
+\end{enumerate}
+\subsection*{5.6}
+\begin{enumerate}
+\item[(1)] 確率密度は：
+\begin{align*}
+  |\psi(t,x)|^2
+  &=\frac{1}{\sqrt{2\pi\overline{\sigma}(t)^2}}
+  \exp\left[-\frac{(x-p_0t/m)^2}{2\overline{\sigma}(t)^2}\right],\\
+  \overline{\sigma}(t)
+  &=\sigma\sqrt{1+\left(\frac{\hbar t}{2m\sigma^2}\right)^2}。
+\end{align*}
+\item[(2)] 波束の中心は\(p_0t/m\)で移動し、幅は\(\overline{\sigma}(t)\)に従って増大する。
+\item[(3)] 広がりの比は：
+\begin{align*}
+  \frac{\overline{\sigma}(t)}{\overline{\sigma}(0)}
+  =\sqrt{1+\left(\frac{\hbar t}{2m\sigma^2}\right)^2}。
+\end{align*}
+したがって、電子では約\(1.9\times10^{18}\)、人間では約\(1\)である。
+\end{enumerate}
+\subsection*{5.7}
+\begin{enumerate}
+\item[(1)] 並進変換の合成則より：
+\begin{align*}
+  \hat U(0)=\hat 1,\qquad
+  \hat U(a)\hat U(a')=\hat U(a+a'),\qquad
+  \hat U(a)^{-1}=\hat U(-a)。
+\end{align*}
+\item[(2)] 微小展開とユニタリー性より：
+\begin{align*}
+  \hat U(a)=\hat 1-\frac{i}{\hbar}a\hat P+O(a^2),\qquad
+  \hat P^\dagger=\hat P。
+\end{align*}
+\item[(3)] 微小展開を代入すると：
+\begin{align*}
+  [\hat x,\hat P]=i\hbar,\qquad
+  [\hat p,\hat P]=0。
+\end{align*}
+\item[(4)] 既約な正準交換関係を仮定すれば：
+\begin{align*}
+  \hat P=\hat p+C\hat 1。
+\end{align*}
+定数をゼロに取る規約では\(\hat P=\hat p\)である。
+\item[(5)] 有限並進は：
+\begin{align*}
+  \hat U(a)=e^{-ia\hat p/\hbar},\qquad
+  \hat U(a)\ket{x}=\ket{x+a}。
+\end{align*}
+\end{enumerate}
+\section*{第6回　箱型ポテンシャル}
+\subsection*{6.1}
+\begin{enumerate}
+\item[(1)] 任意の時間非依存観測可能量の期待値が一定ならば、特に全射影演算子の期待値が一定であるため、状態は位相因子を除いて一定である。したがってエネルギー固有状態である。逆は：
+\begin{align*}
+  \ket{\Psi(t)}=e^{-iEt/\hbar}\ket{E}
+\end{align*}
+より直ちに成り立つ。
+\item[(2)] 時間に依存しないSchrödinger方程式は：
+\begin{align*}
+  \left[-\frac{\hbar^2}{2m}\nbbn{2}{}{x}+V(x)\right]\psi_E(x)
+  =E\psi_E(x)。
+\end{align*}
+\end{enumerate}
+\subsection*{6.2}
+\begin{enumerate}
+\item[(1)] 同一固有値を持つ二解のWronskianは：
+\begin{align*}
+  \bbn{W}{x}=0。
+\end{align*}
+束縛条件より\(W=0\)であり、二解は線形従属である。したがって縮退はない。
+\item[(2)] 実ポテンシャルでは\(\psi_E^*\)も同じ固有値の解である。非縮退性より位相を選んで\(\psi_E\)を実関数にできる。このとき確率流束はゼロである。
+\item[(3)] \(V(x)=V(-x)\)ならば\(\psi_E(-x)\)も同じ固有値の解である。非縮退性より：
+\begin{align*}
+  \psi_E(-x)=\pm\psi_E(x)。
+\end{align*}
+\end{enumerate}
+\subsection*{6.3}
+\begin{enumerate}
+\item[(1)] 有限な不連続ポテンシャルでは：
+\begin{align*}
+  \psi_E(a-0)=\psi_E(a+0),\qquad
+  \psi_E'(a-0)=\psi_E'(a+0)。
+\end{align*}
+\item[(2)] \(-L\leq x\leq L\)で：
+\begin{align*}
+  E_n&=\frac{\hbar^2\pi^2n^2}{8mL^2},\\
+  \psi_n(x)&=
+  \begin{cases}
+    \displaystyle\frac{1}{\sqrt L}\cos\left(\frac{n\pi x}{2L}\right),&n\text{が奇数},\\
+    \displaystyle\frac{1}{\sqrt L}\sin\left(\frac{n\pi x}{2L}\right),&n\text{が偶数},
+  \end{cases}
+\end{align*}
+であり、外部では\(\psi_n=0\)である。
+\item[(3)] \(k=\sqrt{2m(E+V_0)}/\hbar\)、\(\kappa=\sqrt{-2mE}/\hbar\)と置くと：
+\begin{align*}
+  \psi(x)=
+  \begin{cases}
+    0,&x<0,\\
+    A\sin(kx),&0\leq x\leq L,\\
+    Be^{-\kappa(x-L)},&x>L。
+  \end{cases}
+\end{align*}
+境界条件から固有値方程式は：
+\begin{align*}
+  k\cot(kL)=-\kappa。
+\end{align*}
+\item[(4)] 無次元化すると：
+\begin{align*}
+  \xi\cot\xi=-\eta,\qquad
+  \xi^2+\eta^2=\frac{2mV_0L^2}{\hbar^2}。
+\end{align*}
+少なくとも一つの束縛状態が存在する条件は：
+\begin{align*}
+  \frac{2mV_0L^2}{\hbar^2}>\frac{\pi^2}{4}。
+\end{align*}
+\end{enumerate}
+\subsection*{6.4}
+\begin{enumerate}
+\item[(1)] 漸近形を：
+\begin{align*}
+  \psi(x)&=Ae^{ikx}+Be^{-ikx}\quad(x\ll0),\\
+  \psi(x)&=Ce^{ikx}\quad(x\gg0)
+\end{align*}
+とすると：
+\begin{align*}
+  P_t=\frac{|C|^2}{|A|^2},\qquad
+  P_r=\frac{|B|^2}{|A|^2}。
+\end{align*}
+\item[(2)] 確率流束の保存より：
+\begin{align*}
+  P_t+P_r=1。
+\end{align*}
+\item[(3)] 右側の波数を\(q=\sqrt{2m(E-V_0)}/\hbar\)とすると：
+\begin{align*}
+  P_t=\frac{q}{k}\frac{|C|^2}{|A|^2},\qquad
+  P_r=\frac{|B|^2}{|A|^2},\qquad
+  P_t+P_r=1。
+\end{align*}
+\end{enumerate}
+\subsection*{6.5}
+\(k=\sqrt{2mE}/\hbar\)と置く。
+\begin{enumerate}
+\item[(1)] \(E>V_0\)で\(q=\sqrt{2m(E-V_0)}/\hbar\)とすると：
+\begin{align*}
+  P_t=\left[1+\frac{V_0^2}{4E(E-V_0)}\sin^2(2qL)\right]^{-1}。
+\end{align*}
+\item[(2)] \(0<E<V_0\)で\(\kappa=\sqrt{2m(V_0-E)}/\hbar\)とすると：
+\begin{align*}
+  P_t=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(2\kappa L)\right]^{-1}。
+\end{align*}
+\item[(3)] \(E=V_0\)では：
+\begin{align*}
+  P_t=\left(1+\frac{2mV_0L^2}{\hbar^2}\right)^{-1}。
+\end{align*}
+\item[(4)] 各漸近形は：
+\begin{align*}
+  \text{(i)}\quad
+  P_t&\simeq\frac{16E}{V_0}\exp\left(-\frac{4L\sqrt{2mV_0}}{\hbar}\right),\\
+  \text{(ii)}\quad
+  P_t&\simeq1-\frac{4mV_0^2L^2}{\hbar^2E}。
+\end{align*}
+\end{enumerate}
+\subsection*{6.6}
+\(\alpha=mg/(\hbar^2k)\)と置く。
+\begin{enumerate}
+\item[(1)] 境界条件：
+\begin{align*}
+  \psi(0+)&=\psi(0-),\\
+  \psi'(0+)-\psi'(0-)&=\frac{2mg}{\hbar^2}\psi(0)
+\end{align*}
+から：
+\begin{align*}
+  t=\frac{1}{1+i\alpha},\qquad
+  r=\frac{-i\alpha}{1+i\alpha}。
+\end{align*}
+したがって：
+\begin{align*}
+  P_t=\frac{1}{1+\alpha^2},\qquad
+  P_r=\frac{\alpha^2}{1+\alpha^2}。
+\end{align*}
+\item[(2)] \(r/t=-i\alpha\)より：
+\begin{align*}
+  \theta_1-\theta_2=\pm\frac{\pi}{2}\pmod{2\pi},\qquad
+  P_t=\cos^2(\theta_1-\arg(-i\alpha))。
+\end{align*}
+\end{enumerate}
+\subsection*{6.7}
+\begin{enumerate}
+\item[(1)] 式(6.7.3)に\(-\kappa^2+\nbbn{2}{}{x}\)を作用させ、Green関数の定義式を用いれば式(6.7.2)を得る。
+\item[(2)] 境界条件と微分の跳びから：
+\begin{align*}
+  G_\kappa(x,y)=-\frac{1}{2\kappa}e^{-\kappa|x-y|}。
+\end{align*}
+\item[(3)] \(x=0\)と置くと：
+\begin{align*}
+  1=-\frac{mg}{\hbar^2\kappa}。
+\end{align*}
+問題文の\(V(x)=-g\delta(x)\)、\(g>0\)に対して：
+\begin{align*}
+  \kappa=\frac{mg}{\hbar^2},\qquad
+  E=-\frac{mg^2}{2\hbar^2}。
+\end{align*}
+\end{enumerate}
+\subsection*{6.8}
+\begin{enumerate}
+\item[(1)] 重ね合わせより：
+\begin{align*}
+  \begin{bmatrix}b_1\\a_2\end{bmatrix}
+  =
+  \begin{bmatrix}r&t'\\t&r'\end{bmatrix}
+  \begin{bmatrix}a_1\\b_2\end{bmatrix}。
+\end{align*}
+\item[(2)] 入射流束と散乱後の流束の保存より：
+\begin{align*}
+  S^\dagger S=SS^\dagger=I。
+\end{align*}
+\item[(3)] \(S^\dagger=S^{-1}\)の成分比較から：
+\begin{align*}
+  |t|=|t'|,\qquad |r|=|r'|。
+\end{align*}
+\end{enumerate}
+\section*{第7回　調和振動子}
+\subsection*{7.1}
+\begin{enumerate}
+\item[(1)] \(Q=\sqrt{m\omega/\hbar}\,x\)を代入すると：
+\begin{align*}
+  \left[-\nbbn{2}{}{Q}+Q^2\right]\phi(Q)=\mathcal E\phi(Q),\qquad
+  \mathcal E=\frac{2E}{\hbar\omega}。
+\end{align*}
+\item[(2)] Hermite多項式の微分方程式を用いると：
+\begin{align*}
+  -\nbbn{2}{P_n}{z}+z^2P_n=(2n+1)P_n。
+\end{align*}
+\item[(3)] 固有値と規格化された波動関数は：
+\begin{align*}
+  E_n&=\hbar\omega\left(n+\frac12\right),\\
+  \psi_n(x)
+  &=\frac{1}{\sqrt{2^nn!}}
+  \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+  e^{-m\omega x^2/(2\hbar)}
+  H_n\left(\sqrt{\frac{m\omega}{\hbar}}x\right)。
+\end{align*}
+\end{enumerate}
+\subsection*{7.2}
+\begin{enumerate}
+\item[(1)] 交換子の積の公式と数学的帰納法により：
+\begin{align*}
+  [\hat a,(\hat a^\dagger)^n]&=n(\hat a^\dagger)^{n-1},\\
+  [\hat a^\dagger\hat a,(\hat a^\dagger)^n]&=n(\hat a^\dagger)^n,\\
+  [\hat a^\dagger\hat a,\hat a^n]&=-n\hat a^n。
+\end{align*}
+\item[(2)] \(\hat N=\hat a^\dagger\hat a\)とすると：
+\begin{align*}
+  \hat N\ket{n}=n\ket{n}。
+\end{align*}
+\item[(3)] 規格化条件より：
+\begin{align*}
+  C_n=\frac{1}{\sqrt{n!}}
+\end{align*}
+と取れる。
+\item[(4)] 昇降演算子の作用は：
+\begin{align*}
+  \hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1},\qquad
+  \hat a\ket{n}=\sqrt n\ket{n-1}。
+\end{align*}
+\end{enumerate}
+\subsection*{7.3}
+\begin{enumerate}
+\item[(1)] 正準交換関係を代入すると：
+\begin{align*}
+  [\hat a,\hat a^\dagger]=1。
+\end{align*}
+\item[(2)] ハミルトニアンは：
+\begin{align*}
+  \hat H=\hbar\omega\left(\hat a^\dagger\hat a+\frac12\right)。
+\end{align*}
+\item[(3)] 固有値は：
+\begin{align*}
+  \hat H\ket{n}=\hbar\omega\left(n+\frac12\right)\ket{n}。
+\end{align*}
+\item[(4)] \(\hat a\ket{0}=0\)を位置座標表示すると：
+\begin{align*}
+  \left(x+\frac{\hbar}{m\omega}\bbn{}{x}\right)\psi_0(x)=0。
+\end{align*}
+よって：
+\begin{align*}
+  \psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+  e^{-m\omega x^2/(2\hbar)}。
+\end{align*}
+\end{enumerate}
+\subsection*{7.4}
+\begin{enumerate}
+\item[(1)] 固有値方程式から\(c_{n+1}=\alpha c_n/\sqrt{n+1}\)であり：
+\begin{align*}
+  \ket{\alpha}
+  =e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ket{n}。
+\end{align*}
+\item[(2)] 位置座標表示は：
+\begin{align*}
+  \phi_\alpha(x)
+  =\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+  \exp\left[
+    -\frac{m\omega x^2}{2\hbar}
+    +\sqrt{\frac{2m\omega}{\hbar}}\alpha x
+    -\frac{\alpha^2}{2}
+    -\frac{|\alpha|^2}{2}
+  \right]。
+\end{align*}
+\item[(3)] 内積は：
+\begin{align*}
+  \braket{\alpha|\beta}
+  =\exp\left(-\frac{|\alpha|^2}{2}-\frac{|\beta|^2}{2}+\alpha^*\beta\right)。
+\end{align*}
+\item[(4)] 数状態で展開し、複素平面上のGauss積分を行うと：
+\begin{align*}
+  \frac{1}{\pi}\int_{-\infty}^{\infty}\dd{\alpha_R}
+  \int_{-\infty}^{\infty}\dd{\alpha_I}\,
+  \ket{\alpha}\bra{\alpha}
+  =\sum_{n=0}^{\infty}\ket{n}\bra{n}
+  =\hat 1。
+\end{align*}
+\end{enumerate}
+\subsection*{7.5}
+\begin{enumerate}
+\item[(1)] 恒等演算子を挿入すると：
+\begin{align*}
+  \psi(t,x)
+  =\int_{-\infty}^{\infty}\dd{x'}\,K(t;x,x')\psi(0,x')。
+\end{align*}
+\item[(2)] 調和振動子の伝搬関数は：
+\begin{align*}
+  K(t;x,x')
+  =\sqrt{\frac{m\omega}{2\pi i\hbar\sin(\omega t)}}
+  \exp\left[
+    \frac{im\omega}{2\hbar\sin(\omega t)}
+    \left\{(x^2+x'^2)\cos(\omega t)-2xx'\right\}
+  \right]。
+\end{align*}
+\item[(3)] \(t=-i\hbar\beta\)と解析接続すると：
+\begin{align*}
+  Z(\beta)
+  =\frac{1}{2\sinh(\beta\hbar\omega/2)}
+  =\frac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}}。
+\end{align*}
+\end{enumerate}
+\section*{第8回　発展問題}
+\subsection*{8.1}
+\begin{enumerate}
+\item[(1)] 散乱行列との関係から：
+\begin{align*}
+  T=\frac{1}{t'}
+  \begin{bmatrix}
+    tt'-rr'&r'\\
+    -r&1
+  \end{bmatrix}。
+\end{align*}
+\item[(2)] 確率保存は：
+\begin{align*}
+  T^\dagger\sigma_zT=\sigma_z,\qquad
+  \sigma_z=
+  \begin{bmatrix}1&0\\0&-1\end{bmatrix}。
+\end{align*}
+したがって\(|\det T|=1\)であり、\(TT^\dagger\)の固有値は\(\lambda_1\lambda_2=1\)を満たす。
+\item[(3)] Cayley--Hamiltonの定理と\(\det(TT^\dagger)=1\)より：
+\begin{align*}
+  M=\frac{TT^\dagger+(TT^\dagger)^{-1}}{2}
+  =\frac{\Tr(TT^\dagger)}{2}I。
+\end{align*}
+\item[(4)] 成分を計算すると：
+\begin{align*}
+  M=\left(\frac{2}{|t|^2}-1\right)I
+  =\left(\frac{2}{|t'|^2}-1\right)I。
+\end{align*}
+\end{enumerate}
+\subsection*{8.2}
+\(\alpha=mg/(\hbar^2k)\)と置く。
+\begin{enumerate}
+\item[(1)] \(x=a\)でのデルタ関数ポテンシャルに対する散乱行列は：
+\begin{align*}
+  S=\frac{1}{1+i\alpha}
+  \begin{bmatrix}
+    -i\alpha e^{2ika}&1\\
+    1&-i\alpha e^{-2ika}
+  \end{bmatrix}。
+\end{align*}
+\item[(2)] 行列式は：
+\begin{align*}
+  \det S=-\frac{1-i\alpha}{1+i\alpha}
+  =-\frac{k-i mg/\hbar^2}{k+i mg/\hbar^2}。
+\end{align*}
+零点と極は：
+\begin{align*}
+  \det S=0&\Longleftrightarrow k=\frac{img}{\hbar^2},\\
+  \det S=\infty&\Longleftrightarrow k=-\frac{img}{\hbar^2}。
+\end{align*}
+上半平面の極は束縛状態に対応する。
+\item[(3)] 転送行列は：
+\begin{align*}
+  T=
+  \begin{bmatrix}
+    1-i\alpha&-i\alpha e^{-2ika}\\
+    i\alpha e^{2ika}&1+i\alpha
+  \end{bmatrix}。
+\end{align*}
+\end{enumerate}
+\subsection*{8.3}
+\(\alpha=mg/(2\hbar^2k)\)と置く。
+\begin{enumerate}
+\item[(1)] 全転送行列は：
+\begin{align*}
+  T=T_aT_{-a}
+\end{align*}
+である。ただし：
+\begin{align*}
+  T_{\pm a}
+  =
+  \begin{bmatrix}
+    1-i\alpha&-i\alpha e^{\mp2ika}\\
+    i\alpha e^{\pm2ika}&1+i\alpha
+  \end{bmatrix}。
+\end{align*}
+\item[(2)] 透過確率は：
+\begin{align*}
+  P_t
+  =\frac{1}{\left|1+2i\alpha+\alpha^2(e^{4ika}-1)\right|^2}。
+\end{align*}
+完全透過の条件は反射振幅がゼロとなる条件：
+\begin{align*}
+  \cos(2ka)+\alpha\sin(2ka)=0。
+\end{align*}
+\item[(3)] \(ka\ll1\)では二つのデルタ関数を区別できず：
+\begin{align*}
+  V(x)\simeq g\delta(x)。
+\end{align*}
+したがって問題8.2の結果に近づく。
+\end{enumerate}
+\subsection*{8.4}
+\begin{enumerate}
+\item[(1)] \(\ket{\phi}\notin H_\perp\)ならば解は存在しない。\(\ket{\phi}\in H_\perp\)ならば：
+\begin{align*}
+  \ket{\psi}=\ket{\chi}+\left(\hat L|_\perp\right)^{-1}\ket{\phi},
+  \qquad
+  \ket{\chi}\in H_0。
+\end{align*}
+\item[(2)] \(\hat L=-\nbbn{2}{}{x}-k^2\)と対応させると、斉次解として\(e^{ikx}\)を選び：
+\begin{align*}
+  \psi(x)=e^{ikx}
+  +\int_{-\infty}^{\infty}\dd{y}\,
+  G_k^+(x,y)\frac{2m}{\hbar^2}V(y)\psi(y)。
+\end{align*}
+\end{enumerate}
+\subsection*{8.5}
+\begin{enumerate}
+\item[(1)] 留数定理を用いると：
+\begin{align*}
+  G_k^+(x,y)=-\frac{i}{2k}e^{ik|x-y|}。
+\end{align*}
+\item[(2)] \(V(x)=g\delta(x)\)を代入すると：
+\begin{align*}
+  \psi(x)=e^{ikx}
+  +\frac{\dfrac{2mg}{\hbar^2}G_k^+(x,0)}
+  {1-\dfrac{2mg}{\hbar^2}G_k^+(0,0)}。
+\end{align*}
+\item[(3)] \(\alpha=mg/(\hbar^2k)\)と置くと：
+\begin{align*}
+  t=\frac{1}{1+i\alpha},\qquad
+  r=\frac{-i\alpha}{1+i\alpha},
+\end{align*}
+したがって：
+\begin{align*}
+  P_t=\frac{1}{1+\alpha^2},\qquad
+  P_r=\frac{\alpha^2}{1+\alpha^2}。
+\end{align*}
+\end{enumerate}
+\subsection*{8.6}
+\begin{enumerate}
+\item[(1)] 定義された関係から：
+\begin{align*}
+  [\hat H,\hat Q]=[\hat Q^2,\hat Q]=0,\qquad
+  [\hat H,\hat P]=0。
+\end{align*}
+\item[(2)] 固有状態\(\ket{n}\)に対して：
+\begin{align*}
+  E_n=\mel{n}{\hat Q^2}{n}=\norm{\hat Q\ket{n}}^2\geq0。
+\end{align*}
+また\(\hat P^2=\hat 1\)より、\(\hat P\)の固有値は\(\pm1\)である。
+\item[(3)] \(\hat P\hat Q=-\hat Q\hat P\)より、\(\hat Q\)は\(\hat P\)の固有値を反転させる。位相を選べば：
+\begin{align*}
+  \hat Q\ket{n,\pm}=\sqrt{E_n}\ket{n,\mp}\qquad(E_n>0)。
+\end{align*}
+\item[(4)] \(E_n>0\)では\(\hat Q\ket{n,\pm}\neq0\)であるため状態は対を成し、縮退度は偶数である。\(E_n=0\)では\(\hat Q\ket{n,\pm}=0\)であるため、対を成す必要はない。
+\end{enumerate}
+\subsection*{8.7}
+\begin{enumerate}
+\item[(1)] \(\hat H=\hat Q^2\)より：
+\begin{align*}
+  \hat H_+&=\hat A^\dagger\hat A
+  =\frac{\hat p^2}{2m}+\frac{W'(\hat x)^2}{2m}-\frac{\hbar W''(\hat x)}{2m},\\
+  \hat H_-&=\hat A\hat A^\dagger
+  =\frac{\hat p^2}{2m}+\frac{W'(\hat x)^2}{2m}+\frac{\hbar W''(\hat x)}{2m}。
+\end{align*}
+\item[(2)] 零エネルギー状態は：
+\begin{align*}
+  \hat A\psi_{0,+}=0,\qquad
+  \hat A^\dagger\psi_{0,-}=0。
+\end{align*}
+位置座標表示では：
+\begin{align*}
+  \left(\hbar\bbn{}{x}+W'(x)\right)\psi_{0,+}(x)&=0,\\
+  \left(\hbar\bbn{}{x}-W'(x)\right)\psi_{0,-}(x)&=0。
+\end{align*}
+\item[(3)] 解は：
+\begin{align*}
+  \psi_{0,+}(x)=C_+e^{-W(x)/\hbar},\qquad
+  \psi_{0,-}(x)=C_-e^{W(x)/\hbar}。
+\end{align*}
+\(W(x)\to\infty\)ならば\(\psi_{0,+}\)のみ規格化可能である。
+\item[(4)] \(W(x)=m\omega x^2/2\)では：
+\begin{align*}
+  \hat H_+
+  &=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2-\frac12\hbar\omega,\\
+  \hat H_-
+  &=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2+\frac12\hbar\omega
+  =\hat H_++\hbar\omega。
+\end{align*}
+したがって：
+\begin{align*}
+  E_{n,+}=n\hbar\omega,\qquad
+  E_{n,-}=(n+1)\hbar\omega。
+\end{align*}
+\item[(5)] \(W(x)=\hbar\ln[\cosh(ax)]\)では：
+\begin{align*}
+  W'(x)&=\hbar a\tanh(ax),&
+  W''(x)&=\hbar a^2\operatorname{sech}^2(ax)。
+\end{align*}
+よって：
+\begin{align*}
+  \hat H_+
+  &=\frac{\hat p^2}{2m}
+  +\frac{\hbar^2a^2}{2m}\left[1-2\operatorname{sech}^2(ax)\right],\\
+  \hat H_-
+  &=\frac{\hat p^2}{2m}+\frac{\hbar^2a^2}{2m}。
+\end{align*}
+\end{enumerate}
+
+
+\end{document}

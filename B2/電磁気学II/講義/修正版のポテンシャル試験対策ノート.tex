@@ -1,0 +1,299 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+\title{ポテンシャルと放射の試験対策フロー}
+\author{25B00729　嶋田 悠音}
+\date{}
+\begin{document}
+\maketitle
+
+\section{導出の全体像}
+
+ポテンシャルに関する問題では、ソースの時間依存性と観測距離を確認し、用いる方程式を選ぶ。全体の流れは：
+\begin{align*}
+  \text{電荷密度・電流密度}
+  &\longrightarrow \text{ポテンシャルの方程式}
+  \longrightarrow \text{Green関数による解} \\
+  &\longrightarrow \text{近似の選択}
+  \longrightarrow \vect{E},\vect{B}
+  \longrightarrow \text{放射パワー}。
+\end{align*}
+静的なソースにはPoisson方程式を用いる。時間に依存するソースにはLorenzゲージを用いて波動方程式へ帰着し、遅延Green関数から遅延ポテンシャルを得る。さらに、局在したソースの遠方では多重極展開を行い、最低次として電気双極子放射を取り出す。
+
+\section{ポテンシャルの導入}
+
+磁束密度に関するGaussの法則：
+\begin{align*}
+  \nabla\cdot\vect{B}=0
+\end{align*}
+より、ベクトルポテンシャル$\vect{A}$を：
+\begin{align*}
+  \vect{B}=\nabla\times\vect{A}
+\end{align*}
+と導入する。これをFaradayの法則へ代入する：
+\begin{align*}
+  \nabla\times\vect{E}
+  &=-\hb{\vect{B}}{t}
+  =-\nabla\times\hb{\vect{A}}{t}。
+\end{align*}
+したがって：
+\begin{align*}
+  \nabla\times\left(\vect{E}+\hb{\vect{A}}{t}\right)=\vect{0}
+\end{align*}
+である。回転がゼロのベクトル場はスカラー場の勾配として表せるため、スカラーポテンシャル$\phi$を導入して：
+\begin{align*}
+  \vect{E}=-\nabla\phi-\hb{\vect{A}}{t}
+\end{align*}
+を得る。
+
+\section{静的なソース}
+
+\subsection{電荷分布からCoulombポテンシャルを求める}
+
+静電場では$\partial\vect{A}/\partial t=\vect{0}$であるため、$\vect{E}=-\nabla\phi$である。これをGaussの法則へ代入する：
+\begin{align*}
+  -\nabla^2\phi=\frac{\rho}{\varepsilon_0}。
+\end{align*}
+よって：
+\begin{align*}
+  \nabla^2\phi=-\frac{\rho}{\varepsilon_0}
+\end{align*}
+を得る。自由空間のGreen関数：
+\begin{align*}
+  \nabla^2G(\vect{r},\vect{r}')
+  &=-\delta^{(3)}(\vect{r}-\vect{r}'), \\
+  G(\vect{r},\vect{r}')
+  &=\frac{1}{4\pi\left|\vect{r}-\vect{r}'\right|}
+\end{align*}
+を用いると：
+\begin{align*}
+  \phi(\vect{r})
+  =\frac{1}{4\pi\varepsilon_0}
+  \int\frac{\rho(\vect{r}')}{\left|\vect{r}-\vect{r}'\right|}\,d^3r'
+\end{align*}
+となる。点電荷$q$が$\vect{r}_0$にある場合には、$\rho(\vect{r}')=q\delta^{(3)}(\vect{r}'-\vect{r}_0)$を代入して：
+\begin{align*}
+  \phi(\vect{r})
+  =\frac{q}{4\pi\varepsilon_0\left|\vect{r}-\vect{r}_0\right|}
+\end{align*}
+を得る。
+
+\subsection{定常電流からベクトルポテンシャルを求める}
+
+Coulombゲージ$\nabla\cdot\vect{A}=0$を選び、Ampereの法則へ$\vect{B}=\nabla\times\vect{A}$を代入する：
+\begin{align*}
+  \nabla\times\vect{B}
+  &=\nabla(\nabla\cdot\vect{A})-\nabla^2\vect{A}
+  =-\nabla^2\vect{A}
+  =\mu_0\vect{j}。
+\end{align*}
+よって：
+\begin{align*}
+  \vect{A}(\vect{r})
+  =\frac{\mu_0}{4\pi}
+  \int\frac{\vect{j}(\vect{r}')}{\left|\vect{r}-\vect{r}'\right|}\,d^3r'
+\end{align*}
+を得る。細い導線では$\vect{j}\,d^3r'=I\,d\vect{l}'$と読み替える。
+
+\section{時間依存するソースと遅延ポテンシャル}
+
+\subsection{Lorenzゲージによる波動方程式の分離}
+
+時間依存する問題ではLorenzゲージ：
+\begin{align*}
+  \nabla\cdot\vect{A}+\frac{1}{c^2}\hb{\phi}{t}=0
+\end{align*}
+を選ぶ。Gaussの法則へ$\vect{E}=-\nabla\phi-\partial\vect{A}/\partial t$を代入する：
+\begin{align*}
+  \nabla\cdot\vect{E}
+  &=-\nabla^2\phi-\hb{}{t}(\nabla\cdot\vect{A}) \\
+  &=-\nabla^2\phi+\frac{1}{c^2}\nhb{2}{\phi}{t}
+  =\frac{\rho}{\varepsilon_0}。
+\end{align*}
+したがって：
+\begin{align*}
+  \left(\nabla^2-\frac{1}{c^2}\nhb{2}{}{t}\right)\phi
+  =-\frac{\rho}{\varepsilon_0}。
+\end{align*}
+同様に、Maxwell--Ampereの法則へポテンシャルを代入し、ベクトル恒等式とLorenzゲージを用いると：
+\begin{align*}
+  \left(\nabla^2-\frac{1}{c^2}\nhb{2}{}{t}\right)\vect{A}
+  =-\mu_0\vect{j}
+\end{align*}
+を得る。
+
+\subsection{遅延Green関数から遅延ポテンシャルを得る}
+
+遅延Green関数を：
+\begin{align*}
+  G_{\mathrm{ret}}(\vect{r},t;\vect{r}',t')
+  =\frac{1}{4\pi R}\delta\left(t-t'-\frac{R}{c}\right),
+  \qquad R=\left|\vect{r}-\vect{r}'\right|
+\end{align*}
+とする。デルタ関数によって$t'=t-R/c$が選ばれるため、遅延時刻を：
+\begin{align*}
+  t_{\mathrm{r}}=t-\frac{R}{c}
+\end{align*}
+と定義する。よって：
+\begin{align*}
+  \phi(\vect{r},t)
+  &=\frac{1}{4\pi\varepsilon_0}
+  \int\frac{\rho(\vect{r}',t_{\mathrm{r}})}{R}\,d^3r', \\
+  \vect{A}(\vect{r},t)
+  &=\frac{\mu_0}{4\pi}
+  \int\frac{\vect{j}(\vect{r}',t_{\mathrm{r}})}{R}\,d^3r'
+\end{align*}
+を得る。
+
+\section{遠方近似から電気双極子放射まで}
+
+\subsection{遠方近似と長波長近似}
+
+ソースの大きさを$d$、観測距離を$r$とし、$r\gg d$を仮定する。観測点を$\vect{r}=r\vect{n}$と書くと：
+\begin{align*}
+  R
+  &=\left|\vect{r}-\vect{r}'\right|
+  \simeq r-\vect{n}\cdot\vect{r}'。
+\end{align*}
+振幅の分母は最低次で$1/R\simeq1/r$とする。一方、遅延時刻は位相を決めるため：
+\begin{align*}
+  t-\frac{R}{c}
+  \simeq t-\frac{r}{c}+\frac{\vect{n}\cdot\vect{r}'}{c}
+\end{align*}
+まで残す。さらに$d\ll\lambda$が成り立つ場合には、ソース内部の遅延差を無視して：
+\begin{align*}
+  t-\frac{R}{c}\simeq t-\frac{r}{c}
+\end{align*}
+とする。
+
+\subsection{電流積分を双極子モーメントへ変換する}
+
+電気双極子モーメントを：
+\begin{align*}
+  \vect{p}(t)=\int\vect{r}'\rho(\vect{r}',t)\,d^3r'
+\end{align*}
+と定義する。連続の方程式を用いると：
+\begin{align*}
+  \dot{p}_i
+  &=-\int x'_i\partial'_j j_j\,d^3r' \\
+  &=-\int\partial'_j(x'_ij_j)\,d^3r'
+  +\int(\partial'_jx'_i)j_j\,d^3r'。
+\end{align*}
+局在した電流分布では表面項が消え、$\partial'_jx'_i=\delta_{ij}$であるため：
+\begin{align*}
+  \dot{\vect{p}}(t)=\int\vect{j}(\vect{r}',t)\,d^3r'
+\end{align*}
+を得る。したがって、遠方かつ長波長近似では：
+\begin{align*}
+  \vect{A}(\vect{r},t)
+  &\simeq\frac{\mu_0}{4\pi r}
+  \int\vect{j}\left(\vect{r}',t-\frac{r}{c}\right)\,d^3r' \\
+  &=\frac{\mu_0}{4\pi r}
+  \dot{\vect{p}}\left(t-\frac{r}{c}\right)。
+\end{align*}
+
+\subsection{双極子放射場}
+
+遅延時刻を$t_0=t-r/c$とおく。遠方では$1/r$の項だけを残すため：
+\begin{align*}
+  \vect{A}(\vect{r},t)
+  \simeq\frac{\mu_0}{4\pi r}\dot{\vect{p}}(t_0)。
+\end{align*}
+また、$f(t_0)$に対して：
+\begin{align*}
+  \nabla f(t_0)=-\frac{\vect{n}}{c}\dot{f}(t_0)
+\end{align*}
+が成り立つ。よって：
+\begin{align*}
+  \vect{B}_{\mathrm{rad}}
+  &=\nabla\times\vect{A} \\
+  &=\frac{\mu_0}{4\pi cr}
+  \ddot{\vect{p}}(t_0)\times\vect{n}。
+\end{align*}
+放射領域では$\vect{B}_{\mathrm{rad}}=\vect{n}\times\vect{E}_{\mathrm{rad}}/c$であるため：
+\begin{align*}
+  \vect{E}_{\mathrm{rad}}(\vect{r},t)
+  &=\frac{1}{4\pi\varepsilon_0c^2r}
+  \vect{n}\times\left\{\vect{n}\times\ddot{\vect{p}}(t_0)\right\}, \\
+  \vect{B}_{\mathrm{rad}}(\vect{r},t)
+  &=\frac{1}{c}\vect{n}\times\vect{E}_{\mathrm{rad}}(\vect{r},t)。
+\end{align*}
+
+\subsection{角度分布と全放射パワー}
+
+$\ddot{\vect{p}}$と$\vect{n}$のなす角を$\theta$とすると：
+\begin{align*}
+  \left|\vect{n}\times\left(\vect{n}\times\ddot{\vect{p}}\right)\right|
+  =\left|\ddot{\vect{p}}\right|\sin\theta。
+\end{align*}
+したがって：
+\begin{align*}
+  \bbn{W}{\Omega}
+  =\frac{\left|\ddot{\vect{p}}(t_0)\right|^2\sin^2\theta}{16\pi^2\varepsilon_0c^3}。
+\end{align*}
+全立体角で積分し、$\int\sin^2\theta\,d\Omega=8\pi/3$を用いると：
+\begin{align*}
+  W=\frac{\left|\ddot{\vect{p}}(t_0)\right|^2}{6\pi\varepsilon_0c^3}
+\end{align*}
+を得る。
+
+双極子モーメントが$\vect{p}(t)=\vect{p}_0\cos\omega t$と振動するとき：
+\begin{align*}
+  \left\langle\bbn{W}{\Omega}\right\rangle
+  &=\frac{\omega^4p_0^2}{32\pi^2\varepsilon_0c^3}\sin^2\theta, \\
+  \left\langle W\right\rangle
+  &=\frac{\omega^4p_0^2}{12\pi\varepsilon_0c^3}。
+\end{align*}
+
+\section{運動する点電荷への分岐}
+
+点電荷では：
+\begin{align*}
+  \rho(\vect{r}',t')
+  &=q\delta^{(3)}(\vect{r}'-\vect{r}_0(t')), \\
+  \vect{j}(\vect{r}',t')
+  &=q\vect{v}(t')\delta^{(3)}(\vect{r}'-\vect{r}_0(t'))
+\end{align*}
+を遅延Green関数表示へ代入する。遅延時刻は：
+\begin{align*}
+  t-t_{\mathrm{r}}
+  =\frac{\left|\vect{r}-\vect{r}_0(t_{\mathrm{r}})\right|}{c}
+\end{align*}
+によって陰関数として定まる。時間デルタ関数の積分では：
+\begin{align*}
+  \delta(f(t'))
+  =\sum_i\frac{\delta(t'-t'_i)}{\left|f'(t'_i)\right|}
+\end{align*}
+を用いる。$\vect{n}=\vect{R}/R$、$\vect{\beta}=\vect{v}/c$、$\kappa=1-\vect{n}\cdot\vect{\beta}$とすると、$\left|f'(t_{\mathrm{r}})\right|=\kappa$であるため：
+\begin{align*}
+  \phi(\vect{r},t)
+  &=\frac{q}{4\pi\varepsilon_0}
+  \left[\frac{1}{\kappa R}\right]_{\mathrm{ret}}, \\
+  \vect{A}(\vect{r},t)
+  &=\frac{\mu_0q}{4\pi}
+  \left[\frac{\vect{v}}{\kappa R}\right]_{\mathrm{ret}}
+\end{align*}
+を得る。
+
+\section{試験問題を見た直後の手順}
+
+\begin{enumerate}
+  \item ソースが静的か時間依存かを確認する。静的ならPoisson方程式、時間依存なら波動方程式を用いる。
+  \item 時間依存問題ではLorenzゲージを明記し、$\phi$と$\vect{A}$を分離する。
+  \item 自由空間の因果的な解では遅延Green関数を選ぶ。
+  \item 点電荷ならデルタ関数を代入し、Jacobian因子$1/\kappa$を落とさない。
+  \item 局在した連続分布の遠方場では、まず$R\simeq r-\vect{n}\cdot\vect{r}'$および$1/R\simeq1/r$を用いる。
+  \item $d\ll\lambda$ならソース内部の遅延差を無視する。
+  \item 電気双極子放射では$\int\vect{j}\,d^3r'=\dot{\vect{p}}$を導き、$\vect{A}\simeq\mu_0\dot{\vect{p}}/(4\pi r)$へ帰着する。
+  \item 放射場では$1/r$項だけを残し、$1/r^2$以上で減衰する近接場を捨てる。
+  \item 最後に$\vect{B}_{\mathrm{rad}}=\vect{n}\times\vect{E}_{\mathrm{rad}}/c$および$\vect{E}\times\vect{B}\parallel\vect{n}$で向きを確認する。
+\end{enumerate}
+
+\end{document}

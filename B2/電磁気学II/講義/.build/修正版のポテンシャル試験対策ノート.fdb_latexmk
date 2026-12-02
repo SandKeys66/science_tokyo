@@ -1,0 +1,36 @@
+# Fdb version 4
+["dvipdf"] 1796057291.50557 "out/修正版のポテンシャル試験対策ノート.dvi" "out/修正版のポテンシャル試験対策ノート.pdf" "out/修正版のポテンシャル試験対策ノート" 1796057292.00393 0
+  "out/修正版のポテンシャル試験対策ノート.dvi" 1796057291.49026 20324 9607ca57d89a480f20a1669d7fad6f94 "latex"
+  (generated)
+  "out/修正版のポテンシャル試験対策ノート.pdf"
+  (rewritten before read)
+["latex"] 1796057291.08634 "/Users/risin/Documents/science_tokyo/B2/電磁気学II/講義/修正版のポテンシャル試験対策ノート.tex" "out/修正版のポテンシャル試験対策ノート.dvi" "修正版のポテンシャル試験対策ノート" 1796057292.00342 0
+  ".build/修正版のポテンシャル試験対策ノート.aux" 1796057291.48909 1977 01d8df7c999e35066db863f4f51c0be9 "latex"
+  "/Users/risin/Documents/science_tokyo/B2/電磁気学II/講義/修正版のポテンシャル試験対策ノート.tex" 1796057249.26737 10900 bbbb642689ee1dc2df34e0495b4fb157 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty" 1359763108 5949 3f3fd50a8cc94c3d4cbf4fc66cd3df1c ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty" 1359763108 13829 94730e64147574077f8ecfea9bb69af4 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd" 1359763108 961 6518c6525a34feb5e8250ffa91731cff ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd" 1359763108 961 d02606146ba5601b5645f987c92e6193 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty" 1748806692 2222 27db7d52163edae53881b71ff62e754e ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty" 1748806692 4173 1b3e76addfb8afcb47db4811d66e1dc6 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty" 1748806692 88370 38556dcf294e09b478ec8e87e6a0f6f4 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty" 1748806692 4474 c510a88aa5f51b8c773b50a7ee92befd ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty" 1748806692 2444 9983e1d0683f102e3b190c64a49313aa ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/dvipdfmx.def" 1663965824 12296 04d6453afafd99986deba3629756d9ec ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty" 1748806692 18363 69bb4f5538964bfea50d1e6d89cbe69f ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty" 1748806692 8118 43b99e52946c33a23f5f43b52d5cc5ec ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty" 1748806692 2671 d9941f4bf4750e9b0603c9a2ec54693b ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty" 1748806692 4023 e66acf578d6b564c4670fb57ff336a7a ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-dvipdfmx.def" 1745869811 30682 3e7cc98612d32c58d7de4e106da1b984 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/physics2/phy-ab.sty" 1698349883 4650 1fa6a77d139ba4b4e0e8a46bae89c176 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/physics2/physics2.sty" 1704919428 4737 b36bc94e38a1bc571d7ddfb360c827b9 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/plautopatch/plautopatch.sty" 1638912219 9764 9e7131a5dee55e036bdbf4bec62f076f ""
+  "/usr/local/texlive/2025/texmf-dist/tex/platex/jsclasses/jsarticle.cls" 1746923072 61483 99c09982d7ae5dbc090f46822066f8da ""
+  "/usr/local/texlive/2025/texmf-dist/tex/platex/jsclasses/jslogo.sty" 1601931076 5585 8e4615c54073c390d14154b29cee89cb ""
+  "修正版のポテンシャル試験対策ノート.tex" 1796057249.26737 10900 bbbb642689ee1dc2df34e0495b4fb157 ""
+  (generated)
+  ".build/修正版のポテンシャル試験対策ノート.aux"
+  ".build/修正版のポテンシャル試験対策ノート.log"
+  "out/修正版のポテンシャル試験対策ノート.dvi"
+  (rewritten before read)

@@ -1,0 +1,1528 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{物理実験学}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+
+\section*{物理実験学期末試験まとめ}
+
+本稿では、物理実験学第1回から第7回までの内容を、期末試験に必要な事項を中心としてまとめる。各分野について、測定や解析の基本原理、主要な公式、適用条件および重要語句を整理する。
+
+\section{実験の心得と実験レポート}
+
+\subsection{実験における基本姿勢}
+
+物理実験では、単に測定値を得るだけでなく、測定に含まれる誤差を評価し、得られた結果を客観的に解釈することが重要である。予想と異なる結果が得られた場合にも、直ちに新しい物理現象であると断定するのではなく、まず測定装置、測定方法、解析方法および統計的な揺らぎを検討する必要がある。
+
+例えば、ヒッグス粒子の発見では、背景事象だけでは説明しにくい質量約 \(125\,\mathrm{GeV}\) のピークが観測された。素粒子物理では、一般に \(3\sigma\) 程度の有意性を新しい現象の兆候、\(5\sigma\) 程度の有意性を発見の基準として扱う。
+
+一方、OPERA実験では、ニュートリノが光より約 \(60\,\mathrm{ns}\) 早く到着したように見える結果が得られたが、後にGPS系のケーブル接続不良が見つかった。この例から、予想外の結果を得た場合には、既存理論の破れを主張する前に、装置や解析上の問題を十分に調べる必要があることが分かる。
+
+\subsection{実験レポートの構成}
+
+実験レポートは、原則として次の順で構成する。
+
+\begin{enumerate}
+  \item 表紙
+  \item 実験目的
+  \item 実験原理
+  \item 実験装置および実験方法
+  \item 実験結果
+  \item 考察
+  \item 結論およびまとめ
+  \item 参考文献
+\end{enumerate}
+
+実験目的では、何を測定し、どのような物理量や法則を確認する実験であるかを簡潔に記す。実験原理では、結果の解析に必要な物理法則や計算式を説明する。実験装置および実験方法では、使用した装置、測定条件、測定手順を、第三者が再現できる程度に記述する必要がある。
+
+実験結果には、測定値、表、グラフおよび計算結果を記す。これに対して考察では、結果を単に繰り返すのではなく、理論値との比較、誤差を考慮した一致または不一致、主な誤差要因、装置や測定方法の問題点について議論する。
+
+\subsection{有効数字}
+
+有効数字とは、測定精度を考慮したときに意味を持つ数字の桁数である。例えば、\(13.20\,\mathrm{mm}\) は4桁、\(0.013\,\mathrm{m}\) は2桁、\(1.32\times10^4\,\mu\mathrm{m}\) は3桁の有効数字を持つ。
+
+加減算では、小数点以下の最も粗い桁に結果を合わせる。一方、乗除算では、有効数字の最も少ない値に結果を合わせる。また、誤差を伴う測定値は、原則として誤差の最下位桁まで記す。例えば、質量の測定結果は \(5.33\pm0.12\,\mathrm{kg}\) のように表す。
+
+\subsection{重要語句}
+
+\begin{description}
+  \item[統計誤差] 測定を繰り返すごとにランダムに変化する誤差である。独立な測定の回数を増やすことで、平均値に含まれる統計誤差を小さくできる。
+  \item[系統誤差] 装置の較正ずれや測定方法の偏りによって、測定値が一定方向にずれる誤差である。測定回数を増やすだけでは小さくならない。
+  \item[有意性] 観測されたずれが、偶然の統計的揺らぎだけで生じる可能性の低さを表す。
+  \item[考察] 測定結果の物理的意味、理論値との比較、誤差要因および改善方法を議論する部分である。
+  \item[有効数字] 測定精度を考慮したときに意味を持つ数字の桁数である。
+\end{description}
+
+\section{真空技術}
+
+\subsection{真空と圧力}
+
+真空では、圧力が低いほど単位体積当たりの気体分子数が小さくなる。ただし、圧力が \(10^{-4}\,\mathrm{Pa}\) 程度であっても、完全に分子が存在しなくなるわけではない。
+
+圧力のSI単位は \(\mathrm{Pa}\) であり、次の関係が成り立つ：
+\begin{align*}
+  1\,\mathrm{Pa}=1\,\mathrm{N/m^2}。
+\end{align*}
+真空分野ではTorrも用いられ、標準大気圧との間には次の関係がある：
+\begin{align*}
+  1\,\mathrm{atm}
+  &=760\,\mathrm{Torr} \\
+  &\simeq1.013\times10^5\,\mathrm{Pa}。
+\end{align*}
+
+\subsection{真空装置の基本構成}
+
+真空装置は、主に真空ポンプ、真空ゲージ、真空チェンバー、配管およびバルブから構成される。真空ポンプによって容器内部の気体を排出し、真空ゲージによって圧力を測定する。
+
+体積 \(V\) の容器を排気速度 \(S\) のポンプで排気する。圧力 \(p\) の気体を排気速度 \(S\) で排気するとき、単位時間当たりに排出される気体量は \(pS\) である。容器内に流入する気体がない理想的な場合には、圧力変化は次の方程式に従う：
+\begin{align*}
+  V\bbn{p}{t}=-pS。
+\end{align*}
+変数分離を行う：
+\begin{align*}
+  \frac{1}{p}dp=-\frac{S}{V}dt。
+\end{align*}
+初期条件を \(p(0)=p_0\) として積分する：
+\begin{align*}
+  \int_{p_0}^{p(t)}\frac{1}{p}dp
+  &=-\frac{S}{V}\int_0^t dt \\
+  \ln\frac{p(t)}{p_0}
+  &=-\frac{S}{V}t。
+\end{align*}
+したがって、容器内の圧力は次のように指数関数的に減少する：
+\begin{align*}
+  p(t)=p_0\exp\left(-\frac{S}{V}t\right)。
+\end{align*}
+この式から、排気過程の時定数は \(V/S\) である。
+
+\subsection{到達真空度}
+
+実際の真空装置では、外部からの漏れと、容器内壁からのガス放出が存在する。漏れによる流量を \(Q_{\mathrm{leak}}\)、ガス放出による流量を \(Q_{\mathrm{gas}}\) とすると、圧力変化は次の式で表される：
+\begin{align*}
+  V\bbn{p}{t}
+  =Q_{\mathrm{leak}}+Q_{\mathrm{gas}}-pS。
+\end{align*}
+これを整理する：
+\begin{align*}
+  V\bbn{p}{t}+pS
+  =Q_{\mathrm{leak}}+Q_{\mathrm{gas}}。
+\end{align*}
+十分に時間が経過した定常状態では \(\bbn{p}{t}=0\) であるため、到達圧力 \(p_{\mathrm{m}}\) は次のようになる：
+\begin{align*}
+  p_{\mathrm{m}}
+  =\frac{Q_{\mathrm{leak}}+Q_{\mathrm{gas}}}{S}。
+\end{align*}
+この圧力を到達真空度という。したがって、到達真空度を改善するためには、排気速度を上げるだけでなく、漏れや内壁からのガス放出を減らすことも必要である。
+
+\subsection{コンダクタンスと実効排気速度}
+
+配管内を流れる気体の流量 \(Q\) は、配管の両端の圧力差とコンダクタンス \(C\) を用いて次のように表される：
+\begin{align*}
+  Q=C(p_1-p_2)。
+\end{align*}
+コンダクタンスは、配管中の気体の流れやすさを表す量であり、電気回路における抵抗の逆数に相当する。
+
+容器側の圧力を \(p_1\)、ポンプ入口側の圧力を \(p_2\)、ポンプ自体の排気速度を \(S_0\) とする。このとき、定常状態における流量は次のように表される：
+\begin{align*}
+  Q=C(p_1-p_2)=p_2S_0。
+\end{align*}
+容器から見た実効排気速度 \(S_{\mathrm{eff}}\) を \(Q=p_1S_{\mathrm{eff}}\) によって定義する。各式から圧力を表す：
+\begin{align*}
+  p_1&=\frac{Q}{S_{\mathrm{eff}}} \\
+  p_2&=\frac{Q}{S_0} \\
+  p_1-p_2&=\frac{Q}{C}。
+\end{align*}
+これらを用いる：
+\begin{align*}
+  \frac{Q}{S_{\mathrm{eff}}}
+  -\frac{Q}{S_0}
+  =\frac{Q}{C}。
+\end{align*}
+よって、実効排気速度は次の関係を満たす：
+\begin{align*}
+  \frac{1}{S_{\mathrm{eff}}}
+  =\frac{1}{S_0}+\frac{1}{C}。
+\end{align*}
+したがって、排気速度の大きいポンプを用いても、細く長い配管を接続すると実効排気速度は小さくなる。
+
+\subsection{平均自由行程と気体の流れ}
+
+平均自由行程 \(\lambda\) は、気体分子が他の分子と衝突するまでに進む平均距離である。配管の代表的な寸法を \(d\) とすると、Knudsen数は次のように定義される：
+\begin{align*}
+  K_n=\frac{\lambda}{d}。
+\end{align*}
+\(K_n\) が小さい場合には分子間衝突が支配的となり、粘性流として扱う。一方、\(K_n\) が大きい場合には分子と壁との衝突が支配的となり、分子流として扱う。目安として、\(K_n<0.01\) では粘性流、\(K_n>0.3\) では分子流となり、その中間領域では遷移流となる。
+
+\subsection{真空ポンプと真空ゲージ}
+
+\begin{description}
+  \item[粗引きポンプ] 大気圧から主ポンプが動作できる圧力まで排気するポンプである。
+  \item[ロータリーポンプ] 容積移送式のポンプであり、大気圧からおよそ \(10^{-1}\,\mathrm{Pa}\) 程度までの粗引きに用いる。
+  \item[油拡散ポンプ] 高速の油蒸気によって気体分子に運動量を与え、排気するポンプである。
+  \item[ターボ分子ポンプ] 高速回転翼によって気体分子を低圧側から高圧側へ輸送するポンプである。
+  \item[クライオポンプ] 極低温面に気体を凝縮または吸着させるポンプである。
+  \item[ピラニーゲージ] 気体による熱伝導率の圧力依存性を利用する真空計である。
+  \item[イオンゲージ] 電子によって残留気体を電離し、生成したイオン電流から圧力を求める真空計である。
+\end{description}
+
+\section{光学測定}
+
+\subsection{光子のエネルギー}
+
+光子のエネルギー \(E\)、振動数 \(\nu\)、波長 \(\lambda\) の間には次の関係が成り立つ：
+\begin{align*}
+  E=h\nu=\frac{hc}{\lambda}。
+\end{align*}
+エネルギーを \(\mathrm{eV}\)、波長を \(\mu\mathrm{m}\) で表すと、近似的に次の関係を用いることができる：
+\begin{align*}
+  \lambda\,[\mu\mathrm{m}]
+  =\frac{1.24}{E\,[\mathrm{eV}]}。
+\end{align*}
+可視光の波長範囲はおよそ \(380\)～\(750\,\mathrm{nm}\) であり、光子エネルギーでは約 \(1.65\)～\(3.2\,\mathrm{eV}\) に対応する。
+
+\subsection{電磁波と光の強度}
+
+平面電磁波では、電場 \(\vect{E}\)、磁束密度 \(\vect{B}\)、進行方向 \(\vect{k}\) は互いに垂直である。電磁場のエネルギー流密度はPoyntingベクトルによって表される：
+\begin{align*}
+  \vect{S}
+  =\frac{1}{\mu_0}\vect{E}\times\vect{B}。
+\end{align*}
+真空中では \(B=E/c\) が成り立つため、電場振幅を \(E_0\) とする正弦波について時間平均を取ると、光の強度 \(I\) は次のようになる：
+\begin{align*}
+  I
+  &=\left\langle S\right\rangle \\
+  &=\frac{1}{2}c\varepsilon_0E_0^2 \\
+  &=\frac{E_0^2}{2Z_0}。
+\end{align*}
+ここで、\(Z_0\) は真空の特性インピーダンスであり、次の値を持つ：
+\begin{align*}
+  Z_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}
+  \simeq376.7\,\Omega。
+\end{align*}
+
+\subsection{偏光}
+
+偏光とは、光の電場ベクトルの振動状態を表す概念である。\(z\) 軸方向へ進む光の電場について、\(x\) 成分と \(y\) 成分を次のように表す：
+\begin{align*}
+  E_x&=E_{0x}\cos(\omega t-kz) \\
+  E_y&=E_{0y}\cos(\omega t-kz+\delta)。
+\end{align*}
+位相差が \(\delta=0\) または \(\pi\) の場合には、電場ベクトルの先端は直線上を運動するため、直線偏光となる。振幅が等しく、位相差が \(\delta=\pm\pi/2\) の場合には円偏光となる。それ以外の場合には、一般に楕円偏光となる。
+
+偏光状態はJonesベクトルを用いて表すことができる：
+\begin{align*}
+  \vect{E}
+  =
+  \begin{bmatrix}
+    E_{0x} \\
+    E_{0y}e^{i\delta}
+  \end{bmatrix}。
+\end{align*}
+偏光板は特定方向の電場成分のみを透過させる素子である。また、波長板は、互いに直交する偏光成分の間に位相差を与える素子である。
+
+\subsection{反射と屈折}
+
+屈折率 \(n_i\) の媒質から屈折率 \(n_t\) の媒質へ光が入射する場合、入射角 \(\theta_i\)、反射角 \(\theta_r\)、屈折角 \(\theta_t\) は次の関係を満たす：
+\begin{align*}
+  \theta_i&=\theta_r \\
+  n_i\sin\theta_i&=n_t\sin\theta_t。
+\end{align*}
+第1式を反射の法則、第2式をSnellの法則という。
+
+\(n_i>n_t\) の場合には、屈折角が \(\pi/2\) となる入射角が存在する。この角を臨界角 \(\theta_c\) といい、Snellの法則から次の関係を得る：
+\begin{align*}
+  n_i\sin\theta_c
+  &=n_t\sin\frac{\pi}{2} \\
+  \sin\theta_c
+  &=\frac{n_t}{n_i}。
+\end{align*}
+入射角が臨界角より大きい場合、光はすべて反射される。この現象を全反射という。
+
+\subsection{Fresnel係数とBrewster角}
+
+入射面に垂直な方向に電場が振動する偏光をs偏光、入射面内に電場がある偏光をp偏光という。境界面での反射振幅と透過振幅は、Fresnel係数によって表される。
+
+p偏光の反射率が0になる入射角をBrewster角 \(\theta_B\) という。Brewster角では、反射光と屈折光が直交するため、次の関係が成り立つ：
+\begin{align*}
+  \theta_B+\theta_t=\frac{\pi}{2}。
+\end{align*}
+この関係をSnellの法則に代入する：
+\begin{align*}
+  n_i\sin\theta_B
+  &=n_t\sin\theta_t \\
+  &=n_t\sin\left(\frac{\pi}{2}-\theta_B\right) \\
+  &=n_t\cos\theta_B。
+\end{align*}
+よって、Brewster角は次の関係を満たす：
+\begin{align*}
+  \tan\theta_B=\frac{n_t}{n_i}。
+\end{align*}
+
+\subsection{干渉とコヒーレンス}
+
+二つの波を重ね合わせたとき、その位相差によって強め合いまたは弱め合いが起こる現象を干渉という。安定した干渉縞を観測するためには、重ね合わせる光の間に一定の位相関係が必要である。この位相関係の保たれやすさをコヒーレンスという。
+
+空間的に異なる位置における位相相関を空間的コヒーレンスという。一方、異なる時刻に放出された光の位相相関を時間的コヒーレンスという。単色性の高い光ほど、一般に時間的コヒーレンスが高い。
+
+\subsection{回折}
+
+光が開口や障害物を通過したとき、幾何光学的な進行方向から広がる現象を回折という。観測面が開口から十分に遠い場合の回折をFraunhofer回折、近い場合の回折をFresnel回折という。
+
+Fraunhofer回折像は、開口面における光の振幅分布のFourier変換として表される。幅 \(a\) の1次元スリットについて、観測面までの距離を \(z\)、観測位置を \(x\) とすると、回折強度は概ね次の形になる：
+\begin{align*}
+  I(x)
+  \propto
+  \operatorname{sinc}^2\left(
+    \frac{\pi ax}{\lambda z}
+  \right)。
+\end{align*}
+ここで、\(\operatorname{sinc}u=\sin u/u\) である。開口幅 \(a\) が小さいほど、回折像は広がる。
+
+\subsection{光検出器}
+
+\begin{description}
+  \item[フォトダイオード] 半導体の内部光電効果を利用し、入射光を電流へ変換する素子である。
+  \item[光電子増倍管] 光電面で生成した光電子を複数のダイノードで増倍し、微弱光を大きな電気信号へ変換する装置である。
+\end{description}
+
+\section{信号処理技術}
+
+\subsection{基本回路素子}
+
+抵抗 \(R\)、コンデンサ \(C\)、コイル \(L\) について、電圧と電流の関係はそれぞれ次のようになる：
+\begin{align*}
+  V&=RI \\
+  I&=C\bbn{V}{t} \\
+  V&=L\bbn{I}{t}。
+\end{align*}
+次元を確認すると、\(RC\)、\(L/R\)、\(\sqrt{LC}\) は、いずれも時間の次元を持つ。
+
+\subsection{RC回路の過渡現象}
+
+抵抗 \(R\) とコンデンサ \(C\) を直列に接続し、時刻 \(t=0\) で電圧 \(V_0\) の電源に接続する。コンデンサに蓄えられた電荷を \(q\) とすると、電流は \(I=\bbn{q}{t}\)、コンデンサの電圧は \(q/C\) である。Kirchhoffの第2法則より、回路方程式は次のようになる：
+\begin{align*}
+  V_0
+  =R\bbn{q}{t}+\frac{q}{C}。
+\end{align*}
+この式を整理する：
+\begin{align*}
+  \bbn{q}{t}+\frac{1}{RC}q
+  =\frac{V_0}{R}。
+\end{align*}
+初期条件を \(q(0)=0\) とすると、電荷は次のように変化する：
+\begin{align*}
+  q(t)
+  =V_0C\left(1-e^{-t/RC}\right)。
+\end{align*}
+したがって、コンデンサの電圧は次のようになる：
+\begin{align*}
+  V_C(t)
+  =\frac{q(t)}{C}
+  =V_0\left(1-e^{-t/RC}\right)。
+\end{align*}
+ここで \(RC\) が時定数である。\(t=RC\) では、コンデンサの電圧は最終値の \(1-e^{-1}\simeq0.63\) 倍となる。
+
+電源から切り離して放電する場合、初期電圧を \(V_0\) とすると、コンデンサの電圧は次のように減少する：
+\begin{align*}
+  V_C(t)=V_0e^{-t/RC}。
+\end{align*}
+
+\subsection{LCR回路}
+
+抵抗、コイル、コンデンサを直列に接続した回路を考える。Kirchhoffの第2法則より、回路方程式は次のようになる：
+\begin{align*}
+  L\nbbn{2}{q}{t}
+  +R\bbn{q}{t}
+  +\frac{q}{C}
+  =V_0。
+\end{align*}
+電源を除いた斉次方程式について \(q=e^{st}\) と置くと、特性方程式は次のようになる：
+\begin{align*}
+  Ls^2+Rs+\frac{1}{C}=0。
+\end{align*}
+したがって、特性根は次のようになる：
+\begin{align*}
+  s
+  =-\frac{R}{2L}
+  \pm
+  \sqrt{
+    \left(\frac{R}{2L}\right)^2-\frac{1}{LC}
+  }。
+\end{align*}
+判別式が負である場合には減衰振動が起こり、正である場合には振動せずに定常状態へ近づく。判別式が0の場合を臨界減衰という。
+
+\subsection{オペアンプ}
+
+理想オペアンプでは、電圧増幅率と入力インピーダンスが無限大であり、出力インピーダンスは0である。また、入力端子へ流れ込む電流は0である。
+
+負帰還がかかって正常に動作している場合、反転入力端子と非反転入力端子の電位差はほぼ0となる。これを仮想短絡という。ただし、二つの入力端子が導線で実際に短絡されているわけではない。
+
+反転増幅回路において、入力側抵抗を \(R_1\)、帰還抵抗を \(R_2\) とする。非反転入力端子を接地すると、仮想短絡によって反転入力端子の電位もほぼ0となる。オペアンプの入力端子には電流が流れないため、入力抵抗と帰還抵抗を流れる電流の大きさは等しい：
+\begin{align*}
+  \frac{v_i}{R_1}
+  =-\frac{v_o}{R_2}。
+\end{align*}
+したがって、電圧増幅率は次のようになる：
+\begin{align*}
+  \frac{v_o}{v_i}
+  =-\frac{R_2}{R_1}。
+\end{align*}
+負号は、入力信号と出力信号の位相が反転することを表す。
+
+\subsection{微分回路と積分回路}
+
+入力側にコンデンサ、帰還側に抵抗を接続した反転増幅回路を考える。コンデンサを流れる電流は \(C\bbn{v_i}{t}\) であるため、出力電圧は次のようになる：
+\begin{align*}
+  v_o=-RC\bbn{v_i}{t}。
+\end{align*}
+したがって、この回路は入力電圧の時間微分に比例した出力を与えるため、微分回路として働く。
+
+一方、入力側に抵抗、帰還側にコンデンサを接続すると、抵抗を流れる電流がコンデンサに蓄積される。このとき、出力電圧は次のようになる：
+\begin{align*}
+  v_o
+  =-\frac{1}{RC}\int v_i\,dt。
+\end{align*}
+したがって、この回路は積分回路として働く。
+
+\subsection{交流回路とインピーダンス}
+
+角振動数 \(\omega\) の正弦波交流を複素表示する。電圧と電流の複素振幅の比をインピーダンス \(Z\) という。抵抗、コンデンサ、コイルのインピーダンスは、それぞれ次のようになる：
+\begin{align*}
+  Z_R&=R \\
+  Z_C&=\frac{1}{i\omega C} \\
+  Z_L&=i\omega L。
+\end{align*}
+したがって、直列LCR回路のインピーダンスは次のようになる：
+\begin{align*}
+  Z
+  =R+i\left(
+    \omega L-\frac{1}{\omega C}
+  \right)。
+\end{align*}
+虚部が0となる角振動数では共振が起こる。共振条件は次のようになる：
+\begin{align*}
+  \omega L-\frac{1}{\omega C}&=0 \\
+  \omega_0^2&=\frac{1}{LC} \\
+  \omega_0&=\frac{1}{\sqrt{LC}}。
+\end{align*}
+
+\subsection{同軸ケーブルと信号反射}
+
+同軸ケーブルには特性インピーダンス \(Z_0\) があり、実験装置では \(50\,\Omega\) のケーブルがよく用いられる。ケーブル上を進む入射電圧波を \(V_0\)、負荷端で反射される電圧波を \(V_R\)、負荷インピーダンスを \(Z_L\) とする。
+
+負荷端での電圧反射係数 \(\Gamma\) は次のようになる：
+\begin{align*}
+  \Gamma
+  =\frac{V_R}{V_0}
+  =\frac{Z_L-Z_0}{Z_L+Z_0}。
+\end{align*}
+\(Z_L=Z_0\) の場合には \(\Gamma=0\) となり、信号は反射されない。これをインピーダンス整合という。
+
+開放端では \(Z_L\to\infty\) であるため、反射係数は次のようになる：
+\begin{align*}
+  \Gamma=1。
+\end{align*}
+したがって、電圧波は同位相で反射される。一方、短絡端では \(Z_L=0\) であるため、反射係数は次のようになる：
+\begin{align*}
+  \Gamma=-1。
+\end{align*}
+したがって、電圧波は符号を反転して反射される。
+
+\subsection{信号増幅と波形整形}
+
+検出器から得られる信号は微弱であるため、まず検出器の近くに置いたプリアンプで増幅する。その後、CR微分回路やRC積分回路などによって信号を整形し、信号対雑音比を改善する。
+
+微分回路はパルスの立ち上がりなどの急激な変化を強調し、長い信号成分を除去する。一方、積分回路は高周波雑音を抑え、信号を平滑化する。実際の波形整形では、両者を組み合わせて適切なパルス幅と信号対雑音比を得る。
+
+\section{放射線測定}
+
+\subsection{放射線の種類と単位}
+
+代表的な放射線には、α線、β線、γ線がある。α線はヘリウム原子核、β線は電子または陽電子、γ線は高エネルギーの光子である。
+
+放射線に関する主な単位は次の通りである。
+
+\begin{description}
+  \item[Bq] 放射能の単位であり、1秒当たり1回の壊変を \(1\,\mathrm{Bq}\) とする。
+  \item[Gy] 吸収線量の単位であり、物質 \(1\,\mathrm{kg}\) 当たり \(1\,\mathrm{J}\) のエネルギーを吸収した場合を \(1\,\mathrm{Gy}\) とする。
+  \item[Sv] 放射線の種類による生体影響の違いを補正した線量当量の単位である。
+\end{description}
+
+\subsection{放射性崩壊}
+
+不安定な原子核が放射線を放出して別の状態へ移る現象を放射性崩壊という。単位時間当たりに原子核が崩壊する確率を崩壊定数 \(\lambda\) とすると、時刻 \(t\) に存在する原子核数 \(N(t)\) は次の方程式に従う：
+\begin{align*}
+  \bbn{N}{t}=-\lambda N。
+\end{align*}
+初期条件を \(N(0)=N_0\) とすると、原子核数は次のように減少する：
+\begin{align*}
+  N(t)=N_0e^{-\lambda t}。
+\end{align*}
+原子核数が初期値の半分になる時間を半減期 \(T_{1/2}\) という。定義から次の関係を得る：
+\begin{align*}
+  \frac{N_0}{2}
+  &=N_0e^{-\lambda T_{1/2}} \\
+  T_{1/2}
+  &=\frac{\ln2}{\lambda}。
+\end{align*}
+
+\subsection{荷電粒子と物質との相互作用}
+
+荷電粒子は、物質中の原子を励起または電離することでエネルギーを失う。重い荷電粒子の単位長さ当たりの平均エネルギー損失は、Bethe--Bloch方程式によって表される。
+
+低速領域では、エネルギー損失はおおむね \(1/\beta^2\) に比例して増加する。エネルギー損失が最小となる領域の粒子をminimum ionizing particle、すなわちMIPという。
+
+重い荷電粒子は飛程の終端付近で大きなエネルギーを失う。このエネルギー損失のピークをBraggピークという。
+
+\subsection{光子と物質との相互作用}
+
+γ線の光子は、物質中で少しずつエネルギーを失うのではない。相互作用しなかった光子は、元のエネルギーを保ったまま物質を通過する。
+
+単位体積当たりの標的粒子数を \(n\)、相互作用断面積を \(\sigma\) とする。厚さ \(dx\) の物質中で相互作用によって失われる光子数は、光子数 \(I\) に比例する：
+\begin{align*}
+  dI=-n\sigma I\,dx。
+\end{align*}
+変数分離して積分する：
+\begin{align*}
+  \int_{I_0}^{I(x)}\frac{1}{I}dI
+  &=-n\sigma\int_0^x dx \\
+  \ln\frac{I(x)}{I_0}
+  &=-n\sigma x。
+\end{align*}
+したがって、厚さ \(x\) の物質を通過した後の光子数は次のようになる：
+\begin{align*}
+  I(x)=I_0e^{-n\sigma x}。
+\end{align*}
+よって、光子数は物質の厚さに対して指数関数的に減少する。
+
+γ線と物質との主要な相互作用は、光電吸収、Compton散乱、電子対生成である。
+
+\subsubsection{光電吸収}
+
+光電吸収では、光子が束縛電子に全エネルギーを与え、電子が原子外へ放出される。放出された電子の運動エネルギー \(K_e\) は、光子エネルギー \(E_\gamma\) と電子の結合エネルギー \(E_{\mathrm{B}}\) を用いて次のように表される：
+\begin{align*}
+  K_e=E_\gamma-E_{\mathrm{B}}。
+\end{align*}
+光電吸収は低エネルギー領域で起こりやすく、原子番号 \(Z\) の大きい物質ほど断面積が大きい。
+
+\subsubsection{Compton散乱}
+
+Compton散乱では、光子が電子と散乱し、一部のエネルギーを電子へ与える。入射光子のエネルギーを \(E\)、散乱角を \(\theta\)、散乱後の光子エネルギーを \(E'\) とすると、エネルギーおよび運動量保存則より次の関係を得る：
+\begin{align*}
+  E'
+  =\frac{E}{
+    1+\dfrac{E}{m_ec^2}(1-\cos\theta)
+  }。
+\end{align*}
+反跳電子へ与えられるエネルギー \(T_e\) は次のようになる：
+\begin{align*}
+  T_e=E-E'。
+\end{align*}
+電子へ与えられるエネルギーが最大となるのは、光子が後方散乱される \(\theta=\pi\) の場合である。このときの反跳電子の最大エネルギーに対応する位置をCompton端という。
+
+\subsubsection{電子対生成}
+
+電子対生成では、光子のエネルギーから電子と陽電子が生成される。電子と陽電子の静止エネルギーの和が必要であるため、反応が起こるためのしきい値は次のようになる：
+\begin{align*}
+  E_{\mathrm{th}}
+  =2m_ec^2
+  =1.022\,\mathrm{MeV}。
+\end{align*}
+運動量保存のため、通常は原子核などの第三の粒子の近くで起こる。
+
+\subsection{シンチレーション検出器}
+
+シンチレータは、放射線によって励起された後、脱励起の際に光を放出する物質である。この発光をシンチレーションという。
+
+NaIやCsIなどの無機シンチレータは発光量が多く、エネルギー測定に適している。一方、プラスチックなどの有機シンチレータは応答が速く、時間測定に適している。
+
+シンチレータから出た微弱光は、光電子増倍管によって電気信号へ変換される。光電子増倍管では、光電面で生じた光電子を複数のダイノードで増倍し、全体として \(10^6\)～\(10^7\) 程度の増幅率を得る。
+
+\subsection{γ線エネルギースペクトル}
+
+γ線の全エネルギーが検出器内で失われた場合、全吸収ピークが現れる。一方、Compton散乱によって反跳電子だけが検出器内にエネルギーを落とし、散乱光子が外部へ出た場合には、連続的なCompton分布が現れる。
+
+Compton反跳電子へ渡される最大エネルギーに対応する端をCompton端という。また、電子対生成後に生じる消滅光子が検出器外へ逃げる場合には、エスケープピークが現れることがある。
+
+\subsection{気体検出器}
+
+気体検出器では、放射線によって生成された電子とイオンを電場によって集める。印加電圧を上げると、動作領域は再結合領域、電離箱領域、比例計数領域、有限比例領域、Geiger--Müller領域および連続放電領域へ変化する。
+
+電離箱領域では、一次電離によって生じた電子とイオンをほぼすべて回収する。比例計数領域では、電子なだれによる気体増幅が起こり、出力電荷が初期電離電子数に比例するため、放射線のエネルギー情報を得ることができる。
+
+Geiger--Müller領域では、放電が陽極線全体へ広がるため、入射放射線のエネルギーによらず、ほぼ一定の大きさの信号が得られる。Geiger--Müller計数管では、紫外光などによって放電が連続することを防ぐため、クエンチガスを加える。
+
+\section{実験データの統計処理（1）}
+
+\subsection{系統誤差と統計誤差}
+
+測定誤差は、主に系統誤差と統計誤差に分けられる。系統誤差は、装置の較正ずれや解析方法の偏りなどによって、測定値が特定の方向へずれる誤差である。原因が分かれば較正や補正によって小さくできる場合があるが、測定回数を増やすだけでは減少しない。
+
+統計誤差は、測定値がランダムに揺らぐことによって生じる誤差である。独立な測定を増やすことで、平均値に含まれる統計誤差を小さくできる。
+
+\subsection{平均と分散}
+
+\(n\) 個の測定値 \(x_1,x_2,\ldots,x_n\) が得られたとする。このとき、算術平均は次のように定義される：
+\begin{align*}
+  \bar{x}
+  =\frac{1}{n}\ssum{i}{1}{n}x_i。
+\end{align*}
+測定値の広がりを表す分散は次のように定義される：
+\begin{align*}
+  \sigma^2
+  =\frac{1}{n}\ssum{i}{1}{n}(x_i-\bar{x})^2。
+\end{align*}
+標準偏差は分散の平方根であり、次のようになる：
+\begin{align*}
+  \sigma
+  =\sqrt{
+    \frac{1}{n}\ssum{i}{1}{n}(x_i-\bar{x})^2
+  }。
+\end{align*}
+標準偏差は、個々の測定値が平均値の周囲にどの程度広がっているかを表す。
+
+\subsection{不偏分散}
+
+有限個の標本から母分散を推定する場合、測定値と標本平均との差には次の制約がある：
+\begin{align*}
+  \ssum{i}{1}{n}(x_i-\bar{x})=0。
+\end{align*}
+したがって、独立に選べる偏差は \(n-1\) 個である。このため、母分散の不偏推定量として次の不偏分散を用いる：
+\begin{align*}
+  s^2
+  =\frac{1}{n-1}
+  \ssum{i}{1}{n}(x_i-\bar{x})^2。
+\end{align*}
+ここで、\(n-1\) が自由度に対応する。
+
+\subsection{標準誤差}
+
+標準偏差が個々の測定値の広がりを表すのに対し、標準誤差は標本平均の不確かさを表す。
+
+独立な測定値 \(X_i\) が共通の分散 \(\sigma^2\) を持つとする。標本平均は次のように表される：
+\begin{align*}
+  \bar{X}
+  =\frac{1}{n}\ssum{i}{1}{n}X_i。
+\end{align*}
+独立な確率変数の和の分散は各分散の和となるため、標本平均の分散は次のようになる：
+\begin{align*}
+  V(\bar{X})
+  &=V\left(
+    \frac{1}{n}\ssum{i}{1}{n}X_i
+  \right) \\
+  &=\frac{1}{n^2}
+    \ssum{i}{1}{n}V(X_i) \\
+  &=\frac{1}{n^2}n\sigma^2 \\
+  &=\frac{\sigma^2}{n}。
+\end{align*}
+したがって、平均値の標準誤差は次のようになる：
+\begin{align*}
+  \sigma_{\bar{x}}
+  =\frac{\sigma}{\sqrt{n}}。
+\end{align*}
+よって、誤差を半分にするためには、測定回数を4倍にする必要がある。
+
+\subsection{誤差伝播}
+
+独立な測定量 \(x_1,x_2,\ldots,x_n\) から、関数 \(f(x_1,x_2,\ldots,x_n)\) を求める。各測定量の誤差が十分小さい場合、平均値の周囲で \(f\) を一次までTaylor展開する：
+\begin{align*}
+  \Delta f
+  \simeq
+  \ssum{i}{1}{n}
+  \hb{f}{x_i}\Delta x_i。
+\end{align*}
+各測定量が独立である場合、交差項の期待値は0となる。したがって、\(f\) の分散は次のようになる：
+\begin{align*}
+  \sigma_f^2
+  =\ssum{i}{1}{n}
+  \left(
+    \hb{f}{x_i}
+  \right)^2
+  \sigma_{x_i}^2。
+\end{align*}
+測定量の間に相関がある場合には、共分散を含む項も必要となり、一般には次のように表される：
+\begin{align*}
+  \sigma_f^2
+  =
+  \ssum{i}{1}{n}\ssum{j}{1}{n}
+  \hb{f}{x_i}
+  \hb{f}{x_j}
+  \operatorname{Cov}(x_i,x_j)。
+\end{align*}
+
+特に、次の形の量を考える：
+\begin{align*}
+  z=cx^ay^b。
+\end{align*}
+両辺の対数を取る：
+\begin{align*}
+  \ln z=\ln c+a\ln x+b\ln y。
+\end{align*}
+これを微分する：
+\begin{align*}
+  \frac{dz}{z}
+  =a\frac{dx}{x}+b\frac{dy}{y}。
+\end{align*}
+\(x\) と \(y\) が独立である場合、相対誤差は次のように伝播する：
+\begin{align*}
+  \left(\frac{\sigma_z}{z}\right)^2
+  =
+  a^2\left(\frac{\sigma_x}{x}\right)^2
+  +b^2\left(\frac{\sigma_y}{y}\right)^2。
+\end{align*}
+
+\subsection{二項分布}
+
+1回の試行で、ある事象が起こる確率を \(p\)、起こらない確率を \(1-p\) とする。独立な試行を \(n\) 回行ったとき、その事象が \(k\) 回起こる確率は次の二項分布で表される：
+\begin{align*}
+  P(k;n,p)
+  =\binom{n}{k}p^k(1-p)^{n-k}。
+\end{align*}
+二項分布の平均、分散、標準偏差は、それぞれ次のようになる：
+\begin{align*}
+  \langle k\rangle&=np \\
+  V(k)&=np(1-p) \\
+  \sigma_k&=\sqrt{np(1-p)}。
+\end{align*}
+検出効率を \(\varepsilon=k/n\) によって推定する場合、分散は次のようになる：
+\begin{align*}
+  V(\varepsilon)
+  &=V\left(\frac{k}{n}\right) \\
+  &=\frac{1}{n^2}V(k) \\
+  &=\frac{p(1-p)}{n}。
+\end{align*}
+したがって、検出効率の標準偏差は次のようになる：
+\begin{align*}
+  \sigma_\varepsilon
+  =\sqrt{\frac{p(1-p)}{n}}。
+\end{align*}
+
+\subsection{重要語句}
+
+\begin{description}
+  \item[算術平均] 測定値の和を測定数で割った値である。
+  \item[中央値] 測定値を大きさの順に並べたときの中央の値である。
+  \item[最頻値] 最も頻繁に現れる値である。
+  \item[分散] 平均からの偏差の二乗平均である。
+  \item[標準偏差] 確率分布または個々の測定値の広がりを表す。
+  \item[標準誤差] 標本平均などの推定量の不確かさを表す。
+  \item[不偏分散] 有限標本から母分散を偏りなく推定するための量である。
+  \item[自由度] 独立に選ぶことができる情報の数である。
+  \item[誤差伝播] 直接測定量の誤差から、それらの関数として求める物理量の誤差を計算することである。
+  \item[二項分布] 独立な二択試行を繰り返したときの成功回数の分布である。
+\end{description}
+
+\section{実験データの統計処理（2）}
+
+\subsection{Poisson分布}
+
+1回当たりの事象発生確率 \(p\) が非常に小さく、試行回数 \(N\) が大きく、積 \(Np\) が有限な場合を考える。このとき、二項分布はPoisson分布へ移行する。
+
+二項分布において、平均発生回数を次のように定義する：
+\begin{align*}
+  \mu=Np。
+\end{align*}
+\(N\) 回の試行で事象が \(r\) 回起こる確率は次のようになる：
+\begin{align*}
+  P(r;N,p)
+  =\binom{N}{r}p^r(1-p)^{N-r}。
+\end{align*}
+ここで \(p=\mu/N\) を代入する：
+\begin{align*}
+  P(r;N,p)
+  =
+  \frac{N!}{r!(N-r)!}
+  \left(\frac{\mu}{N}\right)^r
+  \left(1-\frac{\mu}{N}\right)^{N-r}。
+\end{align*}
+\(N\to\infty\)、\(p\to0\)、\(Np=\mu\) を一定とする極限では、次の関係を用いる：
+\begin{align*}
+  \frac{N!}{(N-r)!N^r}&\longrightarrow1 \\
+  \left(1-\frac{\mu}{N}\right)^N&\longrightarrow e^{-\mu} \\
+  \left(1-\frac{\mu}{N}\right)^{-r}&\longrightarrow1。
+\end{align*}
+したがって、\(r\) 回の事象が起こる確率は次のようになる：
+\begin{align*}
+  P(r;\mu)
+  =\frac{e^{-\mu}\mu^r}{r!}。
+\end{align*}
+これをPoisson分布という。放射線の計数など、一定の平均頻度で互いに独立に発生する事象の回数はPoisson分布に従う。
+
+\subsection{Poisson分布の平均と分散}
+
+Poisson分布の平均は、定義に従って次のように求められる：
+\begin{align*}
+  \langle r\rangle
+  &=\ssum{r}{0}{\infty}
+    r\frac{e^{-\mu}\mu^r}{r!} \\
+  &=\mu e^{-\mu}
+    \ssum{r}{1}{\infty}
+    \frac{\mu^{r-1}}{(r-1)!}。
+\end{align*}
+ここで \(s=r-1\) と置く：
+\begin{align*}
+  \langle r\rangle
+  &=\mu e^{-\mu}
+    \ssum{s}{0}{\infty}
+    \frac{\mu^s}{s!} \\
+  &=\mu e^{-\mu}e^\mu \\
+  &=\mu。
+\end{align*}
+また、二乗平均を求めるために \(r^2=r(r-1)+r\) を用いる：
+\begin{align*}
+  \langle r^2\rangle
+  &=
+  \ssum{r}{0}{\infty}
+  \left\{r(r-1)+r\right\}
+  \frac{e^{-\mu}\mu^r}{r!} \\
+  &=
+  \mu^2e^{-\mu}
+  \ssum{r}{2}{\infty}
+  \frac{\mu^{r-2}}{(r-2)!}
+  +\langle r\rangle \\
+  &=\mu^2+\mu。
+\end{align*}
+したがって、分散は次のようになる：
+\begin{align*}
+  V(r)
+  &=\langle r^2\rangle-\langle r\rangle^2 \\
+  &=(\mu^2+\mu)-\mu^2 \\
+  &=\mu。
+\end{align*}
+以上より、Poisson分布の平均、分散、標準偏差は次の通りである：
+\begin{align*}
+  \langle r\rangle&=\mu \\
+  V(r)&=\mu \\
+  \sigma_r&=\sqrt{\mu}。
+\end{align*}
+したがって、相対的な統計誤差は次のようになる：
+\begin{align*}
+  \frac{\sigma_r}{\langle r\rangle}
+  =\frac{1}{\sqrt{\mu}}。
+\end{align*}
+例えば、100事象を計数した場合には約10％、10000事象を計数した場合には約1％の相対誤差が生じる。したがって、統計量を増やすと相対誤差は小さくなる。
+
+\subsection{Poisson分布の最頻値}
+
+隣り合う確率の比を取る：
+\begin{align*}
+  \frac{P(r;\mu)}{P(r-1;\mu)}
+  &=
+  \frac{e^{-\mu}\mu^r}{r!}
+  \frac{(r-1)!}{e^{-\mu}\mu^{r-1}} \\
+  &=\frac{\mu}{r}。
+\end{align*}
+したがって、\(r<\mu\) では \(P(r;\mu)>P(r-1;\mu)\) となり、確率は \(r\) とともに増加する。一方、\(r>\mu\) では確率は減少する。
+
+\(\mu\) が整数である場合には、\(r=\mu-1\) と \(r=\mu\) における確率が等しい：
+\begin{align*}
+  P(\mu;\mu)=P(\mu-1;\mu)。
+\end{align*}
+したがって、\(\mu\) が整数である場合には \(\mu-1\) と \(\mu\) の二つが最頻値となる。\(\mu\) が整数でない場合には、\(\mu\) を超えない最大の整数が最頻値となる。
+
+\subsection{事象間隔の分布}
+
+単位時間当たり平均 \(\eta\) 回の頻度で事象が発生するPoisson過程を考える。時刻0から \(t\) まで事象が起こらない確率は、期待値を \(\eta t\) として次のようになる：
+\begin{align*}
+  P(0;\eta t)=e^{-\eta t}。
+\end{align*}
+続く微小時間 \(dt\) の間に1回事象が起こる確率は、\(dt\) が十分小さいとき次のようになる：
+\begin{align*}
+  P(1;\eta dt)
+  &=\eta dt\,e^{-\eta dt} \\
+  &\simeq\eta dt。
+\end{align*}
+したがって、次の事象が時刻 \(t\) から \(t+dt\) の間に起こる確率は次のようになる：
+\begin{align*}
+  P(0;\eta t)P(1;\eta dt)
+  \simeq\eta e^{-\eta t}dt。
+\end{align*}
+よって、待ち時間の確率密度は次の指数分布となる：
+\begin{align*}
+  f(t)=\eta e^{-\eta t}。
+\end{align*}
+平均待ち時間を求める：
+\begin{align*}
+  \langle t\rangle
+  &=\int_0^\infty t\eta e^{-\eta t}dt \\
+  &=\frac{1}{\eta}。
+\end{align*}
+したがって、単位時間当たりの事象発生率が \(\eta\) である場合、平均待ち時間は \(1/\eta\) である。
+
+\subsection{正規分布}
+
+平均を \(\mu\)、分散を \(\sigma^2\) とする正規分布は、次の確率密度関数で表される：
+\begin{align*}
+  f(x)
+  =\frac{1}{\sqrt{2\pi\sigma^2}}
+  \exp\left\{
+    -\frac{(x-\mu)^2}{2\sigma^2}
+  \right\}。
+\end{align*}
+正規分布において、平均値の周囲に含まれる確率は次の通りである。
+
+\begin{center}
+  \begin{tabular}{c|c}
+    範囲 & 範囲内に含まれる確率 \\
+    \hline
+    \(\mu\pm1\sigma\) & 約68.3％ \\
+    \(\mu\pm2\sigma\) & 約95.5％ \\
+    \(\mu\pm3\sigma\) & 約99.7％
+  \end{tabular}
+\end{center}
+
+また、中央に90％、95％、99％の確率を含む範囲は次の通りである。
+
+\begin{center}
+  \begin{tabular}{c|c}
+    範囲 & 範囲内に含まれる確率 \\
+    \hline
+    \(\mu\pm1.64\sigma\) & 約90.0％ \\
+    \(\mu\pm1.96\sigma\) & 約95.0％ \\
+    \(\mu\pm2.58\sigma\) & 約99.0％
+  \end{tabular}
+\end{center}
+
+平均から \(3\sigma\) より外側に出る確率は、両側を合わせて約0.3％であり、およそ1000回に3回である。素粒子物理では、新粒子の発見を主張する基準として \(5\sigma\) が用いられる。標準正規分布において、平均から片側 \(5\sigma\) 以上離れる確率は約 \(2.9\times10^{-7}\) である。
+
+平均値 \(\mu\) が十分大きい場合、Poisson分布は平均 \(\mu\)、分散 \(\mu\) の正規分布によって近似できる。
+
+\subsection{標準正規分布}
+
+確率変数 \(x\) が平均 \(\mu\)、分散 \(\sigma^2\) の正規分布に従うとする。このとき、次の変数変換を行う：
+\begin{align*}
+  z=\frac{x-\mu}{\sigma}。
+\end{align*}
+変換後の \(z\) は、平均0、分散1の標準正規分布に従う：
+\begin{align*}
+  f(z)
+  =\frac{1}{\sqrt{2\pi}}
+  \exp\left(-\frac{z^2}{2}\right)。
+\end{align*}
+この操作を標準化という。標準化によって、平均や標準偏差が異なる正規分布を共通の標準正規分布として扱うことができる。
+
+\subsection{中心極限定理}
+
+互いに独立で同一の確率分布に従う確率変数を \(X_1,X_2,\ldots,X_n\) とする。元の分布の平均と分散を次のように置く：
+\begin{align*}
+  E(X_i)&=\mu \\
+  V(X_i)&=\sigma^2。
+\end{align*}
+これらの和を次のように定義する：
+\begin{align*}
+  S_n=\ssum{i}{1}{n}X_i。
+\end{align*}
+期待値の線形性より、和の期待値は次のようになる：
+\begin{align*}
+  E(S_n)
+  &=\ssum{i}{1}{n}E(X_i) \\
+  &=n\mu。
+\end{align*}
+また、各確率変数が独立であるため、和の分散は次のようになる：
+\begin{align*}
+  V(S_n)
+  &=\ssum{i}{1}{n}V(X_i) \\
+  &=n\sigma^2。
+\end{align*}
+\(n\) が十分大きいとき、元の確率分布の形によらず、標準化された和：
+\begin{align*}
+  \frac{S_n-n\mu}{\sqrt{n}\sigma}
+\end{align*}
+は標準正規分布に近づく。これを中心極限定理という。
+
+標本平均を次のように定義する：
+\begin{align*}
+  \bar{X}_n=\frac{S_n}{n}。
+\end{align*}
+標本平均の期待値と分散は次のようになる：
+\begin{align*}
+  E(\bar{X}_n)
+  &=\frac{1}{n}E(S_n) \\
+  &=\mu
+\end{align*}
+および
+\begin{align*}
+  V(\bar{X}_n)
+  &=\frac{1}{n^2}V(S_n) \\
+  &=\frac{\sigma^2}{n}。
+\end{align*}
+したがって、標本平均を標準化すると次のようになる：
+\begin{align*}
+  \frac{\bar{X}_n-\mu}{\sigma/\sqrt{n}}
+  =\frac{S_n-n\mu}{\sqrt{n}\sigma}。
+\end{align*}
+よって、\(n\) が十分大きい場合、標本平均は平均 \(\mu\)、標準偏差 \(\sigma/\sqrt{n}\) の正規分布に近づく。以上より、測定回数を増やすことで標本平均の分布の幅が小さくなり、母平均をより精度よく推定できることが示された。
+
+\subsection{\(\chi^2\)統計量}
+
+各測定値 \(y_i\) が、平均 \(\mu_i\)、標準偏差 \(\sigma_i\) の正規分布に従うとする。このとき、次の量を定義する：
+\begin{align*}
+  \chi^2
+  =\ssum{i}{1}{n}
+  \frac{(y_i-\mu_i)^2}{\sigma_i^2}。
+\end{align*}
+各項は、測定値と予測値のずれを標準偏差で規格化した量の二乗である。したがって、\(\chi^2\)はデータ全体とモデルとのずれの大きさを表す。
+
+互いに独立な標準正規分布に従う確率変数 \(z_i\) に対して：
+\begin{align*}
+  \chi^2=\ssum{i}{1}{n}z_i^2
+\end{align*}
+と定義した量は、自由度 \(n\) の\(\chi^2\)分布に従う。
+
+データ点が \(n\) 個あり、Fitによって \(m\) 個のパラメータを決定した場合、自由度は次のようになる：
+\begin{align*}
+  \mathrm{NDF}=n-m。
+\end{align*}
+ここで、NDFはnumber of degrees of freedomを表す。換算\(\chi^2\)は次のように定義される：
+\begin{align*}
+  \chi^2_{\mathrm{reduced}}
+  =\frac{\chi^2}{\mathrm{NDF}}。
+\end{align*}
+モデルと誤差評価が妥当であり、自由度が十分大きい場合には、\(\chi^2\)はおおむね自由度と同程度になる。したがって、換算\(\chi^2\)はおおむね1となる。
+
+換算\(\chi^2\)が極端に大きい場合には、モデルが不適切である、誤差を過小評価している、または外れ値が存在する可能性がある。一方、極端に小さい場合には、誤差を過大評価している、またはデータ間の相関を無視している可能性がある。
+
+\subsection{\(p\)値}
+
+観測された\(\chi^2\)の値を \(\chi^2_{\mathrm{obs}}\) とする。自由度 \(\nu\) の\(\chi^2\)分布の確率密度を \(f_\nu(x)\) とすると、\(p\)値は次のように定義される：
+\begin{align*}
+  p
+  =\int_{\chi^2_{\mathrm{obs}}}^{\infty}
+  f_\nu(x)\,dx。
+\end{align*}
+これは、仮定したモデルが正しいとして、観測された値以上に大きな\(\chi^2\)が偶然得られる確率である。
+
+\(p\)値が非常に小さい場合には、モデルとデータが一致しにくいことを示す。一方、\(p\)値が100％に極端に近い場合には、測定誤差を過大評価している、またはデータ点の間に強い相関がある可能性がある。
+
+ただし、\(p\)値は帰無仮説が正しい確率ではない。また、帰無仮説を棄却できなかったことは、帰無仮説が正しいと証明したことを意味しない。
+
+\subsection{信頼度と有意水準}
+
+仮説検定では、帰無仮説を棄却する基準となる確率を有意水準 \(\alpha\) という。信頼度との間には次の関係がある：
+\begin{align*}
+  \text{有意水準}
+  =1-\text{信頼度}。
+\end{align*}
+例えば、信頼度95％に対応する有意水準は5％である。検定において \(p\)値が有意水準より小さい場合には、帰無仮説を棄却する。この場合、「有意水準5％で帰無仮説を棄却した」のように表現する。
+
+一方、母数推定において指定した信頼度で母数を含むように構成した区間を信頼区間という。仮説検定における有意水準と、母数推定における信頼区間は関連しているが、同一の概念ではない点に注意する。
+
+\subsection{Pearsonの\(\chi^2\)検定}
+
+観測度数 \(O_i\) と、帰無仮説から予測される期待度数 \(E_i\) を比較する場合、Pearsonの\(\chi^2\)統計量は次のように定義される：
+\begin{align*}
+  \chi^2
+  =\ssum{i}{1}{k}
+  \frac{(O_i-E_i)^2}{E_i}。
+\end{align*}
+分母には観測度数ではなく、帰無仮説から得られる期待度数を用いる。
+
+例として、4種類の車A、B、C、Dの期待割合がそれぞれ40％、30％、20％、10％であるとする。100台を調査した場合、期待度数は次のようになる：
+\begin{align*}
+  (E_A,E_B,E_C,E_D)
+  =(40,30,20,10)。
+\end{align*}
+観測度数が \((37,26,25,12)\) であった場合、\(\chi^2\)は次のようになる：
+\begin{align*}
+  \chi^2
+  &=
+  \frac{(37-40)^2}{40}
+  +\frac{(26-30)^2}{30}
+  +\frac{(25-20)^2}{20}
+  +\frac{(12-10)^2}{10} \\
+  &=
+  \frac{9}{40}
+  +\frac{16}{30}
+  +\frac{25}{20}
+  +\frac{4}{10} \\
+  &\simeq2.41。
+\end{align*}
+4つの度数の合計が100に固定されているため、独立な度数は3個である。したがって、自由度は次のようになる：
+\begin{align*}
+  \mathrm{NDF}=4-1=3。
+\end{align*}
+自由度3の\(\chi^2\)分布における有意水準5％の臨界値は約7.82である。ここでは \(2.41<7.82\) であるため、有意水準5％では帰無仮説を棄却できない。すなわち、観測された度数と期待される割合との間に、統計的に有意な不一致は認められない。
+
+\subsection{最尤法}
+
+確率密度関数 \(f(x;a)\) に従う独立な観測値 \(x_1,x_2,\ldots,x_n\) が得られたとする。ここで、\(a\) は推定したいパラメータであり、複数成分を持ってもよい。
+
+独立な観測値が同時に得られる確率密度は、それぞれの確率密度の積で表される。したがって、観測されたデータに対する尤度関数を次のように定義する：
+\begin{align*}
+  L(a)=\prod_{i=1}^{n}f(x_i;a)。
+\end{align*}
+観測されたデータに対して尤度を最大にするパラメータ \(a\) を推定値として採用する方法を最尤法という。
+
+積よりも和の方が微分しやすく、また非常に小さい数の積による数値的な問題を避けられるため、通常は対数尤度を用いる：
+\begin{align*}
+  \ln L(a)
+  =\ssum{i}{1}{n}\ln f(x_i;a)。
+\end{align*}
+対数関数は単調増加関数であるため、尤度を最大にすることと対数尤度を最大にすることは等価である。最尤推定値 \(\hat{a}\) は次の条件によって求める：
+\begin{align*}
+  \left.
+  \hb{\ln L}{a}
+  \right|_{a=\hat{a}}
+  =0。
+\end{align*}
+さらに、この点が極大値を与えるためには、次の条件を満たす必要がある：
+\begin{align*}
+  \left.
+  \nhb{2}{\ln L}{a}
+  \right|_{a=\hat{a}}
+  <0。
+\end{align*}
+
+\subsection{正規分布に対する最尤法}
+
+観測値 \(x_i\) が平均 \(\mu\)、分散 \(\sigma^2\) の正規分布に従うとする。尤度関数は次のようになる：
+\begin{align*}
+  L(\mu,\sigma)
+  =
+  \prod_{i=1}^{n}
+  \frac{1}{\sqrt{2\pi\sigma^2}}
+  \exp\left\{
+    -\frac{(x_i-\mu)^2}{2\sigma^2}
+  \right\}。
+\end{align*}
+対数を取る：
+\begin{align*}
+  \ln L
+  =
+  -\frac{n}{2}\ln(2\pi\sigma^2)
+  -\frac{1}{2\sigma^2}
+  \ssum{i}{1}{n}(x_i-\mu)^2。
+\end{align*}
+まず、\(\mu\) について偏微分する：
+\begin{align*}
+  \hb{\ln L}{\mu}
+  =
+  \frac{1}{\sigma^2}
+  \ssum{i}{1}{n}(x_i-\mu)。
+\end{align*}
+これを0と置く：
+\begin{align*}
+  \ssum{i}{1}{n}(x_i-\hat{\mu})&=0 \\
+  \ssum{i}{1}{n}x_i-n\hat{\mu}&=0。
+\end{align*}
+したがって、平均の最尤推定値は次のようになる：
+\begin{align*}
+  \hat{\mu}
+  =\frac{1}{n}
+  \ssum{i}{1}{n}x_i。
+\end{align*}
+
+次に、\(v=\sigma^2\) と置き、\(v\) について偏微分する：
+\begin{align*}
+  \ln L
+  =
+  -\frac{n}{2}\ln(2\pi v)
+  -\frac{1}{2v}
+  \ssum{i}{1}{n}(x_i-\mu)^2。
+\end{align*}
+したがって、次の式を得る：
+\begin{align*}
+  \hb{\ln L}{v}
+  =
+  -\frac{n}{2v}
+  +\frac{1}{2v^2}
+  \ssum{i}{1}{n}(x_i-\mu)^2。
+\end{align*}
+これを0と置き、\(\mu=\hat{\mu}\) を代入する：
+\begin{align*}
+  -\frac{n}{2\hat{v}}
+  +\frac{1}{2\hat{v}^2}
+  \ssum{i}{1}{n}(x_i-\hat{\mu})^2
+  =0。
+\end{align*}
+両辺に \(2\hat{v}^2\) を掛ける：
+\begin{align*}
+  -n\hat{v}
+  +\ssum{i}{1}{n}(x_i-\hat{\mu})^2
+  =0。
+\end{align*}
+よって、分散の最尤推定値は次のようになる：
+\begin{align*}
+  \hat{\sigma}^2
+  =\frac{1}{n}
+  \ssum{i}{1}{n}(x_i-\hat{\mu})^2。
+\end{align*}
+ここで、最尤推定による分散の分母は \(n\) であり、不偏分散の分母 \(n-1\) とは異なる。最尤推定量は尤度を最大にする量であるが、有限標本において必ずしも不偏推定量とはならない。
+
+\subsection{誤差行列}
+
+複数のパラメータ \(a_1,a_2,\ldots,a_m\) を推定する場合、対数尤度の最大値付近における曲率を用いて誤差を評価する。対数尤度を最尤推定値 \(\hat{\vect{a}}\) の周囲で2次までTaylor展開すると、1階微分が0であるため、次のようになる：
+\begin{align*}
+  \ln L(\vect{a})
+  \simeq
+  \ln L(\hat{\vect{a}})
+  +\frac{1}{2}
+  \ssum{i}{1}{m}\ssum{j}{1}{m}
+  (a_i-\hat{a}_i)
+  \left.
+  \frac{\partial^2\ln L}
+  {\partial a_i\partial a_j}
+  \right|_{\vect{a}=\hat{\vect{a}}}
+  (a_j-\hat{a}_j)。
+\end{align*}
+対数尤度は最大値付近で下向きの曲率を持つため、次の行列を定義する：
+\begin{align*}
+  H_{ij}
+  =
+  -\left.
+  \frac{\partial^2\ln L}
+  {\partial a_i\partial a_j}
+  \right|_{\vect{a}=\hat{\vect{a}}}。
+\end{align*}
+この逆行列：
+\begin{align*}
+  U=H^{-1}
+\end{align*}
+を誤差行列とみなす。対角成分 \(U_{ii}\) はパラメータ \(a_i\) の分散に対応し、非対角成分 \(U_{ij}\) はパラメータ \(a_i\) と \(a_j\) の共分散に対応する。
+
+したがって、各パラメータの標準誤差は次のようになる：
+\begin{align*}
+  \sigma_{a_i}=\sqrt{U_{ii}}。
+\end{align*}
+また、相関係数は次のように定義される：
+\begin{align*}
+  \rho_{ij}
+  =\frac{U_{ij}}{\sqrt{U_{ii}U_{jj}}}。
+\end{align*}
+誤差行列を対角化すると、互いに相関しない新しいパラメータ軸を求めることができる。
+
+\subsection{最小二乗法}
+
+測定データ \((x_i,y_i)\) が \(n\) 個あり、各 \(y_i\) の標準偏差を \(\sigma_i\) とする。モデル関数 \(f(x;\vect{a})\) に含まれる \(m\) 個のパラメータを決定する問題を考える。ただし、\(n>m\) とする。
+
+測定値とモデルの差を各測定点の標準偏差で規格化し、その二乗和を次のように定義する：
+\begin{align*}
+  S(\vect{a})
+  =\ssum{i}{1}{n}
+  \frac{
+    \left\{
+      y_i-f(x_i;\vect{a})
+    \right\}^2
+  }{\sigma_i^2}。
+\end{align*}
+この \(S(\vect{a})\) を最小にするパラメータを求める方法を最小二乗法という。最小値を与える条件は次のようになる：
+\begin{align*}
+  \hb{S}{a_j}=0
+  \qquad
+  (j=1,2,\ldots,m)。
+\end{align*}
+
+各測定値の誤差が独立な正規分布に従う場合、各データ点の確率密度は次のようになる：
+\begin{align*}
+  f_i(y_i;\vect{a})
+  =
+  \frac{1}{\sqrt{2\pi\sigma_i^2}}
+  \exp\left[
+    -\frac{
+      \left\{
+        y_i-f(x_i;\vect{a})
+      \right\}^2
+    }{2\sigma_i^2}
+  \right]。
+\end{align*}
+したがって、尤度関数は次のようになる：
+\begin{align*}
+  L(\vect{a})
+  &=
+  \prod_{i=1}^{n}f_i(y_i;\vect{a}) \\
+  &\propto
+  \exp\left\{
+    -\frac{1}{2}S(\vect{a})
+  \right\}。
+\end{align*}
+対数を取ると、次の関係を得る：
+\begin{align*}
+  \ln L(\vect{a})
+  =\text{定数}-\frac{1}{2}S(\vect{a})。
+\end{align*}
+したがって、尤度を最大にすることは \(S\) を最小にすることと等価である。よって、独立な正規分布に従う誤差のもとでは、最尤法と最小二乗法は同じ推定値を与える。
+
+\subsection{\(\chi^2\)とパラメータ誤差}
+
+1個のパラメータ \(a\) について、最小値を与える値を \(\hat{a}\) とする。\(S(a)\) を \(\hat{a}\) の周囲でTaylor展開する：
+\begin{align*}
+  S(a)
+  &=
+  S(\hat{a})
+  +\left.
+  \bbn{S}{a}
+  \right|_{a=\hat{a}}
+  (a-\hat{a}) \\
+  &\quad
+  +\frac{1}{2}
+  \left.
+  \nbbn{2}{S}{a}
+  \right|_{a=\hat{a}}
+  (a-\hat{a})^2
+  +\cdots。
+\end{align*}
+極小点では1階微分が0であるため、次のようになる：
+\begin{align*}
+  S(a)
+  \simeq
+  S(\hat{a})
+  +\frac{1}{2}
+  \left.
+  \nbbn{2}{S}{a}
+  \right|_{a=\hat{a}}
+  (a-\hat{a})^2。
+\end{align*}
+パラメータの標準誤差を \(\sigma_a\) とすると、極小値付近では次のように書ける：
+\begin{align*}
+  S(a)
+  \simeq
+  S(\hat{a})
+  +\frac{(a-\hat{a})^2}{\sigma_a^2}。
+\end{align*}
+したがって、\(a=\hat{a}\pm\sigma_a\) を代入すると、次の関係を得る：
+\begin{align*}
+  S(\hat{a}\pm\sigma_a)
+  \simeq S(\hat{a})+1。
+\end{align*}
+よって、1個のパラメータについて、他のパラメータを適切に再最適化した場合には、\(\Delta\chi^2=1\) が \(1\sigma\) の誤差に対応する。
+
+\section{重要語句のまとめ}
+
+\subsection{真空技術}
+
+\begin{description}
+  \item[排気速度] ポンプが単位時間当たりに排気する気体体積を表す量である。
+  \item[流量] 圧力と体積流量の積であり、真空技術では \(Q=pS\) と表される。
+  \item[到達真空度] 漏れやガス放出のため、それ以上は低下しない定常圧力である。
+  \item[コンダクタンス] 配管中の気体の流れやすさを表す量である。
+  \item[平均自由行程] 気体分子が他の分子と衝突するまでに進む平均距離である。
+  \item[Knudsen数] 平均自由行程と装置の代表長さとの比であり、気体の流れの状態を判定するために用いる。
+\end{description}
+
+\subsection{光学測定}
+
+\begin{description}
+  \item[Poyntingベクトル] 電磁場のエネルギー流密度を表すベクトルである。
+  \item[偏光] 光の電場ベクトルの振動状態である。
+  \item[Jonesベクトル] 偏光状態を複素2成分ベクトルによって表す方法である。
+  \item[s偏光] 電場が入射面に垂直な偏光である。
+  \item[p偏光] 電場が入射面内にある偏光である。
+  \item[Fresnel係数] 境界面における反射波および透過波の振幅比を表す係数である。
+  \item[Brewster角] p偏光の反射率が0となる入射角である。
+  \item[コヒーレンス] 複数の光の間で位相関係が保たれる性質である。
+  \item[Fraunhofer回折] 遠方場における回折であり、開口関数のFourier変換として表される。
+  \item[Fresnel回折] 観測面が開口に比較的近い近接場における回折である。
+\end{description}
+
+\subsection{信号処理}
+
+\begin{description}
+  \item[過渡現象] スイッチ操作などの後、回路が定常状態へ移る途中の時間変化である。
+  \item[時定数] 回路や装置の応答速度を表す時間尺度である。
+  \item[オペアンプ] 高い電圧増幅率を持つ差動増幅器である。
+  \item[インピーダンス] 交流回路における電圧と電流の複素比である。
+  \item[リアクタンス] インピーダンスの虚数部分であり、コイルやコンデンサによる交流への抵抗を表す。
+  \item[特性インピーダンス] 伝送線路上を同一方向へ進む電圧波と電流波の比である。
+  \item[インピーダンス整合] 負荷インピーダンスを伝送線路の特性インピーダンスに等しくし、信号反射を防ぐことである。
+  \item[プリアンプ] 検出器の近くで微弱信号を最初に増幅する回路である。
+  \item[波形整形] 微分回路や積分回路などを用いて、パルス形状と信号対雑音比を調整することである。
+\end{description}
+
+\subsection{放射線測定}
+
+\begin{description}
+  \item[Bethe--Bloch方程式] 重い荷電粒子の物質中における平均的な電離損失を表す式である。
+  \item[MIP] 物質中での平均電離損失が最小付近にある粒子である。
+  \item[光電吸収] 光子が束縛電子に全エネルギーを与える過程である。
+  \item[Compton散乱] 光子が電子と散乱し、エネルギーの一部を電子へ与える過程である。
+  \item[電子対生成] 光子から電子と陽電子の対が生成される過程である。
+  \item[シンチレーション] 放射線によって励起された物質が、脱励起するときに光を放出する現象である。
+  \item[全吸収ピーク] 入射γ線の全エネルギーが検出器内で失われた場合に現れるピークである。
+  \item[Compton端] Compton反跳電子へ渡される最大エネルギーに対応する位置である。
+  \item[比例計数領域] 出力電荷が初期電離電子数に比例する気体検出器の動作領域である。
+  \item[Geiger--Müller領域] 入射エネルギーによらず、ほぼ一定の大きさの信号を生じる動作領域である。
+  \item[クエンチガス] 紫外光などによる放電の継続を抑えるために加える気体である。
+\end{description}
+
+\subsection{統計処理}
+
+\begin{description}
+  \item[Poisson分布] 発生確率が小さく試行回数が大きい場合の事象数を表す離散確率分布である。
+  \item[正規分布] 平均と分散によって定まり、平均値の周囲に左右対称な形を持つ連続確率分布である。
+  \item[中心極限定理] 独立な多数の確率変数の和や平均が、元の分布の形によらず正規分布に近づくという定理である。
+  \item[\(\chi^2\)] 測定値と予測値との差を各測定誤差で規格化した二乗和である。
+  \item[換算\(\chi^2\)] \(\chi^2\)を自由度で割った量であり、モデルと誤差評価が妥当であればおおむね1となる。
+  \item[\(p\)値] 帰無仮説が正しいと仮定したとき、観測結果以上に極端な結果が得られる確率である。
+  \item[有意水準] 帰無仮説を棄却する基準として事前に定める確率である。
+  \item[尤度] パラメータを固定したときに、観測されたデータが得られる尤もらしさを表す量である。
+  \item[最尤法] 観測データに対する尤度を最大にするパラメータを推定値とする方法である。
+  \item[誤差行列] 各推定パラメータの分散と、パラメータ間の共分散を成分として持つ行列である。
+  \item[最小二乗法] 測定値とモデルとの差の二乗和を最小にするようにパラメータを決定する方法である。
+\end{description}
+
+\section{試験前に確認する主要公式}
+
+真空容器の理想的な排気過程は次の式で表される：
+\begin{align*}
+  p(t)=p_0\exp\left(-\frac{S}{V}t\right)。
+\end{align*}
+漏れとガス放出を考慮した到達真空度は次のようになる：
+\begin{align*}
+  p_{\mathrm{m}}
+  =\frac{Q_{\mathrm{leak}}+Q_{\mathrm{gas}}}{S}。
+\end{align*}
+配管を含む実効排気速度は次の関係を満たす：
+\begin{align*}
+  \frac{1}{S_{\mathrm{eff}}}
+  =\frac{1}{S_0}+\frac{1}{C}。
+\end{align*}
+光子のエネルギーと波長の関係は次の通りである：
+\begin{align*}
+  E=h\nu=\frac{hc}{\lambda}。
+\end{align*}
+Snellの法則とBrewster角は次のようになる：
+\begin{align*}
+  n_i\sin\theta_i&=n_t\sin\theta_t \\
+  \tan\theta_B&=\frac{n_t}{n_i}。
+\end{align*}
+RC回路の充電過程は次のようになる：
+\begin{align*}
+  V_C(t)
+  =V_0\left(1-e^{-t/RC}\right)。
+\end{align*}
+交流回路のインピーダンスは次の通りである：
+\begin{align*}
+  Z_R&=R \\
+  Z_C&=\frac{1}{i\omega C} \\
+  Z_L&=i\omega L。
+\end{align*}
+直列LCR回路の共振角振動数は次のようになる：
+\begin{align*}
+  \omega_0=\frac{1}{\sqrt{LC}}。
+\end{align*}
+同軸ケーブルの反射係数は次のようになる：
+\begin{align*}
+  \Gamma
+  =\frac{Z_L-Z_0}{Z_L+Z_0}。
+\end{align*}
+放射性原子核数の時間変化と半減期は次のようになる：
+\begin{align*}
+  N(t)&=N_0e^{-\lambda t} \\
+  T_{1/2}&=\frac{\ln2}{\lambda}。
+\end{align*}
+標本平均と標準誤差は次のようになる：
+\begin{align*}
+  \bar{x}
+  &=\frac{1}{n}\ssum{i}{1}{n}x_i \\
+  \sigma_{\bar{x}}
+  &=\frac{\sigma}{\sqrt{n}}。
+\end{align*}
+独立変数に対する誤差伝播は次のようになる：
+\begin{align*}
+  \sigma_f^2
+  =\ssum{i}{1}{n}
+  \left(
+    \hb{f}{x_i}
+  \right)^2
+  \sigma_{x_i}^2。
+\end{align*}
+二項分布は次のようになる：
+\begin{align*}
+  P(k;n,p)
+  =\binom{n}{k}p^k(1-p)^{n-k}。
+\end{align*}
+Poisson分布は次のようになる：
+\begin{align*}
+  P(r;\mu)
+  &=\frac{e^{-\mu}\mu^r}{r!} \\
+  \langle r\rangle&=\mu \\
+  V(r)&=\mu \\
+  \sigma_r&=\sqrt{\mu}。
+\end{align*}
+正規分布は次のようになる：
+\begin{align*}
+  f(x)
+  =\frac{1}{\sqrt{2\pi\sigma^2}}
+  \exp\left\{
+    -\frac{(x-\mu)^2}{2\sigma^2}
+  \right\}。
+\end{align*}
+\(\chi^2\)と換算\(\chi^2\)は次のようになる：
+\begin{align*}
+  \chi^2
+  &=\ssum{i}{1}{n}
+  \frac{(y_i-\mu_i)^2}{\sigma_i^2} \\
+  \chi^2_{\mathrm{reduced}}
+  &=\frac{\chi^2}{\mathrm{NDF}}。
+\end{align*}
+尤度関数と最尤条件は次のようになる：
+\begin{align*}
+  L(\vect{a})
+  &=\prod_{i=1}^{n}f(x_i;\vect{a}) \\
+  \left.
+  \hb{\ln L}{a_j}
+  \right|_{\vect{a}=\hat{\vect{a}}}
+  &=0。
+\end{align*}
+最小二乗法で最小化する量は次のようになる：
+\begin{align*}
+  S(\vect{a})
+  =\ssum{i}{1}{n}
+  \frac{
+    \left\{
+      y_i-f(x_i;\vect{a})
+    \right\}^2
+  }{\sigma_i^2}。
+\end{align*}
+以上より、期末試験では、各公式を暗記するだけでなく、各量の物理的意味、適用条件および単位を説明できるようにする必要がある。特に、標準偏差と標準誤差の違い、二項分布とPoisson分布の適用条件、Poisson分布と指数分布の関係、\(\chi^2\)と自由度の関係、\(p\)値の意味、最尤法と最小二乗法の関係を理解しておくことが重要である。
+
+\end{document}

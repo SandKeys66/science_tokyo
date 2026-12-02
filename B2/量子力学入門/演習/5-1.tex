@@ -1,0 +1,225 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{タイトル}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+\subsection*{5.1(1)}
+
+ポテンシャル $V(x)$ 中を運動する質量 $m$ の1粒子を考え、Schr\"{o}dinger方程式を位置表示および運動量表示で表す。系のハミルトニアンは：
+\begin{align*}
+  \hat{H}=\frac{\hat{p}^{\,2}}{2m}+V(\hat{x})
+\end{align*}
+である。状態 $\ket|\psi(t)>$ の時間発展を決めるSchr\"{o}dinger方程式は：
+\begin{align*}
+  i\hbar\hb{}{t}\ket|\psi(t)>=\hat{H}\ket|\psi(t)>
+\end{align*}
+である。
+
+まず、位置表示における波動関数を：
+\begin{align*}
+  \psi(t,x)=\braket<x|\psi(t)>
+\end{align*}
+と定義する。Schr\"{o}dinger方程式の左から $\bra<x|$ を作用させる：
+\begin{align*}
+  i\hbar\hb{}{t}\braket<x|\psi(t)>=\bra<x|\hat{H}\ket|\psi(t)>。
+\end{align*}
+位置表示では、位置演算子および運動量演算子はそれぞれ：
+\begin{align*}
+  \hat{x}\longrightarrow x,\qquad \hat{p}\longrightarrow-i\hbar\hb{}{x}
+\end{align*}
+と表される。したがって、運動エネルギー項は：
+\begin{align*}
+  \bra<x|\frac{\hat{p}^{\,2}}{2m}\ket|\psi(t)>=-\frac{\hbar^2}{2m}\nhb{2}{\psi(t,x)}{x}
+\end{align*}
+となり、ポテンシャルエネルギー項は：
+\begin{align*}
+  \bra<x|V(\hat{x})\ket|\psi(t)>=V(x)\psi(t,x)
+\end{align*}
+となる。以上をSchr\"{o}dinger方程式へ代入する：
+\begin{align*}
+  i\hbar\hb{\psi(t,x)}{t}=-\frac{\hbar^2}{2m}\nhb{2}{\psi(t,x)}{x}+V(x)\psi(t,x)。
+\end{align*}
+よって、位置表示におけるSchr\"{o}dinger方程式を得た。
+
+次に、運動量表示における波動関数を：
+\begin{align*}
+  \widetilde{\psi}(t,p)=\braket<p|\psi(t)>
+\end{align*}
+と定義する。Schr\"{o}dinger方程式の左から $\bra<p|$ を作用させる：
+\begin{align*}
+  i\hbar\hb{}{t}\braket<p|\psi(t)>=\bra<p|\hat{H}\ket|\psi(t)>。
+\end{align*}
+運動量表示では、位置演算子および運動量演算子はそれぞれ：
+\begin{align*}
+  \hat{x}\longrightarrow i\hbar\hb{}{p},\qquad \hat{p}\longrightarrow p
+\end{align*}
+と表される。したがって、運動エネルギー項は：
+\begin{align*}
+  \bra<p|\frac{\hat{p}^{\,2}}{2m}\ket|\psi(t)>=\frac{p^2}{2m}\widetilde{\psi}(t,p)
+\end{align*}
+となる。一方、ポテンシャルエネルギー項は、$V(\hat{x})$ に含まれる $\hat{x}$ を $i\hbar\hb{}{p}$ で置き換えることにより：
+\begin{align*}
+  \bra<p|V(\hat{x})\ket|\psi(t)>=V\left(i\hbar\hb{}{p}\right)\widetilde{\psi}(t,p)
+\end{align*}
+と書ける。以上をSchr\"{o}dinger方程式へ代入する：
+\begin{align*}
+  i\hbar\hb{\widetilde{\psi}(t,p)}{t}
+  =\left[\frac{p^2}{2m}+V\left(i\hbar\hb{}{p}\right)\right]\widetilde{\psi}(t,p)。
+\end{align*}
+よって、運動量表示におけるSchr\"{o}dinger方程式を得た。
+
+\subsection*{5.1(2)}
+
+初期状態がハミルトニアン $\hat{H}$ の固有状態である場合の時間発展を求める。エネルギー固有状態 $\ket|E_n>$ は：
+\begin{align*}
+  \hat{H}\ket|E_n>=E_n\ket|E_n>
+\end{align*}
+を満たす。初期状態を：
+\begin{align*}
+  \ket|\psi(0)>=\ket|E_n>
+\end{align*}
+とする。
+
+時間が経過しても状態は同じ固有状態に比例すると考え、時間に依存する係数 $c_n(t)$ を用いて：
+\begin{align*}
+  \ket|\psi(t)>=c_n(t)\ket|E_n>
+\end{align*}
+と置く。これをSchr\"{o}dinger方程式へ代入する：
+\begin{align*}
+  i\hbar\hb{}{t}\left(c_n(t)\ket|E_n>\right)
+  &=\hat{H}c_n(t)\ket|E_n> \\
+  i\hbar\bbn{c_n(t)}{t}\ket|E_n>
+  &=E_nc_n(t)\ket|E_n>。
+\end{align*}
+したがって、係数 $c_n(t)$ は：
+\begin{align*}
+  i\hbar\bbn{c_n(t)}{t}=E_nc_n(t)
+\end{align*}
+を満たす。この微分方程式を変数分離する：
+\begin{align*}
+  \frac{1}{c_n(t)}\,dc_n(t)=-\frac{iE_n}{\hbar}\,dt。
+\end{align*}
+両辺を積分する：
+\begin{align*}
+  \ln c_n(t)=-\frac{iE_n}{\hbar}t+C
+\end{align*}
+となるため：
+\begin{align*}
+  c_n(t)=C'e^{-iE_nt/\hbar}
+\end{align*}
+を得る。初期条件 $\ket|\psi(0)>=\ket|E_n>$ より $c_n(0)=1$ であるから、$C'=1$ である。したがって、状態の時間発展は：
+\begin{align*}
+  \ket|\psi(t)>=e^{-iE_nt/\hbar}\ket|E_n>。
+\end{align*}
+以上より、エネルギー固有状態は時間発展によって位相因子 $e^{-iE_nt/\hbar}$ のみを得ることが示された。
+
+\subsection*{5.1(3)}
+
+任意の初期状態をエネルギー固有状態で展開し、その時間発展を求める。エネルギー固有状態の集合 $\{\ket|E_n>\}$ が完全系をなすとき、任意の初期状態は：
+\begin{align*}
+  \ket|\psi(0)>=\sum_n c_n\ket|E_n>
+\end{align*}
+と展開できる。ただし、展開係数はエネルギー固有状態の直交規格化条件を用いることにより：
+\begin{align*}
+  c_n=\braket<E_n|\psi(0)>
+\end{align*}
+で与えられる。
+
+各エネルギー固有状態は、(2)で示したように、それぞれ位相因子 $e^{-iE_nt/\hbar}$ を伴って時間発展する。したがって、時刻 $t$ における状態は：
+\begin{align*}
+  \ket|\psi(t)>=\sum_n c_ne^{-iE_nt/\hbar}\ket|E_n>。
+\end{align*}
+ここに展開係数を代入する：
+\begin{align*}
+  \ket|\psi(t)>=\sum_n e^{-iE_nt/\hbar}\ket|E_n>\braket<E_n|\psi(0)>。
+\end{align*}
+よって、ハミルトニアンの固有値および固有状態が求まれば、任意の初期状態の時間発展を構成できることが示された。
+
+\subsection*{5.1(4)}
+
+エネルギー固有状態にある粒子の位置の確率密度が時間に依存しないことを示す。(2)で求めた状態の位置表示は：
+\begin{align*}
+  \psi(t,x)
+  &=\braket<x|\psi(t)> \\
+  &=\bra<x|e^{-iE_nt/\hbar}\ket|E_n> \\
+  &=e^{-iE_nt/\hbar}\braket<x|E_n>。
+\end{align*}
+ここで、エネルギー固有状態の位置表示を：
+\begin{align*}
+  \phi_n(x)=\braket<x|E_n>
+\end{align*}
+と定義すると：
+\begin{align*}
+  \psi(t,x)=e^{-iE_nt/\hbar}\phi_n(x)
+\end{align*}
+となる。
+
+位置 $x$ に粒子を見いだす確率密度は、波動関数の絶対値の二乗で与えられる：
+\begin{align*}
+  |\psi(t,x)|^2
+  &=\left|e^{-iE_nt/\hbar}\phi_n(x)\right|^2 \\
+  &=\left|e^{-iE_nt/\hbar}\right|^2|\phi_n(x)|^2。
+\end{align*}
+エネルギー固有値 $E_n$ は実数であるから、位相因子の絶対値の二乗は：
+\begin{align*}
+  \left|e^{-iE_nt/\hbar}\right|^2
+  &=e^{iE_nt/\hbar}e^{-iE_nt/\hbar} \\
+  &=1
+\end{align*}
+である。したがって：
+\begin{align*}
+  |\psi(t,x)|^2=|\phi_n(x)|^2。
+\end{align*}
+右辺は時間 $t$ に依存しない。以上より、エネルギー固有状態にある粒子の位置の確率密度は時間変化しないことが示された。
+
+
+\end{document}

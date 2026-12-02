@@ -1,0 +1,1254 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{電磁気学試験対策}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+\section{相対論的力学・相対論的電気力学}
+
+\subsection{固有時}
+
+相対論的な運動方程式をLorentz共変な形で記述するためには、座標時刻$t$に代えてLorentz変換のもとで不変な固有時$\tau$を用いる。本講義では計量の符号を$(-,+,+,+)$とするため、時間的世界線に沿う微小世界間隔は：
+\begin{align*}
+  ds^2&=dx^\mu dx_\mu=-c^2dt^2+dx^2+dy^2+dz^2<0。
+\end{align*}
+粒子の瞬間静止系では空間的な変位がゼロであるため、同じ世界間隔は$ds^2=-c^2d\tau^2$と表される。世界間隔がLorentz不変量であることから：
+\begin{align*}
+  d\tau
+  &=\frac{1}{c}\sqrt{-ds^2} \\
+  &=dt\sqrt{1-\frac{u^2}{c^2}}
+  =\frac{dt}{\gamma},\qquad
+  \gamma=\frac{1}{\sqrt{1-u^2/c^2}}。
+\end{align*}
+ここで$u=\left|\vect{u}\right|$は粒子の速さである。したがって、$u>0$ならば$d\tau<dt$が成り立つ。
+
+世界線$C$に沿って粒子とともに運ばれる時計が測る固有時は：
+\begin{align*}
+  \tau[C]
+  &=\int_Cd\tau
+  =\int_Cdt\sqrt{1-\frac{u(t)^2}{c^2}}。
+\end{align*}
+固有時は始点と終点だけではなく、その間を結ぶ世界線にも依存する。同じ二つの時空点を結ぶ時間的世界線のうち、等速直線運動に対応する世界線が最大の固有時を与える。
+
+\subsection{4元速度}
+
+座標時刻$t$はLorentz不変量ではないため、$dx^\mu/dt$は4元ベクトルではない。そこで、4元速度を固有時によって：
+\begin{align*}
+  U^\mu
+  &\equiv\bbn{x^\mu}{\tau}
+  =\bbn{t}{\tau}\bbn{x^\mu}{t}
+  =\gamma(c,\vect{u})
+\end{align*}
+と定義する。
+
+4元速度の自己内積を計算する：
+\begin{align*}
+  U^\mu U_\mu
+  &=-\gamma^2c^2+\gamma^2u^2 \\
+  &=-\gamma^2c^2\left(1-\frac{u^2}{c^2}\right)
+  =-c^2。
+\end{align*}
+したがって、$U^\mu U_\mu=-c^2$は粒子の運動状態によらないLorentz不変量である。この拘束条件が存在するため、4元速度の独立成分数は3である。
+
+\subsection{4元運動量と相対論的エネルギー}
+
+質量$m$を持つ粒子の4元運動量を：
+\begin{align*}
+  P^\mu
+  &\equiv mU^\mu
+  =\gamma m(c,\vect{u})
+  =\left(\frac{E_{\mathrm{rel}}}{c},\vect{p}_{\mathrm{rel}}\right)
+\end{align*}
+と定義する。したがって、相対論的運動量と相対論的エネルギーは：
+\begin{align*}
+  \vect{p}_{\mathrm{rel}}&=\gamma m\vect{u}, \\
+  E_{\mathrm{rel}}&=\gamma mc^2。
+\end{align*}
+粒子が静止しているときは$\gamma=1$であるため、静止エネルギーは：
+\begin{align*}
+  E_{\mathrm{rest}}=mc^2
+\end{align*}
+である。運動エネルギーは全エネルギーから静止エネルギーを差し引いた量であるため：
+\begin{align*}
+  E_{\mathrm{kin}}
+  &=E_{\mathrm{rel}}-E_{\mathrm{rest}}
+  =(\gamma-1)mc^2。
+\end{align*}
+非相対論的極限$u\ll c$では：
+\begin{align*}
+  \gamma
+  &=\left(1-\frac{u^2}{c^2}\right)^{-1/2}
+  =1+\frac{1}{2}\frac{u^2}{c^2}
+  +\frac{3}{8}\frac{u^4}{c^4}+\cdots
+\end{align*}
+であるから：
+\begin{align*}
+  E_{\mathrm{kin}}
+  &=\frac{1}{2}mu^2+\frac{3}{8}m\frac{u^4}{c^2}+\cdots。
+\end{align*}
+よって、最低次で古典力学の運動エネルギーを再現する。
+
+4元運動量の自己内積は：
+\begin{align*}
+  P^\mu P_\mu
+  &=-\frac{E_{\mathrm{rel}}^2}{c^2}+p_{\mathrm{rel}}^2
+  =-m^2c^2。
+\end{align*}
+ここで$p_{\mathrm{rel}}=\left|\vect{p}_{\mathrm{rel}}\right|$である。したがって、エネルギーと運動量の関係式：
+\begin{align*}
+  E_{\mathrm{rel}}^2
+  =m^2c^4+p_{\mathrm{rel}}^2c^2
+\end{align*}
+を得る。質量がゼロの場合には：
+\begin{align*}
+  E_{\mathrm{rel}}=p_{\mathrm{rel}}c
+\end{align*}
+が成り立つ。
+
+\subsection{4元運動量保存則}
+
+孤立した粒子系の衝突や反応では、反応前後で4元運動量の総和が保存される：
+\begin{align*}
+  \sum_{\mathrm{before}}P^\mu
+  =\sum_{\mathrm{after}}P^\mu。
+\end{align*}
+時間成分は相対論的エネルギー保存則を、空間成分は相対論的運動量保存則を表す。ただし：
+\begin{align*}
+  E_{\mathrm{rel}}=E_{\mathrm{rest}}+E_{\mathrm{kin}}
+\end{align*}
+であるため、衝突や反応では静止エネルギーと運動エネルギーが相互に変換され得る。それぞれが個別に保存されるわけではない。
+
+系全体の4元運動量を：
+\begin{align*}
+  P^\mu_{\mathrm{tot}}
+  =\left(\frac{E_{\mathrm{tot}}}{c},\vect{p}_{\mathrm{tot}}\right)
+\end{align*}
+とすると、系の不変質量$M$は：
+\begin{align*}
+  P^\mu_{\mathrm{tot}}P_{\mathrm{tot}\,\mu}
+  &=-M^2c^2
+\end{align*}
+によって定義される。したがって：
+\begin{align*}
+  M^2c^4
+  =E_{\mathrm{tot}}^2-p_{\mathrm{tot}}^2c^2
+\end{align*}
+を得る。ここで$p_{\mathrm{tot}}=\left|\vect{p}_{\mathrm{tot}}\right|$である。
+
+例えば、質量$m$の二粒子が同じ速さ$u$で互いに逆向きに運動し、衝突後に一つの粒子へ合体する場合を考える。衝突前の全運動量はゼロであるため、衝突後の粒子も静止する。4元運動量保存則の時間成分から：
+\begin{align*}
+  Mc^2=2\gamma mc^2
+\end{align*}
+であるため：
+\begin{align*}
+  M=2\gamma m。
+\end{align*}
+衝突前の運動エネルギーが合体後の静止エネルギーへ変換されるため、$M>2m$となる。
+
+\subsection{4元力}
+
+4元力を4元運動量の固有時微分によって：
+\begin{align*}
+  K^\mu\equiv\bbn{P^\mu}{\tau}
+\end{align*}
+と定義する。質量が一定ならば$P^\mu P_\mu=-m^2c^2$は一定であるため、両辺を固有時で微分する：
+\begin{align*}
+  0
+  &=\bbn{}{\tau}(P^\mu P_\mu) \\
+  &=2\bbn{P^\mu}{\tau}P_\mu
+  =2K^\mu P_\mu。
+\end{align*}
+よって：
+\begin{align*}
+  K^\mu P_\mu=0
+\end{align*}
+が成り立つ。また、$P^\mu=mU^\mu$より：
+\begin{align*}
+  K^\mu U_\mu=0
+\end{align*}
+も成り立つ。したがって、4元力は4元運動量および4元速度とMinkowski内積について直交する。
+
+相対論的3次元力を：
+\begin{align*}
+  \vect{f}_{\mathrm{rel}}
+  \equiv\bbn{\vect{p}_{\mathrm{rel}}}{t}
+\end{align*}
+と定義する。$dt/d\tau=\gamma$を用いると、4元力は：
+\begin{align*}
+  K^\mu
+  &=\bbn{t}{\tau}\bbn{P^\mu}{t} \\
+  &=\gamma\left(\frac{1}{c}\bbn{E_{\mathrm{rel}}}{t},\vect{f}_{\mathrm{rel}}\right)。
+\end{align*}
+直交条件$K^\mu U_\mu=0$を成分で表す：
+\begin{align*}
+  0
+  &=-\gamma^2\bbn{E_{\mathrm{rel}}}{t}
+  +\gamma^2\vect{f}_{\mathrm{rel}}\cdot\vect{u}。
+\end{align*}
+したがって：
+\begin{align*}
+  \bbn{E_{\mathrm{rel}}}{t}
+  =\vect{f}_{\mathrm{rel}}\cdot\vect{u}。
+\end{align*}
+質量が一定ならば静止エネルギーも一定であるため：
+\begin{align*}
+  \bbn{E_{\mathrm{kin}}}{t}
+  =\vect{f}_{\mathrm{rel}}\cdot\vect{u}
+\end{align*}
+が成り立つ。
+
+相対論的3次元力は一般に$m\,d\vect{u}/dt$とは等しくない。実際に：
+\begin{align*}
+  \vect{f}_{\mathrm{rel}}
+  &=\bbn{}{t}(\gamma m\vect{u}) \\
+  &=\gamma m\bbn{\vect{u}}{t}
+  +m\vect{u}\bbn{\gamma}{t}。
+\end{align*}
+加速度を速度に平行な成分と垂直な成分へ分解すると：
+\begin{align*}
+  \vect{a}
+  =\vect{a}_{\parallel}+\vect{a}_{\perp}
+\end{align*}
+であり、それぞれに対応する力は：
+\begin{align*}
+  \vect{f}_{\parallel}
+  &=\gamma^3m\vect{a}_{\parallel}, \\
+  \vect{f}_{\perp}
+  &=\gamma m\vect{a}_{\perp}。
+\end{align*}
+
+\subsection{相対論的Lorentz力}
+
+電磁場テンソル$F^{\mu\nu}$を用いると、電荷$q$を持つ粒子の運動方程式は：
+\begin{align*}
+  \bbn{P^\mu}{\tau}
+  =qF^\mu{}_\nu U^\nu
+\end{align*}
+と書ける。電磁場テンソルは反対称であるため：
+\begin{align*}
+  U_\mu F^\mu{}_\nu U^\nu=0
+\end{align*}
+が成り立ち、4元力と4元速度の直交条件を満たす。
+
+空間成分を計算すると：
+\begin{align*}
+  \bbn{\vect{p}_{\mathrm{rel}}}{t}
+  =q\left(\vect{E}+\vect{u}\times\vect{B}\right)
+\end{align*}
+を得る。したがって、相対論的領域でもLorentz力の形は変化しない。ただし、左辺の運動量は$m\vect{u}$ではなく：
+\begin{align*}
+  \vect{p}_{\mathrm{rel}}=\gamma m\vect{u}
+\end{align*}
+である。
+
+時間成分からは：
+\begin{align*}
+  \bbn{E_{\mathrm{rel}}}{t}
+  =q\vect{E}\cdot\vect{u}
+\end{align*}
+を得る。これは：
+\begin{align*}
+  \vect{u}\cdot(\vect{u}\times\vect{B})=0
+\end{align*}
+であるため、磁場は粒子に仕事をせず、粒子のエネルギーを変化させるのは電場のみであることを表す。
+
+\subsection{第6章の試験用要点}
+
+\begin{enumerate}
+  \item 固有時は$d\tau=dt/\gamma$であり、Lorentz不変量である。
+  \item 4元速度は$U^\mu=dx^\mu/d\tau=\gamma(c,\vect{u})$である。
+  \item 4元速度は$U^\mu U_\mu=-c^2$を満たす。
+  \item 4元運動量は$P^\mu=(E_{\mathrm{rel}}/c,\vect{p}_{\mathrm{rel}})$である。
+  \item 相対論的運動量は$\vect{p}_{\mathrm{rel}}=\gamma m\vect{u}$である。
+  \item 相対論的エネルギーは$E_{\mathrm{rel}}=\gamma mc^2$である。
+  \item 運動エネルギーは$E_{\mathrm{kin}}=(\gamma-1)mc^2$である。
+  \item エネルギー・運動量関係式は$E_{\mathrm{rel}}^2=m^2c^4+p_{\mathrm{rel}}^2c^2$である。
+  \item 衝突や反応では、4元運動量の総和が保存される。
+  \item 4元力は$K^\mu=dP^\mu/d\tau$であり、$K^\mu P_\mu=0$を満たす。
+  \item 相対論的3次元力は$\vect{f}_{\mathrm{rel}}=d\vect{p}_{\mathrm{rel}}/dt$であり、一般には$m\,d\vect{u}/dt$ではない。
+  \item 相対論的Lorentz力は$d\vect{p}_{\mathrm{rel}}/dt=q(\vect{E}+\vect{u}\times\vect{B})$である。
+  \item 粒子のエネルギー変化率は$dE_{\mathrm{rel}}/dt=q\vect{E}\cdot\vect{u}$である。
+\end{enumerate}
+
+\section{相対論的粒子の作用原理}
+
+\subsection{作用とEuler--Lagrange方程式}
+
+粒子の軌道を一般化座標$q_i(t)$によって表し、作用を：
+\begin{align*}
+  S[q_i]=\int_{t_1}^{t_2}L(q_i,\dot{q}_i,t)\,dt
+\end{align*}
+と定義する。ここで$L$はラグランジアンである。軌道を$q_i(t)\to q_i(t)+\delta q_i(t)$と変分し、端点では：
+\begin{align*}
+  \delta q_i(t_1)=\delta q_i(t_2)=0
+\end{align*}
+とする。作用の変分は：
+\begin{align*}
+  \delta S
+  &=\int_{t_1}^{t_2}\left(\hb{L}{q_i}\delta q_i+\hb{L}{\dot{q}_i}\delta\dot{q}_i\right)\,dt \\
+  &=\int_{t_1}^{t_2}\left(\hb{L}{q_i}\delta q_i+\hb{L}{\dot{q}_i}\bbn{}{t}\delta q_i\right)\,dt。
+\end{align*}
+第2項を部分積分する：
+\begin{align*}
+  \delta S
+  &=\left[\hb{L}{\dot{q}_i}\delta q_i\right]_{t_1}^{t_2}
+  +\int_{t_1}^{t_2}\left[\hb{L}{q_i}-\bbn{}{t}\left(\hb{L}{\dot{q}_i}\right)\right]\delta q_i\,dt \\
+  &=\int_{t_1}^{t_2}\left[\hb{L}{q_i}-\bbn{}{t}\left(\hb{L}{\dot{q}_i}\right)\right]\delta q_i\,dt。
+\end{align*}
+任意の変分$\delta q_i$に対して作用が停留する条件$\delta S=0$を課すと、Euler--Lagrange方程式：
+\begin{align*}
+  \bbn{}{t}\left(\hb{L}{\dot{q}_i}\right)-\hb{L}{q_i}=0
+\end{align*}
+を得る。
+
+\subsection{相対論的自由粒子の作用}
+
+自由粒子の作用は、Lorentz不変量である固有時を用いて構成する必要がある。質量$m$を持つ自由粒子の作用を：
+\begin{align*}
+  S_0=-mc^2\int_{\tau_1}^{\tau_2}d\tau
+\end{align*}
+と定める。$d\tau=dt\sqrt{1-u^2/c^2}$を用いると：
+\begin{align*}
+  S_0
+  &=-mc^2\int_{t_1}^{t_2}\sqrt{1-\frac{u^2}{c^2}}\,dt。
+\end{align*}
+したがって、相対論的自由粒子のラグランジアンは：
+\begin{align*}
+  L_0=-mc^2\sqrt{1-\frac{u^2}{c^2}}。
+\end{align*}
+この作用の符号を負に選ぶことで、非相対論的極限における運動エネルギーの符号が正になる。実際に、$u/c\ll1$として展開すると：
+\begin{align*}
+  L_0
+  &=-mc^2\left(1-\frac{1}{2}\frac{u^2}{c^2}+\cdots\right) \\
+  &=-mc^2+\frac{1}{2}mu^2+\cdots。
+\end{align*}
+定数項$-mc^2$はEuler--Lagrange方程式に寄与しないため、最低次で古典力学の自由粒子のラグランジアン$mu^2/2$を再現する。
+
+\subsection{正準運動量とエネルギー}
+
+自由粒子の正準運動量を計算する。直交座標を用い、$\dot{\vect{r}}=\vect{u}$とすると：
+\begin{align*}
+  \vect{p}
+  &=\hb{L_0}{\dot{\vect{r}}} \\
+  &=\frac{m\dot{\vect{r}}}{\sqrt{1-u^2/c^2}}
+  =\gamma m\vect{u}。
+\end{align*}
+したがって、自由粒子では正準運動量が相対論的な力学的運動量に一致する。
+
+ラグランジアンが時間に陽に依存しない場合、エネルギー関数：
+\begin{align*}
+  H=\vect{p}\cdot\dot{\vect{r}}-L_0
+\end{align*}
+は保存される。自由粒子について計算すると：
+\begin{align*}
+  H
+  &=\gamma mu^2+mc^2\sqrt{1-\frac{u^2}{c^2}} \\
+  &=\gamma mu^2+\frac{mc^2}{\gamma} \\
+  &=\gamma mc^2。
+\end{align*}
+よって、Hamiltonianは相対論的全エネルギーに一致する：
+\begin{align*}
+  H=E_{\mathrm{rel}}=\gamma mc^2。
+\end{align*}
+
+\subsection{荷電粒子と電磁場の相互作用}
+
+電荷$q$を持つ粒子と電磁場の相互作用をLorentz共変に記述するため、4元ポテンシャル$A_\mu$と4元変位$dx^\mu$から作られるLorentzスカラーを用いる。相互作用項を：
+\begin{align*}
+  S_{\mathrm{int}}=q\int A_\mu\,dx^\mu
+\end{align*}
+とする。本講義の計量を$(-,+,+,+)$とし、4元ポテンシャルを：
+\begin{align*}
+  A^\mu=\left(\frac{\phi}{c},\vect{A}\right),\qquad
+  A_\mu=\left(-\frac{\phi}{c},\vect{A}\right)
+\end{align*}
+と定義する。また：
+\begin{align*}
+  dx^\mu=(c\,dt,d\vect{r})
+\end{align*}
+であるため：
+\begin{align*}
+  A_\mu dx^\mu
+  &=-\frac{\phi}{c}c\,dt+\vect{A}\cdot d\vect{r} \\
+  &=\left(-\phi+\vect{A}\cdot\vect{u}\right)dt。
+\end{align*}
+したがって、相互作用ラグランジアンは：
+\begin{align*}
+  L_{\mathrm{int}}
+  =q\left(-\phi+\vect{A}\cdot\vect{u}\right)
+  =-q\phi+q\vect{A}\cdot\vect{u}。
+\end{align*}
+自由粒子の作用と合わせると、荷電粒子の全ラグランジアンは：
+\begin{align*}
+  L
+  =-mc^2\sqrt{1-\frac{u^2}{c^2}}
+  -q\phi+q\vect{A}\cdot\vect{u}。
+\end{align*}
+
+\subsection{正準運動量と力学的運動量}
+
+荷電粒子の正準運動量は：
+\begin{align*}
+  \vect{p}_{\mathrm{can}}
+  &\equiv\hb{L}{\dot{\vect{r}}} \\
+  &=\gamma m\vect{u}+q\vect{A}。
+\end{align*}
+一方、粒子の運動を直接表す力学的運動量は：
+\begin{align*}
+  \vect{p}_{\mathrm{mech}}=\gamma m\vect{u}
+\end{align*}
+である。したがって、両者の関係は：
+\begin{align*}
+  \vect{p}_{\mathrm{can}}
+  =\vect{p}_{\mathrm{mech}}+q\vect{A}
+\end{align*}
+または：
+\begin{align*}
+  \vect{p}_{\mathrm{mech}}
+  =\vect{p}_{\mathrm{can}}-q\vect{A}
+\end{align*}
+である。電磁場が存在する場合、正準運動量と力学的運動量を混同してはならない。
+
+\subsection{Euler--Lagrange方程式からのLorentz力の導出}
+
+直交座標$x_i$についてEuler--Lagrange方程式を適用する。まず、速度に関する微分は：
+\begin{align*}
+  \hb{L}{\dot{x}_i}
+  =\gamma m\dot{x}_i+qA_i。
+\end{align*}
+したがって：
+\begin{align*}
+  \bbn{}{t}\left(\hb{L}{\dot{x}_i}\right)
+  =\bbn{}{t}(\gamma m\dot{x}_i)
+  +q\hb{A_i}{t}
+  +q\dot{x}_j\hb{A_i}{x_j}。
+\end{align*}
+一方、位置に関する微分は：
+\begin{align*}
+  \hb{L}{x_i}
+  =-q\hb{\phi}{x_i}
+  +q\dot{x}_j\hb{A_j}{x_i}。
+\end{align*}
+これらをEuler--Lagrange方程式へ代入する：
+\begin{align*}
+  \bbn{}{t}(\gamma m\dot{x}_i)
+  &=-q\hb{\phi}{x_i}
+  -q\hb{A_i}{t}
+  +q\dot{x}_j\left(\hb{A_j}{x_i}-\hb{A_i}{x_j}\right)。
+\end{align*}
+電場と磁場の定義：
+\begin{align*}
+  \vect{E}&=-\nabla\phi-\hb{\vect{A}}{t}, \\
+  \vect{B}&=\nabla\times\vect{A}
+\end{align*}
+を用いる。また、Levi--Civita記号を用いると：
+\begin{align*}
+  \left(\vect{u}\times\vect{B}\right)_i
+  &=\epsilon_{ijk}u_jB_k \\
+  &=\epsilon_{ijk}u_j\epsilon_{klm}\hb{A_m}{x_l} \\
+  &=u_j\left(\hb{A_j}{x_i}-\hb{A_i}{x_j}\right)。
+\end{align*}
+したがって：
+\begin{align*}
+  \bbn{}{t}(\gamma m\vect{u})
+  =q\left(\vect{E}+\vect{u}\times\vect{B}\right)
+\end{align*}
+を得る。以上より、荷電粒子のラグランジアンから相対論的Lorentz力が導かれた。
+
+\subsection{荷電粒子のHamiltonian}
+
+HamiltonianをLegendre変換：
+\begin{align*}
+  H=\vect{p}_{\mathrm{can}}\cdot\vect{u}-L
+\end{align*}
+によって定義する。荷電粒子のラグランジアンを代入する：
+\begin{align*}
+  H
+  &=\left(\gamma m\vect{u}+q\vect{A}\right)\cdot\vect{u}
+  +mc^2\sqrt{1-\frac{u^2}{c^2}}
+  +q\phi-q\vect{A}\cdot\vect{u} \\
+  &=\gamma mu^2+\frac{mc^2}{\gamma}+q\phi \\
+  &=\gamma mc^2+q\phi。
+\end{align*}
+ただし、このままではHamiltonianが速度を含んでいるため、正準運動量によって書き直す必要がある。力学的運動量は：
+\begin{align*}
+  \vect{p}_{\mathrm{mech}}
+  =\vect{p}_{\mathrm{can}}-q\vect{A}
+\end{align*}
+であり、エネルギー・運動量関係式から：
+\begin{align*}
+  \gamma mc^2
+  =\sqrt{m^2c^4+c^2p_{\mathrm{mech}}^2}。
+\end{align*}
+ここで$p_{\mathrm{mech}}=\left|\vect{p}_{\mathrm{mech}}\right|$である。したがって、Hamiltonianは：
+\begin{align*}
+  H(\vect{r},\vect{p}_{\mathrm{can}},t)
+  =\sqrt{m^2c^4+c^2\left|\vect{p}_{\mathrm{can}}-q\vect{A}\right|^2}+q\phi
+\end{align*}
+となる。
+
+非相対論的極限では、平方根を展開する：
+\begin{align*}
+  H
+  &=mc^2\sqrt{1+\frac{\left|\vect{p}_{\mathrm{can}}-q\vect{A}\right|^2}{m^2c^2}}+q\phi \\
+  &=mc^2+\frac{\left|\vect{p}_{\mathrm{can}}-q\vect{A}\right|^2}{2m}+q\phi+\cdots。
+\end{align*}
+静止エネルギー$mc^2$を除けば、非相対論的Hamiltonian：
+\begin{align*}
+  H_{\mathrm{NR}}
+  =\frac{\left|\vect{p}_{\mathrm{can}}-q\vect{A}\right|^2}{2m}+q\phi
+\end{align*}
+を得る。
+
+\subsection{ゲージ変換と作用}
+
+電磁ポテンシャルにゲージ変換：
+\begin{align*}
+  \vect{A}'&=\vect{A}+\nabla\chi, \\
+  \phi'&=\phi-\hb{\chi}{t}
+\end{align*}
+を施す。変換後の相互作用ラグランジアンは：
+\begin{align*}
+  L'_{\mathrm{int}}
+  &=-q\phi'+q\vect{A}'\cdot\vect{u} \\
+  &=-q\phi+q\hb{\chi}{t}
+  +q\vect{A}\cdot\vect{u}
+  +q\nabla\chi\cdot\vect{u} \\
+  &=L_{\mathrm{int}}
+  +q\left(\hb{\chi}{t}+\vect{u}\cdot\nabla\chi\right) \\
+  &=L_{\mathrm{int}}+q\bbn{\chi}{t}。
+\end{align*}
+したがって、全ラグランジアンは全時間微分だけ変化する：
+\begin{align*}
+  L'=L+q\bbn{\chi}{t}。
+\end{align*}
+作用の変化は：
+\begin{align*}
+  S'-S
+  &=q\int_{t_1}^{t_2}\bbn{\chi}{t}\,dt \\
+  &=q\left[\chi\right]_{t_1}^{t_2}。
+\end{align*}
+端点を固定した変分ではこの境界項は運動方程式に寄与しない。したがって、ゲージ変換によって作用の値は境界項だけ変化するが、Euler--Lagrange方程式および粒子の運動は変化しない。
+
+なお、正準運動量はゲージ変換によって：
+\begin{align*}
+  \vect{p}'_{\mathrm{can}}
+  &=\vect{p}_{\mathrm{can}}+q\nabla\chi
+\end{align*}
+と変化する。一方：
+\begin{align*}
+  \vect{p}'_{\mathrm{can}}-q\vect{A}'
+  &=\vect{p}_{\mathrm{can}}-q\vect{A}
+\end{align*}
+であるため、力学的運動量はゲージ不変である。
+
+\subsection{電磁場の作用}
+
+電磁場そのものの運動方程式を作用原理から導くため、4元ポテンシャル$A_\mu$を場の変数とする。電磁場テンソルを：
+\begin{align*}
+  F_{\mu\nu}
+  =\partial_\mu A_\nu-\partial_\nu A_\mu
+\end{align*}
+と定義する。電磁場と4元電流$j^\mu$を含む作用を：
+\begin{align*}
+  S[A_\mu]
+  =\int\mathcal{L}\,d^4x
+\end{align*}
+とし、ラグランジアン密度を：
+\begin{align*}
+  \mathcal{L}
+  =-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}+A_\mu j^\mu
+\end{align*}
+とする。
+
+場に対するEuler--Lagrange方程式は：
+\begin{align*}
+  \hb{\mathcal{L}}{A_\nu}
+  -\partial_\mu\left(\hb{\mathcal{L}}{(\partial_\mu A_\nu)}\right)=0
+\end{align*}
+である。ソース項から：
+\begin{align*}
+  \hb{\mathcal{L}}{A_\nu}=j^\nu
+\end{align*}
+を得る。また、$F_{\rho\sigma}$の変分は：
+\begin{align*}
+  \delta F_{\rho\sigma}
+  =\partial_\rho\delta A_\sigma-\partial_\sigma\delta A_\rho
+\end{align*}
+であり、$F^{\rho\sigma}=-F^{\sigma\rho}$を用いると：
+\begin{align*}
+  \delta\left(F_{\rho\sigma}F^{\rho\sigma}\right)
+  &=2F^{\rho\sigma}\delta F_{\rho\sigma} \\
+  &=2F^{\rho\sigma}\left(\partial_\rho\delta A_\sigma-\partial_\sigma\delta A_\rho\right) \\
+  &=4F^{\rho\sigma}\partial_\rho\delta A_\sigma。
+\end{align*}
+したがって：
+\begin{align*}
+  \hb{\mathcal{L}}{(\partial_\mu A_\nu)}
+  =-\frac{1}{\mu_0}F^{\mu\nu}。
+\end{align*}
+これらを場のEuler--Lagrange方程式へ代入する：
+\begin{align*}
+  j^\nu+\frac{1}{\mu_0}\partial_\mu F^{\mu\nu}=0。
+\end{align*}
+この符号は相互作用項の定義に依存する。非斉次Maxwell方程式を：
+\begin{align*}
+  \partial_\mu F^{\mu\nu}=\mu_0j^\nu
+\end{align*}
+とする規約では、ラグランジアン密度を：
+\begin{align*}
+  \mathcal{L}
+  =-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}-A_\mu j^\mu
+\end{align*}
+と選ぶ。このとき：
+\begin{align*}
+  \hb{\mathcal{L}}{A_\nu}=-j^\nu
+\end{align*}
+であるため：
+\begin{align*}
+  -j^\nu+\frac{1}{\mu_0}\partial_\mu F^{\mu\nu}=0
+\end{align*}
+となり：
+\begin{align*}
+  \partial_\mu F^{\mu\nu}=\mu_0j^\nu
+\end{align*}
+を得る。したがって、作用のソース項の符号は、4元ポテンシャル、電磁場テンソルおよびMaxwell方程式の符号規約と一貫させる必要がある。
+
+\subsection{斉次Maxwell方程式}
+
+電磁場テンソルが4元ポテンシャルから：
+\begin{align*}
+  F_{\mu\nu}
+  =\partial_\mu A_\nu-\partial_\nu A_\mu
+\end{align*}
+と定義されていることから：
+\begin{align*}
+  \partial_\lambda F_{\mu\nu}
+  +\partial_\mu F_{\nu\lambda}
+  +\partial_\nu F_{\lambda\mu}
+  =0
+\end{align*}
+が恒等的に成り立つ。実際に左辺へ定義を代入すると、偏微分の交換可能性により各項が互いに打ち消し合う。この恒等式は：
+\begin{align*}
+  \nabla\cdot\vect{B}&=0, \\
+  \nabla\times\vect{E}&=-\hb{\vect{B}}{t}
+\end{align*}
+に対応する。したがって、斉次Maxwell方程式は作用を変分して得られる運動方程式ではなく、電磁場テンソルをポテンシャルから定義したことによって自動的に満たされる。
+
+\subsection{第7章の試験用要点}
+
+\begin{enumerate}
+  \item 相対論的自由粒子の作用は$S_0=-mc^2\int d\tau$である。
+  \item 相対論的自由粒子のラグランジアンは$L_0=-mc^2\sqrt{1-u^2/c^2}$である。
+  \item 自由粒子の正準運動量は$\vect{p}=\gamma m\vect{u}$である。
+  \item 自由粒子のHamiltonianは$H=\gamma mc^2$である。
+  \item 荷電粒子のラグランジアンは$L=-mc^2\sqrt{1-u^2/c^2}-q\phi+q\vect{A}\cdot\vect{u}$である。
+  \item 正準運動量は$\vect{p}_{\mathrm{can}}=\gamma m\vect{u}+q\vect{A}$である。
+  \item 力学的運動量は$\vect{p}_{\mathrm{mech}}=\vect{p}_{\mathrm{can}}-q\vect{A}$である。
+  \item Euler--Lagrange方程式から$d(\gamma m\vect{u})/dt=q(\vect{E}+\vect{u}\times\vect{B})$が得られる。
+  \item 荷電粒子のHamiltonianは$H=\sqrt{m^2c^4+c^2\left|\vect{p}_{\mathrm{can}}-q\vect{A}\right|^2}+q\phi$である。
+  \item ゲージ変換によるラグランジアンの変化は全時間微分であるため、運動方程式は変化しない。
+  \item 電磁場のラグランジアン密度におけるソース項の符号は、採用する4元量の符号規約と一貫させる。
+  \item 非斉次Maxwell方程式は作用の変分から得られ、斉次Maxwell方程式は$F_{\mu\nu}$の定義から恒等的に得られる。
+\end{enumerate}
+
+\section{運動する点電荷と電磁放射}
+
+\subsection{点電荷が作る電荷密度と電流密度}
+
+軌道$\vect{r}_0(t)$に沿って運動する点電荷$q$を考える。この点電荷が作る電荷密度は、3次元デルタ関数を用いて：
+\begin{align*}
+  \rho(\vect{r},t)
+  =q\delta^{(3)}\left(\vect{r}-\vect{r}_0(t)\right)
+\end{align*}
+と表される。点電荷の速度を：
+\begin{align*}
+  \vect{v}(t)=\bbn{\vect{r}_0(t)}{t}
+\end{align*}
+とすると、電流密度は：
+\begin{align*}
+  \vect{j}(\vect{r},t)
+  =q\vect{v}(t)\delta^{(3)}\left(\vect{r}-\vect{r}_0(t)\right)
+\end{align*}
+である。
+
+これらが連続の方程式を満たすことを確認する。まず、デルタ関数の時間微分は連鎖律により：
+\begin{align*}
+  \hb{\rho}{t}
+  &=-q\vect{v}(t)\cdot\nabla\delta^{(3)}\left(\vect{r}-\vect{r}_0(t)\right)。
+\end{align*}
+一方、速度$\vect{v}(t)$は観測点$\vect{r}$に依存しないため：
+\begin{align*}
+  \nabla\cdot\vect{j}
+  &=q\vect{v}(t)\cdot\nabla\delta^{(3)}\left(\vect{r}-\vect{r}_0(t)\right)。
+\end{align*}
+したがって：
+\begin{align*}
+  \hb{\rho}{t}+\nabla\cdot\vect{j}=0
+\end{align*}
+が成り立つ。
+
+\subsection{遅延ポテンシャル}
+
+Lorenzゲージ条件：
+\begin{align*}
+  \nabla\cdot\vect{A}+\frac{1}{c^2}\hb{\phi}{t}=0
+\end{align*}
+を採用すると、スカラーポテンシャルとベクトルポテンシャルは：
+\begin{align*}
+  \left(\nabla^2-\frac{1}{c^2}\nhb{2}{}{t}\right)\phi
+  &=-\frac{\rho}{\varepsilon_0}, \\
+  \left(\nabla^2-\frac{1}{c^2}\nhb{2}{}{t}\right)\vect{A}
+  &=-\mu_0\vect{j}
+\end{align*}
+を満たす。
+
+遅延Green関数を用いると、これらの解は：
+\begin{align*}
+  \phi(\vect{r},t)
+  &=\frac{1}{4\pi\varepsilon_0}
+  \int\frac{\rho\left(\vect{r}',t-R/c\right)}{R}\,d^3r', \\
+  \vect{A}(\vect{r},t)
+  &=\frac{\mu_0}{4\pi}
+  \int\frac{\vect{j}\left(\vect{r}',t-R/c\right)}{R}\,d^3r',
+  \qquad
+  R=\left|\vect{r}-\vect{r}'\right|
+\end{align*}
+と書ける。観測点$(\vect{r},t)$における場は、電磁場が光速$c$で伝播するため、時刻$t$より前の電荷・電流分布によって決まる。
+
+\subsection{遅延時刻}
+
+運動する点電荷の場合、観測点を$\vect{r}$、点電荷の位置を$\vect{r}_0(t')$として：
+\begin{align*}
+  \vect{R}(t')&=\vect{r}-\vect{r}_0(t'), \\
+  R(t')&=\left|\vect{R}(t')\right|, \\
+  \vect{n}(t')&=\frac{\vect{R}(t')}{R(t')}
+\end{align*}
+と定義する。
+
+遅延時刻$t_{\mathrm{r}}$は：
+\begin{align*}
+  t-t_{\mathrm{r}}
+  =\frac{R(t_{\mathrm{r}})}{c}
+\end{align*}
+を満たす時刻である。この式は、遅延時刻$t_{\mathrm{r}}$に点電荷から放出された電磁場が、距離$R(t_{\mathrm{r}})$を光速で進み、時刻$t$に観測点へ到達することを表す。
+
+以下では、遅延時刻で評価された量を角括弧：
+\begin{align*}
+  \left[f\right]_{\mathrm{ret}}
+  \equiv f(t_{\mathrm{r}})
+\end{align*}
+によって表す。また：
+\begin{align*}
+  \vect{\beta}
+  &=\frac{\vect{v}}{c}, \\
+  \gamma
+  &=\frac{1}{\sqrt{1-\beta^2}}, \\
+  \kappa
+  &=1-\vect{n}\cdot\vect{\beta}
+\end{align*}
+と定義する。
+
+\subsection{デルタ関数の積分}
+
+点電荷のスカラーポテンシャルを求めるには、時間積分を含む遅延Green関数の表式：
+\begin{align*}
+  \phi(\vect{r},t)
+  =\frac{1}{4\pi\varepsilon_0}
+  \int dt'\int d^3r'\,
+  \frac{\rho(\vect{r}',t')}{\left|\vect{r}-\vect{r}'\right|}
+  \delta\left(t-t'-\frac{\left|\vect{r}-\vect{r}'\right|}{c}\right)
+\end{align*}
+を用いる。点電荷の電荷密度を代入し、空間積分を実行する：
+\begin{align*}
+  \phi(\vect{r},t)
+  =\frac{q}{4\pi\varepsilon_0}
+  \int dt'\,
+  \frac{1}{R(t')}
+  \delta\left(t-t'-\frac{R(t')}{c}\right)。
+\end{align*}
+ここで：
+\begin{align*}
+  f(t')
+  =t-t'-\frac{R(t')}{c}
+\end{align*}
+とおく。この零点が遅延時刻$t_{\mathrm{r}}$である。デルタ関数の公式：
+\begin{align*}
+  \delta(f(t'))
+  =\sum_i\frac{\delta(t'-t'_i)}{\left|f'(t'_i)\right|}
+\end{align*}
+を用いるため、$f'(t')$を計算する。まず：
+\begin{align*}
+  \bbn{R}{t'}
+  &=\bbn{}{t'}\left|\vect{r}-\vect{r}_0(t')\right| \\
+  &=-\vect{n}\cdot\vect{v}
+  =-c\vect{n}\cdot\vect{\beta}。
+\end{align*}
+したがって：
+\begin{align*}
+  f'(t')
+  &=-1-\frac{1}{c}\bbn{R}{t'} \\
+  &=-1+\vect{n}\cdot\vect{\beta}
+  =-\kappa。
+\end{align*}
+点電荷の速度が光速未満ならば$\kappa>0$であるため：
+\begin{align*}
+  \left|f'(t_{\mathrm{r}})\right|
+  =\left[\kappa\right]_{\mathrm{ret}}
+\end{align*}
+となる。
+
+\subsection{Liénard--Wiechertポテンシャル}
+
+以上の結果を用いると、運動する点電荷のスカラーポテンシャルは：
+\begin{align*}
+  \phi(\vect{r},t)
+  =\frac{q}{4\pi\varepsilon_0}
+  \left[\frac{1}{\kappa R}\right]_{\mathrm{ret}}
+\end{align*}
+となる。同様に、$\vect{j}=\rho\vect{v}$を用いると、ベクトルポテンシャルは：
+\begin{align*}
+  \vect{A}(\vect{r},t)
+  =\frac{\mu_0q}{4\pi}
+  \left[\frac{\vect{v}}{\kappa R}\right]_{\mathrm{ret}}
+\end{align*}
+である。これらをLiénard--Wiechertポテンシャルという。
+
+$\mu_0\varepsilon_0=1/c^2$を用いると、両者の関係は：
+\begin{align*}
+  \vect{A}
+  =\frac{\vect{v}}{c^2}\phi
+  =\frac{\vect{\beta}}{c}\phi
+\end{align*}
+と書ける。ただし、右辺の$\vect{v}$および$\vect{\beta}$は遅延時刻で評価する。
+
+\subsection{遅延時刻の微分}
+
+Liénard--Wiechertポテンシャルから電場と磁場を求める際には、遅延時刻$t_{\mathrm{r}}$も観測時刻$t$および観測点$\vect{r}$に依存することに注意する。
+
+遅延時刻の定義：
+\begin{align*}
+  t-t_{\mathrm{r}}-\frac{R(t_{\mathrm{r}})}{c}=0
+\end{align*}
+を$t$で微分する：
+\begin{align*}
+  1-\hb{t_{\mathrm{r}}}{t}
+  -\frac{1}{c}\bbn{R}{t_{\mathrm{r}}}\hb{t_{\mathrm{r}}}{t}
+  =0。
+\end{align*}
+ここで$dR/dt_{\mathrm{r}}=-c\vect{n}\cdot\vect{\beta}$を用いる：
+\begin{align*}
+  1-\left(1-\vect{n}\cdot\vect{\beta}\right)\hb{t_{\mathrm{r}}}{t}
+  =0。
+\end{align*}
+したがって：
+\begin{align*}
+  \hb{t_{\mathrm{r}}}{t}
+  =\frac{1}{\kappa}。
+\end{align*}
+
+次に、遅延時刻の定義を観測点$\vect{r}$について勾配をとる：
+\begin{align*}
+  -\nabla t_{\mathrm{r}}
+  -\frac{1}{c}\nabla R=0。
+\end{align*}
+$R=\left|\vect{r}-\vect{r}_0(t_{\mathrm{r}})\right|$であるため：
+\begin{align*}
+  \nabla R
+  &=\vect{n}+\bbn{R}{t_{\mathrm{r}}}\nabla t_{\mathrm{r}} \\
+  &=\vect{n}-c(\vect{n}\cdot\vect{\beta})\nabla t_{\mathrm{r}}。
+\end{align*}
+これを代入して整理する：
+\begin{align*}
+  \kappa\nabla t_{\mathrm{r}}
+  =-\frac{\vect{n}}{c}。
+\end{align*}
+よって：
+\begin{align*}
+  \nabla t_{\mathrm{r}}
+  =-\frac{\vect{n}}{c\kappa}。
+\end{align*}
+
+\subsection{Liénard--Wiechert場}
+
+Liénard--Wiechertポテンシャルを：
+\begin{align*}
+  \vect{E}&=-\nabla\phi-\hb{\vect{A}}{t}, \\
+  \vect{B}&=\nabla\times\vect{A}
+\end{align*}
+へ代入し、遅延時刻の微分を含めて整理すると、電場は：
+\begin{align*}
+  \vect{E}(\vect{r},t)
+  =\frac{q}{4\pi\varepsilon_0}
+  \left[
+    \frac{(1-\beta^2)(\vect{n}-\vect{\beta})}{\kappa^3R^2}
+    +\frac{\vect{n}\times\left\{(\vect{n}-\vect{\beta})\times\dot{\vect{\beta}}\right\}}{c\kappa^3R}
+  \right]_{\mathrm{ret}}
+\end{align*}
+となる。ここで：
+\begin{align*}
+  \dot{\vect{\beta}}
+  =\bbn{\vect{\beta}}{t_{\mathrm{r}}}
+  =\frac{\vect{a}}{c}
+\end{align*}
+であり、$\vect{a}$は遅延時刻における点電荷の加速度である。
+
+磁場は：
+\begin{align*}
+  \vect{B}(\vect{r},t)
+  =\frac{1}{c}\left[\vect{n}\times\vect{E}\right]_{\mathrm{ret}}
+\end{align*}
+と表される。
+
+電場の第1項は$R^{-2}$に比例するため速度場と呼ばれ、第2項は$R^{-1}$に比例するため加速度場または放射場と呼ばれる：
+\begin{align*}
+  \vect{E}
+  =\vect{E}_{\mathrm{vel}}+\vect{E}_{\mathrm{rad}}。
+\end{align*}
+それぞれは：
+\begin{align*}
+  \vect{E}_{\mathrm{vel}}
+  &=\frac{q}{4\pi\varepsilon_0}
+  \left[
+    \frac{(1-\beta^2)(\vect{n}-\vect{\beta})}{\kappa^3R^2}
+  \right]_{\mathrm{ret}}, \\
+  \vect{E}_{\mathrm{rad}}
+  &=\frac{q}{4\pi\varepsilon_0c}
+  \left[
+    \frac{\vect{n}\times\left\{(\vect{n}-\vect{\beta})\times\dot{\vect{\beta}}\right\}}{\kappa^3R}
+  \right]_{\mathrm{ret}}。
+\end{align*}
+
+\subsection{速度場と放射場}
+
+速度場は$R^{-2}$で減衰するため、そのPoyntingベクトルは遠方で$R^{-4}$に比例する。半径$R$の球面を通るエネルギー流束を考えると、球面積は$R^2$に比例するため：
+\begin{align*}
+  R^2\left|\vect{P}_{\mathrm{vel}}\right|
+  \propto\frac{1}{R^2}
+  \longrightarrow0
+  \qquad
+  (R\longrightarrow\infty)
+\end{align*}
+となる。したがって、速度場は無限遠へ有限のエネルギーを運ばない。
+
+一方、放射場は$R^{-1}$で減衰するため、そのPoyntingベクトルは$R^{-2}$に比例する：
+\begin{align*}
+  R^2\left|\vect{P}_{\mathrm{rad}}\right|
+  \propto R^2\frac{1}{R^2}
+  =\text{一定}。
+\end{align*}
+したがって、放射場は無限遠へ有限のエネルギーを運ぶ。点電荷が放射を生じるためには、$\dot{\vect{\beta}}\neq\vect{0}$、すなわち加速度が必要である。
+
+\subsection{等速運動する点電荷}
+
+点電荷が一定速度$\vect{v}$で運動する場合、$\dot{\vect{\beta}}=\vect{0}$であるため放射場は消失する。同時刻$t$における点電荷の現在位置から観測点へ向かうベクトルを：
+\begin{align*}
+  \vect{R}_0
+  =\vect{r}-\vect{r}_0(t),\qquad
+  R_0=\left|\vect{R}_0\right|,\qquad
+  \vect{n}_0=\frac{\vect{R}_0}{R_0}
+\end{align*}
+とする。また、$\vect{n}_0$と$\vect{v}$のなす角を$\theta_0$とする。このとき電場は：
+\begin{align*}
+  \vect{E}(\vect{r},t)
+  =\frac{q}{4\pi\varepsilon_0}
+  \frac{1-\beta^2}{\left(1-\beta^2\sin^2\theta_0\right)^{3/2}}
+  \frac{\vect{n}_0}{R_0^2}
+\end{align*}
+と表される。
+
+進行方向では$\theta_0=0$であるから：
+\begin{align*}
+  E_{\parallel}
+  =\frac{q}{4\pi\varepsilon_0}
+  \frac{1-\beta^2}{R_0^2}
+  =\frac{q}{4\pi\varepsilon_0}
+  \frac{1}{\gamma^2R_0^2}。
+\end{align*}
+一方、進行方向に垂直な方向では$\theta_0=\pi/2$であるため：
+\begin{align*}
+  E_{\perp}
+  &=\frac{q}{4\pi\varepsilon_0}
+  \frac{1-\beta^2}{(1-\beta^2)^{3/2}}
+  \frac{1}{R_0^2} \\
+  &=\frac{q}{4\pi\varepsilon_0}
+  \frac{\gamma}{R_0^2}。
+\end{align*}
+したがって、相対論的速度では電場が進行方向に垂直な面内へ集中する。ただし、等速運動では加速度場が存在しないため、電磁放射は生じない。
+
+\subsection{非相対論的な放射場}
+
+点電荷の速度が光速より十分小さい場合には：
+\begin{align*}
+  \beta\ll1,\qquad
+  \kappa\simeq1,\qquad
+  \vect{n}-\vect{\beta}\simeq\vect{n}
+\end{align*}
+と近似できる。したがって、遠方における放射電場は：
+\begin{align*}
+  \vect{E}_{\mathrm{rad}}
+  &=\frac{q}{4\pi\varepsilon_0c}
+  \left[
+    \frac{\vect{n}\times\left(\vect{n}\times\dot{\vect{\beta}}\right)}{R}
+  \right]_{\mathrm{ret}} \\
+  &=\frac{q}{4\pi\varepsilon_0c^2}
+  \left[
+    \frac{\vect{n}\times\left(\vect{n}\times\vect{a}\right)}{R}
+  \right]_{\mathrm{ret}}。
+\end{align*}
+ベクトル三重積の公式を用いると：
+\begin{align*}
+  \vect{n}\times(\vect{n}\times\vect{a})
+  =\vect{n}(\vect{n}\cdot\vect{a})-\vect{a}
+\end{align*}
+であるため、放射電場は$\vect{n}$に垂直である。磁場は：
+\begin{align*}
+  \vect{B}_{\mathrm{rad}}
+  =\frac{1}{c}\vect{n}\times\vect{E}_{\mathrm{rad}}
+\end{align*}
+である。したがって、放射領域では：
+\begin{align*}
+  \vect{E}_{\mathrm{rad}}\perp\vect{B}_{\mathrm{rad}},
+  \qquad
+  \vect{E}_{\mathrm{rad}}\perp\vect{n},
+  \qquad
+  E_{\mathrm{rad}}=cB_{\mathrm{rad}}
+\end{align*}
+が成り立ち、局所的には平面電磁波と同じ関係を満たす。
+
+\subsection{角度分布}
+
+加速度$\vect{a}$と観測方向$\vect{n}$のなす角を$\theta$とする。このとき：
+\begin{align*}
+  \left|\vect{n}\times(\vect{n}\times\vect{a})\right|
+  =a\sin\theta
+\end{align*}
+であるため、放射電場の大きさは：
+\begin{align*}
+  E_{\mathrm{rad}}
+  =\frac{q}{4\pi\varepsilon_0c^2}
+  \frac{a\sin\theta}{R}。
+\end{align*}
+放射領域におけるPoyntingベクトルは：
+\begin{align*}
+  \vect{P}_{\mathrm{rad}}
+  &=\frac{1}{\mu_0}\vect{E}_{\mathrm{rad}}\times\vect{B}_{\mathrm{rad}} \\
+  &=\varepsilon_0cE_{\mathrm{rad}}^2\vect{n}。
+\end{align*}
+単位時間当たりに面積要素$R^2d\Omega$を通過するエネルギーは：
+\begin{align*}
+  \bbn{W}{\Omega}
+  &=R^2\vect{P}_{\mathrm{rad}}\cdot\vect{n} \\
+  &=\varepsilon_0cR^2E_{\mathrm{rad}}^2 \\
+  &=\frac{q^2a^2}{16\pi^2\varepsilon_0c^3}\sin^2\theta。
+\end{align*}
+よって、非相対論的な加速電荷の放射角度分布は$\sin^2\theta$に比例する。加速度方向には放射されず、加速度に垂直な方向で最大となる。
+
+\subsection{Larmorの公式}
+
+全放射パワーは単位立体角当たりの放射パワーを全立体角で積分して求める：
+\begin{align*}
+  W
+  &=\int\bbn{W}{\Omega}\,d\Omega \\
+  &=\frac{q^2a^2}{16\pi^2\varepsilon_0c^3}
+  \int_0^{2\pi}d\varphi\int_0^\pi\sin^3\theta\,d\theta。
+\end{align*}
+ここで：
+\begin{align*}
+  \int_0^{2\pi}d\varphi&=2\pi, \\
+  \int_0^\pi\sin^3\theta\,d\theta&=\frac{4}{3}
+\end{align*}
+であるため：
+\begin{align*}
+  W
+  &=\frac{q^2a^2}{16\pi^2\varepsilon_0c^3}
+  \cdot2\pi\cdot\frac{4}{3} \\
+  &=\frac{q^2a^2}{6\pi\varepsilon_0c^3}。
+\end{align*}
+これをLarmorの公式という。$\mu_0\varepsilon_0=1/c^2$を用いると：
+\begin{align*}
+  W
+  =\frac{\mu_0q^2a^2}{6\pi c}
+\end{align*}
+とも書ける。
+
+\subsection{相対論的な放射パワー}
+
+任意の速度で運動する点電荷の放射パワーは、Liénardの公式：
+\begin{align*}
+  W
+  =\frac{q^2\gamma^6}{6\pi\varepsilon_0c^3}
+  \left[
+    a^2-\frac{\left|\vect{v}\times\vect{a}\right|^2}{c^2}
+  \right]
+\end{align*}
+によって与えられる。
+
+加速度を速度に平行な成分と垂直な成分に分解する：
+\begin{align*}
+  \vect{a}
+  =\vect{a}_{\parallel}+\vect{a}_{\perp}。
+\end{align*}
+このとき：
+\begin{align*}
+  \left|\vect{v}\times\vect{a}\right|^2
+  =v^2a_{\perp}^2
+\end{align*}
+であるため：
+\begin{align*}
+  a^2-\frac{\left|\vect{v}\times\vect{a}\right|^2}{c^2}
+  &=a_{\parallel}^2+a_{\perp}^2-\beta^2a_{\perp}^2 \\
+  &=a_{\parallel}^2+\frac{a_{\perp}^2}{\gamma^2}。
+\end{align*}
+したがって：
+\begin{align*}
+  W
+  =\frac{q^2}{6\pi\varepsilon_0c^3}
+  \left(\gamma^6a_{\parallel}^2+\gamma^4a_{\perp}^2\right)。
+\end{align*}
+非相対論的極限$\gamma\to1$では：
+\begin{align*}
+  W
+  \longrightarrow
+  \frac{q^2}{6\pi\varepsilon_0c^3}
+  \left(a_{\parallel}^2+a_{\perp}^2\right)
+  =\frac{q^2a^2}{6\pi\varepsilon_0c^3}
+\end{align*}
+となり、Larmorの公式を再現する。
+
+\subsection{円運動による放射}
+
+一様磁場中の円運動では、加速度は速度に垂直であるため：
+\begin{align*}
+  a_{\parallel}=0,\qquad a_{\perp}=a
+\end{align*}
+である。したがって、放射パワーは：
+\begin{align*}
+  W
+  =\frac{q^2\gamma^4a^2}{6\pi\varepsilon_0c^3}
+\end{align*}
+となる。
+
+円運動の半径を$r$とすると$a=v^2/r$であるため：
+\begin{align*}
+  W
+  =\frac{q^2\gamma^4v^4}{6\pi\varepsilon_0c^3r^2}。
+\end{align*}
+一様磁場$B$中では相対論的な旋回半径が：
+\begin{align*}
+  r=\frac{\gamma mv}{\left|q\right|B}
+\end{align*}
+であるため：
+\begin{align*}
+  a
+  &=\frac{v^2}{r}
+  =\frac{\left|q\right|Bv}{\gamma m}。
+\end{align*}
+これを放射パワーへ代入する：
+\begin{align*}
+  W
+  &=\frac{q^2\gamma^4}{6\pi\varepsilon_0c^3}
+  \frac{q^2B^2v^2}{\gamma^2m^2} \\
+  &=\frac{q^4B^2\gamma^2v^2}{6\pi\varepsilon_0m^2c^3}。
+\end{align*}
+相対論的な円運動による放射はシンクロトロン放射と呼ばれ、高エネルギーの荷電粒子ほど強い放射を生じる。
+
+\subsection{放射の相対論的集中}
+
+相対論的速度では：
+\begin{align*}
+  \kappa=1-\vect{n}\cdot\vect{\beta}
+  =1-\beta\cos\theta
+\end{align*}
+が放射場の分母に現れる。粒子の進行方向付近では$\theta\ll1$であり、$\beta\simeq1$とすると：
+\begin{align*}
+  \cos\theta\simeq1-\frac{\theta^2}{2}
+\end{align*}
+であるから：
+\begin{align*}
+  \kappa
+  &\simeq1-\beta+\frac{\beta\theta^2}{2}。
+\end{align*}
+また、$\gamma\gg1$では：
+\begin{align*}
+  1-\beta\simeq\frac{1}{2\gamma^2}
+\end{align*}
+であるため：
+\begin{align*}
+  \kappa
+  \simeq\frac{1}{2}\left(\frac{1}{\gamma^2}+\theta^2\right)。
+\end{align*}
+したがって、$\theta$がおよそ$1/\gamma$以下の領域で$\kappa$が小さくなり、放射が強くなる。よって、相対論的な荷電粒子の放射は、進行方向を中心とする開き角：
+\begin{align*}
+  \theta\sim\frac{1}{\gamma}
+\end{align*}
+の狭い範囲へ集中する。
+
+\subsection{第8章の試験用要点}
+
+\begin{enumerate}
+  \item 運動する点電荷の電荷密度は$\rho=q\delta^{(3)}(\vect{r}-\vect{r}_0(t))$である。
+  \item 電流密度は$\vect{j}=q\vect{v}\delta^{(3)}(\vect{r}-\vect{r}_0(t))$である。
+  \item 遅延時刻は$t-t_{\mathrm{r}}=R(t_{\mathrm{r}})/c$によって陰関数として定義される。
+  \item $\kappa=1-\vect{n}\cdot\vect{\beta}$と定義する。
+  \item Liénard--Wiechertポテンシャルは$\phi=q[1/(\kappa R)]_{\mathrm{ret}}/(4\pi\varepsilon_0)$および$\vect{A}=\mu_0q[\vect{v}/(\kappa R)]_{\mathrm{ret}}/(4\pi)$である。
+  \item デルタ関数の積分では、零点への代入だけでなくJacobian因子$1/\kappa$が必要である。
+  \item 遅延時刻の微分は$\partial t_{\mathrm{r}}/\partial t=1/\kappa$および$\nabla t_{\mathrm{r}}=-\vect{n}/(c\kappa)$である。
+  \item Liénard--Wiechert場は$R^{-2}$の速度場と$R^{-1}$の放射場に分かれる。
+  \item 等速運動する点電荷には速度場だけが存在し、放射場は存在しない。
+  \item 非相対論的な放射角度分布は$\sin^2\theta$に比例する。
+  \item Larmorの公式は$W=q^2a^2/(6\pi\varepsilon_0c^3)$である。
+  \item 相対論的な放射パワーは$W=q^2(\gamma^6a_{\parallel}^2+\gamma^4a_{\perp}^2)/(6\pi\varepsilon_0c^3)$である。
+  \item 相対論的な放射は粒子の進行方向を中心とする開き角$\theta\sim1/\gamma$の範囲へ集中する。
+\end{enumerate}
+
+
+\end{document}

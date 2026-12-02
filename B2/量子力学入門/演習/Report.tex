@@ -1,0 +1,524 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{量子力学入門演習期末レポート}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+
+\section{選択した問題}
+本レポートにおいて選択した演習問題は、4.6(合成系とテンソル積), 4.7(エンタングルメント), 4.8(量子テレポーテーション), 5.7(並進演算子)である。次節よりレポート本文を始める。\\
+\section{レポート本文}
+\subsection*{4.6}
+本問では、2つの2次元Hilbert空間のテンソル積で与えられる合成系を考える。まず、各系の状態のテンソル積を4次元ベクトルとして成分表示する。次に、一方の系のみに作用する演算子を合成系へ拡張し、その4次正方行列による成分表示を求める。
+\subsubsection*{(1)}
+系1および系2の状態は、それぞれ次のように与えられている：
+\begin{align*}
+  \ket|\psi>_1 &= a\ket|+>_1+b\ket|->_1,\\
+  \ket|\phi>_2 &= c\ket|+>_2+d\ket|->_2。
+\end{align*}
+これらのテンソル積で与えられる状態 \(\ket|\chi>\) を、テンソル積の双線形性を用いて展開する：
+\begin{align*}
+  \ket|\chi> &= \ket|\psi>_1\ket|\phi>_2\\
+  &= (a\ket|+>_1+b\ket|->_1)(c\ket|+>_2+d\ket|->_2)\\
+  &= ac\ket|+>_1\ket|+>_2+ad\ket|+>_1\ket|->_2+bc\ket|->_1\ket|+>_2+bd\ket|->_1\ket|->_2。
+\end{align*}
+ここで、問題文で与えられた基底は次のものである：
+\begin{align*}
+  \ket|e_1> &= \ket|+>_1\ket|+>_2, &
+  \ket|e_2> &= \ket|+>_1\ket|->_2, &
+  \ket|e_3> &= \ket|->_1\ket|+>_2, &
+  \ket|e_4> &= \ket|->_1\ket|->_2。
+\end{align*}
+したがって、先ほどの展開は次のように書ける：
+\begin{align*}
+  \ket|\chi> &= ac\ket|e_1>+ad\ket|e_2>+bc\ket|e_3>+bd\ket|e_4>。
+\end{align*}
+これを問題文の表示
+\begin{align*}
+  \ket|\chi> &= \sum_{i=1}^{4}x_i\ket|e_i>
+\end{align*}
+と比較することにより、各係数は次のように求められる：
+\begin{align*}
+  x_1 &= ac, &
+  x_2 &= ad, &
+  x_3 &= bc, &
+  x_4 &= bd。
+\end{align*}
+次に、この結果を各状態の成分表示と比較する。基底をそれぞれ \(\{\ket|+>_1,\ket|->_1\}, \{\ket|+>_2,\ket|->_2\}\) の順に取ると、各系の状態の成分表示は次のようになる：
+\begin{align*}
+  \ket|\psi>_1 &\sim \begin{bmatrix}a\\b\end{bmatrix}, &
+  \ket|\phi>_2 &\sim \begin{bmatrix}c\\d\end{bmatrix}。
+\end{align*}
+また、$\ket|\chi>$の基底を \(\{\ket|e_1>,\ket|e_2>,\ket|e_3>,\ket|e_4>\}\) の順に取ると、成分表示は次のようになる：
+\begin{align*}
+  \ket|\chi> &\sim \begin{bmatrix}ac\\ad\\bc\\bd\end{bmatrix}。
+\end{align*}
+したがって、状態ベクトルのテンソル積は、成分表示において次のように計算される：
+\begin{align*}
+  \begin{bmatrix}a\\b\end{bmatrix}\otimes\begin{bmatrix}c\\d\end{bmatrix} &= \begin{bmatrix}ac\\ad\\bc\\bd\end{bmatrix}。
+\end{align*}
+すなわち、第1のベクトルの各成分を第2のベクトルの各成分に順に掛けることで、テンソル積の成分表示が得られる。以上より、\(\ket|\chi>\) の展開係数は \(x_1=ac\)、\(x_2=ad\)、\(x_3=bc\)、\(x_4=bd\) であることが示された。
+\subsubsection*{(2)}
+まず、系1のみに作用する演算子
+\begin{align*}
+  \hat{\sigma}_{x;1} &= \hat{\sigma}_x\otimes\hat{1}_2
+\end{align*}
+の成分表示を求める。問題4.2より、\(\hat{\sigma}_x\) と恒等演算子の成分表示は次のように与えられる：
+\begin{align*}
+  \hat{\sigma}_x &\sim \begin{bmatrix}0&1\\1&0\end{bmatrix}, &
+  \hat{1} &\sim \begin{bmatrix}1&0\\0&1\end{bmatrix}。
+\end{align*}
+行列のテンソル積についても、状態ベクトルの場合と同様の考えで、左から書けた行列の各成分を右側の行列全体に掛けたものを、ブロック行列として並べたものを用いる。したがって、\(\hat{\sigma}_{x;1}\) の成分表示は次のようになる：
+\begin{align*}
+  \hat{\sigma}_{x;1} &\sim \begin{bmatrix}0&1\\1&0\end{bmatrix}\otimes\begin{bmatrix}1&0\\0&1\end{bmatrix}\\
+  &= \begin{bmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{bmatrix}。
+\end{align*}
+この演算子が第1系のみに作用することを、基底への作用から確認する。\(\hat{\sigma}_x\ket|+>=\ket|->\) および \(\hat{\sigma}_x\ket|->=\ket|+>\) であり、恒等演算子は第2系の状態を変化させないため、次の関係を得る：
+\begin{align*}
+  \hat{\sigma}_{x;1}\ket|e_1> &= \hat{\sigma}_x\ket|+>_1\hat{1}_2\ket|+>_2=\ket|->_1\ket|+>_2=\ket|e_3>,\\
+  \hat{\sigma}_{x;1}\ket|e_2> &= \hat{\sigma}_x\ket|+>_1\hat{1}_2\ket|->_2=\ket|->_1\ket|->_2=\ket|e_4>,\\
+  \hat{\sigma}_{x;1}\ket|e_3> &= \hat{\sigma}_x\ket|->_1\hat{1}_2\ket|+>_2=\ket|+>_1\ket|+>_2=\ket|e_1>,\\
+  \hat{\sigma}_{x;1}\ket|e_4> &= \hat{\sigma}_x\ket|->_1\hat{1}_2\ket|->_2=\ket|+>_1\ket|->_2=\ket|e_2>。
+\end{align*}
+よって、\(\hat{\sigma}_{x;1}\) は第2系の状態を変化させず、第1系の \(\ket|+>_1\) と \(\ket|->_1\) のみを入れ替える演算子である。\\
+次に、系2のみに作用する演算子
+\begin{align*}
+  \hat{\sigma}_{x;2} &= \hat{1}_1\otimes\hat{\sigma}_x
+\end{align*}
+の成分表示を求める：
+\begin{align*}
+  \hat{\sigma}_{x;2} &\sim \begin{bmatrix}1&0\\0&1\end{bmatrix}\otimes\begin{bmatrix}0&1\\1&0\end{bmatrix}\\
+  &= \begin{bmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{bmatrix}。
+\end{align*}
+この演算子の各基底への作用は次のようになる：
+\begin{align*}
+  \hat{\sigma}_{x;2}\ket|e_1> &= \hat{1}_1\ket|+>_1\hat{\sigma}_x\ket|+>_2=\ket|+>_1\ket|->_2=\ket|e_2>,\\
+  \hat{\sigma}_{x;2}\ket|e_2> &= \hat{1}_1\ket|+>_1\hat{\sigma}_x\ket|->_2=\ket|+>_1\ket|+>_2=\ket|e_1>,\\
+  \hat{\sigma}_{x;2}\ket|e_3> &= \hat{1}_1\ket|->_1\hat{\sigma}_x\ket|+>_2=\ket|->_1\ket|->_2=\ket|e_4>,\\
+  \hat{\sigma}_{x;2}\ket|e_4> &= \hat{1}_1\ket|->_1\hat{\sigma}_x\ket|->_2=\ket|->_1\ket|+>_2=\ket|e_3>。
+\end{align*}
+よって、\(\hat{\sigma}_{x;2}\) は第1系の状態を変化させず、第2系の \(\ket|+>_2\) と \(\ket|->_2\) のみを入れ替える演算子である。以上より、求める成分表示は次のようになる：
+\begin{align*}
+  \hat{\sigma}_{x;1} &\sim \begin{bmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{bmatrix}, &
+  \hat{\sigma}_{x;2} &\sim \begin{bmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{bmatrix}。
+\end{align*}
+
+\subsection*{4.7}
+\subsubsection*{(1)}
+本問では、状態の積 \(\ket|\chi>=\ket|\psi>_1\ket|\phi>_2\in \mathcal{H}_{total}\) において、系1の物理量 \(X_1\) を測定した結果が系2の状態に依存しないことを示す。系1および系2の状態は規格化されているものとする：
+\begin{align*}
+  \braket<\psi|\psi>_1 &= 1, &
+  \braket<\phi|\phi>_2 &= 1。
+\end{align*}
+系1の物理量 \(X_1\) に対応するHermite演算子を \(\hat{X}_1\) とする。これを$\mathcal{H}_{total}$の元に作用する演算子へ拡張すると、系2には恒等演算子を作用させればよいため、測定演算子は \(\hat{X}_1\otimes\hat{1}_2\) である。したがって、状態 \(\ket|\chi>\) における \(X_1\) の期待値は次のように与えられる：
+\begin{align*}
+  \langle\hat{X}_1\rangle_\chi &= \bra<\chi|\left(\hat{X}_1\otimes\hat{1}_2\right)\ket|\chi>\\
+  &= \bra<\psi|_1\bra<\phi|_2\left(\hat{X}_1\otimes\hat{1}_2\right)\ket|\psi>_1\ket|\phi>_2\\
+  &= \left(\bra<\psi|_1\hat{X}_1\ket|\psi>_1\right)\left(\bra<\phi|_2\hat{1}_2\ket|\phi>_2\right)\\
+  &= \left(\bra<\psi|_1\hat{X}_1\ket|\psi>_1\right)\braket<\phi|\phi>_2\\
+  &= \bra<\psi|_1\hat{X}_1\ket|\psi>_1。
+\end{align*}
+この結果には系2の状態 \(\ket|\phi>_2\) が含まれていない。したがって、少なくとも期待値については、系1での測定結果が系2の状態に依存しないことが分かる。
+次に、測定結果の確率分布についても同じことを示す。物理量 \(X_1\) の固有値を \(x_n\)、対応する規格化された固有状態を \(\ket|x_n>_1\) とする：
+\begin{align*}
+  \hat{X}_1\ket|x_n>_1 &= x_n\ket|x_n>_1。
+\end{align*}
+固有値 \(x_n\) に対応する系1の射影演算子は次のように与えられる：
+\begin{align*}
+  \hat{P}_{n;1} &= \ket|x_n>_1\bra<x_n|_1。
+\end{align*}
+合成系において系1の測定値 \(x_n\) を得ることに対応する射影演算子は、系2に恒等演算子を作用させた \(\hat{P}_{n;1}\otimes\hat{1}_2\) である。Bornの確率規則より、状態 \(\ket|\chi>\) で測定値 \(x_n\) を得る確率 \(p_n\) は次のように計算される：
+\begin{align*}
+  p_n &= \bra<\chi|\left(\hat{P}_{n;1}\otimes\hat{1}_2\right)\ket|\chi>\\
+  &= \bra<\psi|_1\bra<\phi|_2\left(\hat{P}_{n;1}\otimes\hat{1}_2\right)\ket|\psi>_1\ket|\phi>_2\\
+  &= \left(\bra<\psi|_1\hat{P}_{n;1}\ket|\psi>_1\right)\left(\bra<\phi|_2\hat{1}_2\ket|\phi>_2\right)\\
+  &= \bra<\psi|_1\hat{P}_{n;1}\ket|\psi>_1\\
+  &= \bra<\psi|_1\ket|x_n>_1\bra<x_n|_1\ket|\psi>_1\\
+  &= \left|\braket<x_n|\psi>_1\right|^2。
+\end{align*}
+したがって、各測定値が得られる確率にも系2の状態 \(\ket|\phi>_2\) は含まれない。以上より、積状態 \(\ket|\chi>=\ket|\psi>_1\ket|\phi>_2\) において系1の物理量 \(X_1\) を測定した結果は、系2の状態に依存しないことが示された。
+\subsubsection*{(2)}
+本問では、系1と系2の積では表せないエンタングルメント状態
+\begin{align*}
+  \ket|B> &= \frac{\ket|+>_1\ket|+>_2+\ket|->_1\ket|->_2}{\sqrt{2}}
+\end{align*}
+において、系1の \(\hat{\sigma}_z\) を測定した際の状態の射影を求める。系1の \(\hat{\sigma}_z\) の固有値 \(+1\) および \(-1\) に対応する固有状態は、それぞれ \(\ket|+>_1\) および \(\ket|->_1\) である：
+\begin{align*}
+  \hat{\sigma}_z\ket|+>_1 &= \ket|+>_1, &
+  \hat{\sigma}_z\ket|->_1 &= -\ket|->_1。
+\end{align*}
+まず、測定値として \(+1\) を得た場合を考える。系1の固有値 \(+1\) に対応する射影演算子を合成系へ拡張すると、次のようになる：
+\begin{align*}
+  \hat{P}_{+} &= \ket|+>_1\bra<+|_1\otimes\hat{1}_2。
+\end{align*}
+この射影演算子を \(\ket|B>\) に作用させる：
+\begin{align*}
+  \hat{P}_{+}\ket|B> &= \left(\ket|+>_1\bra<+|_1\otimes\hat{1}_2\right)\frac{\ket|+>_1\ket|+>_2+\ket|->_1\ket|->_2}{\sqrt{2}}\\
+  &= \frac{\ket|+>_1\braket<+|+>_1\ket|+>_2+\ket|+>_1\braket<+|->_1\ket|->_2}{\sqrt{2}}\\
+  &= \frac{\ket|+>_1\ket|+>_2}{\sqrt{2}}。
+\end{align*}
+ここで、射影後の状態のノルムの二乗は次のようになる：
+\begin{align*}
+  \bra<B|\hat{P}_{+}\ket|B> &= \frac{1}{2}。
+\end{align*}
+したがって、測定値 \(+1\) を得る確率は \(1/2\) である。また、射影後の状態を規格化すると、測定後の状態は次のようになる：
+\begin{align*}
+  \ket|B> &\longrightarrow \frac{\hat{P}_{+}\ket|B>}{\sqrt{\bra<B|\hat{P}_{+}\ket|B>}}\\
+  &= \ket|+>_1\ket|+>_2。
+\end{align*}
+よって、系1で測定値 \(+1\) を得ると、系1は \(\ket|+>_1\) に射影されるだけでなく、系2も \(\ket|+>_2\) に定まる。\\
+次に、測定値として \(-1\) を得た場合を考える。系1の固有値 \(-1\) に対応する射影演算子を合成系へ拡張すると、次のようになる：
+\begin{align*}
+  \hat{P}_{-} &= \ket|->_1\bra<-|_1\otimes\hat{1}_2。
+\end{align*}
+この射影演算子を \(\ket|B>\) に作用させる：
+\begin{align*}
+  \hat{P}_{-}\ket|B> &= \left(\ket|->_1\bra<-|_1\otimes\hat{1}_2\right)\frac{\ket|+>_1\ket|+>_2+\ket|->_1\ket|->_2}{\sqrt{2}}\\
+  &= \frac{\ket|->_1\braket<-|+>_1\ket|+>_2+\ket|->_1\braket<-|->_1\ket|->_2}{\sqrt{2}}\\
+  &= \frac{\ket|->_1\ket|->_2}{\sqrt{2}}。
+\end{align*}
+このとき、射影後の状態のノルムの二乗は次のようになる：
+\begin{align*}
+  \bra<B|\hat{P}_{-}\ket|B> &= \frac{1}{2}。
+\end{align*}
+したがって、測定値 \(-1\) を得る確率も \(1/2\) である。射影後の状態を規格化すると、測定後の状態は次のようになる：
+\begin{align*}
+  \ket|B> &\longrightarrow \frac{\hat{P}_{-}\ket|B>}{\sqrt{\bra<B|\hat{P}_{-}\ket|B>}}\\
+  &= \ket|->_1\ket|->_2。
+\end{align*}
+よって、系1で測定値 \(-1\) を得ると、系1は \(\ket|->_1\) に射影され、系2も \(\ket|->_2\) に定まる。以上より、エンタングルメント状態 \(\ket|B>\) では、系1で \(\hat{\sigma}_z\) を測定すると、測定値 \(+1\) および \(-1\) はそれぞれ確率 \(1/2\) で得られ、全系の状態はそれぞれ \(\ket|+>_1\ket|+>_2\) および \(\ket|->_1\ket|->_2\) に射影されることが示された。
+
+\subsection*{4.8}
+\subsubsection*{(1)}
+本問では、系1の状態
+\begin{align*}
+  \ket|\psi>_1 &= a\ket|+>_1+b\ket|->_1
+\end{align*}
+と、系2および系3が共有するエンタングルメント状態
+\begin{align*}
+  \ket|B>_{23} &= \frac{1}{\sqrt{2}}\left(\ket|+>_2\ket|->_3-\ket|->_2\ket|+>_3\right)
+\end{align*}
+からなる全系に対して、演算子 \(\hat{C}_{12}\) および \(\hat{H}_1\) を順に作用させる。全系の初期状態は次のように与えられる：
+\begin{align*}
+  \ket|\Psi> &= \ket|\psi>_1\ket|B>_{23}\\
+  &= \frac{1}{\sqrt{2}}\left(a\ket|+>_1\ket|+>_2\ket|->_3-a\ket|+>_1\ket|->_2\ket|+>_3+b\ket|->_1\ket|+>_2\ket|->_3-b\ket|->_1\ket|->_2\ket|+>_3\right)。
+\end{align*}
+まず、系1と系2に作用する演算子は次のように与えられている：
+\begin{align*}
+  \hat{C}_{12} &= \ket|+>_1\bra<+|_1\otimes\hat{1}_2+\ket|->_1\bra<-|_1\otimes\hat{\sigma}_{x;2}。
+\end{align*}
+この演算子は、系1が \(\ket|+>_1\) であるときには系2の状態を変化させず、系1が \(\ket|->_1\) であるときには系2の \(\ket|+>_2\) と \(\ket|->_2\) を入れ替える。したがって、各基底状態への作用は次のようになる：
+\begin{align*}
+  \hat{C}_{12}\ket|+>_1\ket|+>_2 &= \ket|+>_1\ket|+>_2, &
+  \hat{C}_{12}\ket|+>_1\ket|->_2 &= \ket|+>_1\ket|->_2,\\
+  \hat{C}_{12}\ket|->_1\ket|+>_2 &= \ket|->_1\ket|->_2, &
+  \hat{C}_{12}\ket|->_1\ket|->_2 &= \ket|->_1\ket|+>_2。
+\end{align*}
+これを初期状態に作用させる：
+\begin{align*}
+  \hat{C}_{12}\ket|\Psi> &= \frac{1}{\sqrt{2}}\left(a\ket|+>_1\ket|+>_2\ket|->_3-a\ket|+>_1\ket|->_2\ket|+>_3+b\ket|->_1\ket|->_2\ket|->_3-b\ket|->_1\ket|+>_2\ket|+>_3\right)。
+\end{align*}
+次に、系1に作用する演算子 \(\hat{H}_1\) は次のように与えられている：
+\begin{align*}
+  \hat{H}_1 &= \frac{1}{\sqrt{2}}\left(\ket|+>_1\bra<+|_1+\ket|+>_1\bra<-|_1+\ket|->_1\bra<+|_1-\ket|->_1\bra<-|_1\right)。
+\end{align*}
+したがって、\(\hat{H}_1\) の \(\ket|+>_1\) および \(\ket|->_1\) への作用は次のようになる：
+\begin{align*}
+  \hat{H}_1\ket|+>_1 &= \frac{\ket|+>_1+\ket|->_1}{\sqrt{2}}, &
+  \hat{H}_1\ket|->_1 &= \frac{\ket|+>_1-\ket|->_1}{\sqrt{2}}。
+\end{align*}
+これを \(\hat{C}_{12}\ket|\Psi>\) に作用させる：
+\begin{align*}
+  \hat{H}_1\hat{C}_{12}\ket|\Psi>
+  &= \frac{1}{2}\Bigl\{a\left(\ket|+>_1+\ket|->_1\right)\ket|+>_2\ket|->_3-a\left(\ket|+>_1+\ket|->_1\right)\ket|->_2\ket|+>_3\\
+  &\qquad+b\left(\ket|+>_1-\ket|->_1\right)\ket|->_2\ket|->_3-b\left(\ket|+>_1-\ket|->_1\right)\ket|+>_2\ket|+>_3\Bigr\}\\
+  &= \frac{1}{2}\Bigl\{a\ket|+>_1\ket|+>_2\ket|->_3+a\ket|->_1\ket|+>_2\ket|->_3-a\ket|+>_1\ket|->_2\ket|+>_3-a\ket|->_1\ket|->_2\ket|+>_3\\
+  &\qquad+b\ket|+>_1\ket|->_2\ket|->_3-b\ket|->_1\ket|->_2\ket|->_3-b\ket|+>_1\ket|+>_2\ket|+>_3+b\ket|->_1\ket|+>_2\ket|+>_3\Bigr\}。
+\end{align*}
+ここで、Aliceが測定する系1と系2の状態ごとに項をまとめる：
+\begin{align*}
+  \hat{H}_1\hat{C}_{12}\ket|\Psi> &= \frac{1}{2}\Bigl\{\ket|+>_1\ket|+>_2\left(a\ket|->_3-b\ket|+>_3\right)+\ket|+>_1\ket|->_2\left(-a\ket|+>_3+b\ket|->_3\right)\\
+  &\qquad+\ket|->_1\ket|+>_2\left(b\ket|+>_3+a\ket|->_3\right)-\ket|->_1\ket|->_2\left(a\ket|+>_3+b\ket|->_3\right)\Bigr\}。
+\end{align*}
+以上より、Aliceが操作後に得る状態は、系1と系2の4通りの基底状態と、それぞれに対応する系3の状態との重ね合わせとして表された。
+\subsubsection*{(2)}
+Aliceが系1と系2を測定し、測定結果として \(\ket|+>_1\ket|+>_2\) を得た場合を考える。この測定結果に対応する射影演算子は次のように与えられる：
+\begin{align*}
+  \hat{P}_{++} &= \ket|+>_1\ket|+>_2\bra<+|_1\bra<+|_2\otimes\hat{1}_3。
+\end{align*}
+これを操作後の状態に作用させると、\(\ket|+>_1\ket|+>_2\) に比例する項のみが残る：
+\begin{align*}
+  \hat{P}_{++}\hat{H}_1\hat{C}_{12}\ket|\Psi> &= \frac{1}{2}\ket|+>_1\ket|+>_2\left(a\ket|->_3-b\ket|+>_3\right)。
+\end{align*}
+系1と系2の測定結果が \(\ket|+>_1\ket|+>_2\) となる確率を \(p_{++}\) とする。初期状態 \(\ket|\psi>_1\) は規格化されているため、\(|a|^2+|b|^2=1\) が成り立つ。したがって、射影後の状態のノルムの二乗は次のようになる：
+\begin{align*}
+  p_{++} &= \left\|\hat{P}_{++}\hat{H}_1\hat{C}_{12}\ket|\Psi>\right\|^2\\
+  &= \frac{1}{4}\left(\lvert a\rvert^2+\lvert b\rvert^2\right)\\
+  &= \frac{1}{4}。
+\end{align*}
+よって、測定後の全系の状態を規格化すると次のようになる：
+\begin{align*}
+  \frac{\hat{P}_{++}\hat{H}_1\hat{C}_{12}\ket|\Psi>}{\sqrt{p_{++}}} &= \ket|+>_1\ket|+>_2\left(a\ket|->_3-b\ket|+>_3\right)。
+\end{align*}
+したがって、Aliceが \(\ket|+>_1\ket|+>_2\) を得たとき、Bobが所持する系3の状態は次のように与えられる：
+\begin{align*}
+  \ket|\psi>_3 &= a\ket|->_3-b\ket|+>_3。
+\end{align*}以上より、Aliceが測定結果 \(\ket|+>_1\ket|+>_2\) を得た場合、Bobの状態は \(a\ket|->_3-b\ket|+>_3\) となることが示された。
+
+\subsection*{5.7}
+\subsubsection*{(1)}
+本問では、位置座標を \(a\) だけ移動させる並進変換を表すユニタリー演算子 \(\hat{U}(a)\) の性質を調べる。まず、並進を行わない \(a=0\) の場合、任意の状態は変化しないため、次の関係が成り立つ：
+\begin{align*}
+  \hat{U}(0)\ket|\psi> &= \ket|\psi>。
+\end{align*}
+この関係が任意の状態 \(\ket|\psi>\) に対して成り立つため、\(\hat{U}(0)\) は恒等演算子である：
+\begin{align*}
+  \hat{U}(0) &= \hat{1}。
+\end{align*}
+次に、並進 \(a'\) を行った後に並進 \(a\) を行う変換を考える。この合成変換によって、位置座標は次のように変化する：
+\begin{align*}
+  x &\longrightarrow x+a'\longrightarrow x+a'+a=x+(a+a')。
+\end{align*}
+これは、最初から \(a+a'\) だけ並進する変換と同じである。したがって、対応する並進演算子は次の合成則を満たす：
+\begin{align*}
+  \hat{U}(a)\hat{U}(a') &= \hat{U}(a+a')。
+\end{align*}
+また、\(a\) だけ並進した後に \(-a\) だけ並進すると、元の状態に戻る。したがって、合成則と \(\hat{U}(0)=\hat{1}\) を用いると：
+\begin{align*}
+  \hat{U}(a)\hat{U}(-a) &= \hat{U}(0)\\
+  &= \hat{1}。
+\end{align*}
+よって、\(\hat{U}(-a)\) は \(\hat{U}(a)\) の逆演算子である：
+\begin{align*}
+  \hat{U}(a)^{-1} &= \hat{U}(-a)。
+\end{align*}
+以上より、並進演算子は次の性質を満たすことが示された：
+\begin{align*}
+  \hat{U}(0) &= \hat{1}, &
+  \hat{U}(a)\hat{U}(a') &= \hat{U}(a+a'), &
+  \hat{U}(a)^{-1} &= \hat{U}(-a)。
+\end{align*}
+\subsubsection*{(2)}
+次に、\(a\) が微小である場合の並進演算子を求める。\(\hat{U}(a)\) を \(a=0\) のまわりで展開すると：
+\begin{align*}
+  \hat{U}(a) &= \hat{U}(0)+a\left.\bbn{\hat{U}(a)}{a}\right|_{a=0}+O(a^2)\\
+  &= \hat{1}+a\left.\bbn{\hat{U}(a)}{a}\right|_{a=0}+O(a^2)。
+\end{align*}
+ここで、次のように演算子 \(\hat{P}\) を定義する：
+\begin{align*}
+  \hat{P} &= i\hbar\left.\bbn{\hat{U}(a)}{a}\right|_{a=0}。
+\end{align*}
+この定義を用いると、微小並進演算子は次のように表される：
+\begin{align*}
+  \hat{U}(a) &= \hat{1}-\frac{i}{\hbar}a\hat{P}+O(a^2)。
+\end{align*}
+さらに、\(\hat{U}(a)\) はユニタリー演算子であるため、次の関係を満たす：
+\begin{align*}
+  \hat{U}(a)^\dagger\hat{U}(a) &= \hat{1}。
+\end{align*}
+微小並進に対する随伴演算子は次のように展開できる：
+\begin{align*}
+  \hat{U}(a)^\dagger &= \hat{1}+\frac{i}{\hbar}a\hat{P}^\dagger+O(a^2)。
+\end{align*}
+したがって、ユニタリー性の左辺を \(a\) の1次まで計算する：
+\begin{align*}
+  \hat{U}(a)^\dagger\hat{U}(a) &= \left(\hat{1}+\frac{i}{\hbar}a\hat{P}^\dagger\right)\left(\hat{1}-\frac{i}{\hbar}a\hat{P}\right)+O(a^2)\\
+  &= \hat{1}+\frac{i}{\hbar}a\left(\hat{P}^\dagger-\hat{P}\right)+O(a^2)。
+\end{align*}
+これが \(\hat{1}\) に等しいため、\(a\) の1次の係数は0でなければならない：
+\begin{align*}
+  \hat{P}^\dagger-\hat{P} &= 0。
+\end{align*}
+よって、\(\hat{P}\) はHermite演算子である：
+\begin{align*}
+  \hat{P}^\dagger &= \hat{P}。
+\end{align*}
+以上より、微小並進演算子はHermite演算子 \(\hat{P}\) を用いて次のように展開できることが示された：
+\begin{align*}
+  \hat{U}(a) &= \hat{1}-\frac{i}{\hbar}a\hat{P}+O(a^2)。
+\end{align*}
+\subsubsection*{(3)}
+位置座標演算子と運動量演算子に対して、並進変換は次の関係を満たす：
+\begin{align*}
+  \hat{x}+a &= \hat{U}(a)^\dagger\hat{x}\hat{U}(a),\\
+  \hat{p} &= \hat{U}(a)^\dagger\hat{p}\hat{U}(a)。
+\end{align*}
+微小並進に対して、\(\hat{U}(a)\) とその随伴演算子は次のように表される：
+\begin{align*}
+  \hat{U}(a) &= \hat{1}-\frac{i}{\hbar}a\hat{P}+O(a^2),\\
+  \hat{U}(a)^\dagger &= \hat{1}+\frac{i}{\hbar}a\hat{P}+O(a^2)。
+\end{align*}
+まず、位置座標演算子の変換を \(a\) の1次まで計算する：
+\begin{align*}
+  \hat{U}(a)^\dagger\hat{x}\hat{U}(a) &= \left(\hat{1}+\frac{i}{\hbar}a\hat{P}\right)\hat{x}\left(\hat{1}-\frac{i}{\hbar}a\hat{P}\right)+O(a^2)\\
+  &= \hat{x}+\frac{i}{\hbar}a\hat{P}\hat{x}-\frac{i}{\hbar}a\hat{x}\hat{P}+O(a^2)\\
+  &= \hat{x}-\frac{i}{\hbar}a[\hat{x},\hat{P}]+O(a^2)。
+\end{align*}
+これを \(\hat{x}+a\) と比較すると：
+\begin{align*}
+  -\frac{i}{\hbar}a[\hat{x},\hat{P}] &= a。
+\end{align*}
+したがって、位置座標演算子と \(\hat{P}\) の交換関係は次のようになる：
+\begin{align*}
+  [\hat{x},\hat{P}] &= i\hbar。
+\end{align*}
+同様に、運動量演算子の変換を \(a\) の1次まで計算する：
+\begin{align*}
+  \hat{U}(a)^\dagger\hat{p}\hat{U}(a) &= \left(\hat{1}+\frac{i}{\hbar}a\hat{P}\right)\hat{p}\left(\hat{1}-\frac{i}{\hbar}a\hat{P}\right)+O(a^2)\\
+  &= \hat{p}+\frac{i}{\hbar}a\hat{P}\hat{p}-\frac{i}{\hbar}a\hat{p}\hat{P}+O(a^2)\\
+  &= \hat{p}-\frac{i}{\hbar}a[\hat{p},\hat{P}]+O(a^2)。
+\end{align*}
+並進によって運動量は変化しないため、これを \(\hat{p}\) と比較すると：
+\begin{align*}
+  -\frac{i}{\hbar}a[\hat{p},\hat{P}] &= 0。
+\end{align*}
+したがって、運動量演算子と \(\hat{P}\) の交換関係は次のようになる：
+\begin{align*}
+  [\hat{p},\hat{P}] &= 0。
+\end{align*}
+以上より、並進変換の生成子 \(\hat{P}\) は次の交換関係を満たすことが示された：
+\begin{align*}
+  [\hat{x},\hat{P}] &= i\hbar, &
+  [\hat{p},\hat{P}] &= 0。
+\end{align*}
+\subsubsection*{(4)}
+ここでは、前問で得た交換関係から、並進変換の生成子 \(\hat{P}\) が運動量演算子 \(\hat{p}\) と高々定数だけ異なることを示す。正準交換関係は次のように与えられる：
+\begin{align*}
+  [\hat{x},\hat{p}] &= i\hbar。
+\end{align*}
+一方、前問より \(\hat{P}\) についても次の関係が成り立つ：
+\begin{align*}
+  [\hat{x},\hat{P}] &= i\hbar。
+\end{align*}
+これらの差を取る：
+\begin{align*}
+  [\hat{x},\hat{P}-\hat{p}] &= [\hat{x},\hat{P}]-[\hat{x},\hat{p}]\\
+  &= 0。
+\end{align*}
+また、前問で得た \([\hat{p},\hat{P}]=0\) を用いる：
+\begin{align*}
+  [\hat{p},\hat{P}-\hat{p}] &= [\hat{p},\hat{P}]-[\hat{p},\hat{p}]\\
+  &= 0。
+\end{align*}
+したがって、\(\hat{P}-\hat{p}\) は位置座標演算子 \(\hat{x}\) と運動量演算子 \(\hat{p}\) の両方と交換する。位置表示においてこのことを具体的に確かめる。\([\hat{x},\hat{P}-\hat{p}]=0\) より、\(\hat{P}-\hat{p}\) は位置 \(\hat{x}\) の関数として表せる：
+\begin{align*}
+  \hat{P}-\hat{p} &= f(\hat{x})。
+\end{align*}
+この式と \([\hat{p},\hat{P}-\hat{p}]=0\) を組み合わせる：
+\begin{align*}
+  [\hat{p},f(\hat{x})] &= -i\hbar f'(\hat{x})\\
+  &= 0。
+\end{align*}
+よって、\(f'(\hat{x})=0\) であるため、\(f(\hat{x})\) は実定数 \(C\) である：
+\begin{align*}
+  \hat{P}-\hat{p} &= C\hat{1}。
+\end{align*}
+したがって、\(\hat{P}\) は運動量演算子と高々定数だけ異なる：
+\begin{align*}
+  \hat{P} &= \hat{p}+C\hat{1}。
+\end{align*}
+ここで、\(\hat{P}\) と \(\hat{p}\) はHermite演算子であるため、定数 \(C\) は実数である。この定数は並進演算子に全体位相を与えるだけである。実際：
+\begin{align*}
+  \exp\left(-\frac{i}{\hbar}a\hat{P}\right) &= \exp\left(-\frac{i}{\hbar}aC\right)\exp\left(-\frac{i}{\hbar}a\hat{p}\right)。
+\end{align*}
+全体位相は物理的な測定結果に影響しないため、適当な位相の規約によって \(C=0\) と選ぶことができる。したがって、並進変換の生成子は運動量演算子と同一視できる：
+\begin{align*}
+  \hat{P} &= \hat{p}。
+\end{align*}
+以上より、運動量演算子は空間並進の生成子であることが示された。
+\subsubsection*{(5)}
+最後に、有限の \(a\) に対する並進演算子を求める。並進演算子の合成則
+\begin{align*}
+  \hat{U}(a)\hat{U}(a') &= \hat{U}(a+a')
+\end{align*}
+と、微小並進に対する表式
+\begin{align*}
+  \hat{U}(\delta a) &= \hat{1}-\frac{i}{\hbar}\delta a\hat{p}+O(\delta a^2)
+\end{align*}
+を用いる。有限の並進 \(a\) を \(N\) 個の微小並進 \(\delta a=a/N\) に分割すると：
+\begin{align*}
+  \hat{U}(a) &= \left[\hat{U}\left(\frac{a}{N}\right)\right]^N\\
+  &= \lim_{N\to\infty}\left(\hat{1}-\frac{i}{\hbar}\frac{a}{N}\hat{p}\right)^N\\
+  &= \exp\left(-\frac{i}{\hbar}a\hat{p}\right)。
+\end{align*}
+したがって、有限の並進を表すユニタリー演算子は次のように与えられる：
+\begin{align*}
+  \hat{U}(a) &= \exp\left(-\frac{i}{\hbar}a\hat{p}\right)。
+\end{align*}
+次に、位置固有状態 \(\ket|x>\) に \(\hat{U}(a)\) を作用させる。\(\ket|x>\) は位置座標演算子の固有状態であるため、次の固有値方程式を満たす：
+\begin{align*}
+  \hat{x}\ket|x> &= x\ket|x>。
+\end{align*}
+並進後の状態 \(\hat{U}(a)\ket|x>\) に位置座標演算子を作用させる。式
+\begin{align*}
+  \hat{U}(a)^\dagger\hat{x}\hat{U}(a) &= \hat{x}+a
+\end{align*}
+の左から \(\hat{U}(a)\) を掛けると：
+\begin{align*}
+  \hat{x}\hat{U}(a) &= \hat{U}(a)(\hat{x}+a)。
+\end{align*}
+したがって：
+\begin{align*}
+  \hat{x}\hat{U}(a)\ket|x> &= \hat{U}(a)(\hat{x}+a)\ket|x>\\
+  &= (x+a)\hat{U}(a)\ket|x>。
+\end{align*}
+よって、\(\hat{U}(a)\ket|x>\) は位置座標演算子 \(\hat{x}\) の固有値 \(x+a\) に対応する固有状態である。したがって、位相因子を除いて次のように書ける：
+\begin{align*}
+  \hat{U}(a)\ket|x> &= \ket|x+a>。
+\end{align*}
+以上より、有限の並進演算子と位置固有状態への作用は次のように与えられる：
+\begin{align*}
+  \hat{U}(a) &= \exp\left(-\frac{i}{\hbar}a\hat{p}\right), &
+  \hat{U}(a)\ket|x> &= \ket|x+a>。
+\end{align*}
+
+
+\end{document}

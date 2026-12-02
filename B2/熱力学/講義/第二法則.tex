@@ -1,0 +1,203 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{第二法則}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+\section{Thomsonの表現とClausiusの表現の等価性}
+
+熱力学第二法則には、Thomsonの表現とClausiusの表現がある。本節では、それぞれの表現を正確に述べた後、一方に反する装置が存在すると仮定すれば他方にも反する装置を構成できることを示す。これにより、両者が互いに等価であることを証明する。
+
+\subsection{二つの表現}
+
+Thomsonの表現は次のとおりである。
+
+\begin{quote}
+  単一の熱源から熱を受け取り、それをすべて仕事に変換することだけを結果として残す周期的機関は存在しない。
+\end{quote}
+
+ここで重要なのは、作業物質が一周期の後に初めの状態へ戻ることと、外界に残る結果が単一熱源からの吸熱と、それと同量の仕事の生成だけであることである。熱機関が複数の熱源を用いる場合や、作業物質の状態を変化させる場合を禁じているのではない。
+
+一方、Clausiusの表現は次のとおりである。
+
+\begin{quote}
+  低温熱源から高温熱源へ熱を移動させることだけを結果として残す周期的機関は存在しない。
+\end{quote}
+
+冷凍機は低温熱源から高温熱源へ熱を移動させるが、そのために外部から仕事を受け取る。したがって、Clausiusの表現が禁じているのは、仕事の供給を受けずに、低温熱源から高温熱源へ熱を移動させる装置である。
+
+以下では、高温熱源の温度を$T_{\mathrm{H}}$、低温熱源の温度を$T_{\mathrm{L}}$とし：
+\begin{align*}
+  T_{\mathrm{H}}>T_{\mathrm{L}}
+\end{align*}
+とする。また、熱量は各装置へ流入する向きを正とせず、混乱を避けるために、すべて正の大きさとして表し、その流れる向きを文章で明示する。
+
+\subsection{Clausiusの表現に反すればThomsonの表現にも反すること}
+
+まず、Clausiusの表現が成り立たないと仮定する。すなわち、外部から仕事を受け取ることなく、低温熱源から熱量$Q_{\mathrm{L}}$を受け取り、その全量を高温熱源へ渡す周期的な装置$\mathrm{C}$が存在すると仮定する。
+
+この装置の一周期におけるエネルギー収支は：
+\begin{align*}
+  W_{\mathrm{C}}&=0, \\
+  Q_{\mathrm{H,C}}&=Q_{\mathrm{L}}
+\end{align*}
+である。
+
+次に、通常の熱機関$\mathrm{E}$を考える。この熱機関が一周期の間に高温熱源から熱量$Q_{\mathrm{H}}$を受け取り、低温熱源へ熱量$Q_{\mathrm{L}}$を放出し、外部へ仕事$W$を行うとする。熱機関は一周期の後に初めの状態へ戻るため、熱力学第一法則より：
+\begin{align*}
+  Q_{\mathrm{H}}=W+Q_{\mathrm{L}}
+\end{align*}
+が成り立つ。したがって：
+\begin{align*}
+  W=Q_{\mathrm{H}}-Q_{\mathrm{L}}>0
+\end{align*}
+である。
+
+ここで、Clausiusの表現に反する装置$\mathrm{C}$が低温熱源から高温熱源へ移す熱量を、熱機関$\mathrm{E}$が低温熱源へ放出する熱量$Q_{\mathrm{L}}$と等しくなるように調整する。両装置を同時に一周期だけ作動させると、低温熱源については、熱機関から$Q_{\mathrm{L}}$を受け取り、装置$\mathrm{C}$へ同じ熱量$Q_{\mathrm{L}}$を渡す。したがって、低温熱源の正味の変化はゼロである。
+
+一方、高温熱源については、熱機関$\mathrm{E}$へ$Q_{\mathrm{H}}$を渡し、装置$\mathrm{C}$から$Q_{\mathrm{L}}$を受け取る。したがって、高温熱源が正味で失う熱量は：
+\begin{align*}
+  Q_{\mathrm{H}}-Q_{\mathrm{L}}=W
+\end{align*}
+である。また、複合装置が外部へ行う正味の仕事は、装置$\mathrm{C}$が仕事を必要としないため：
+\begin{align*}
+  W_{\mathrm{net}}=W
+\end{align*}
+である。
+
+よって、両装置を合わせた複合装置が外界に残す結果は、単一の高温熱源から熱量$W$を受け取り、それをすべて同量の仕事$W$へ変換することだけである。これはThomsonの表現に反する。
+
+したがって：
+\begin{align*}
+  \text{Clausiusの表現に反する}
+  \quad\Longrightarrow\quad
+  \text{Thomsonの表現に反する}
+\end{align*}
+ことが示された。
+
+\subsection{Thomsonの表現に反すればClausiusの表現にも反すること}
+
+次に、Thomsonの表現が成り立たないと仮定する。すなわち、単一の高温熱源から熱量$Q$を受け取り、その全量を仕事$W=Q$へ変換する周期的な装置$\mathrm{T}$が存在すると仮定する。この装置について：
+\begin{align*}
+  W_{\mathrm{T}}=Q
+\end{align*}
+が成り立ち、他の熱源との熱の授受はない。
+
+次に、通常の冷凍機$\mathrm{R}$を考える。この冷凍機が一周期の間に外部から仕事$W_{\mathrm{R}}$を受け取り、低温熱源から熱量$Q_{\mathrm{L}}$を吸収し、高温熱源へ熱量$Q_{\mathrm{H}}$を放出するとする。冷凍機は一周期の後に初めの状態へ戻るため、熱力学第一法則より：
+\begin{align*}
+  Q_{\mathrm{H}}=Q_{\mathrm{L}}+W_{\mathrm{R}}
+\end{align*}
+が成り立つ。
+
+ここで、Thomsonの表現に反する装置$\mathrm{T}$が生み出す仕事を、冷凍機$\mathrm{R}$が必要とする仕事に等しくなるように調整する：
+\begin{align*}
+  W_{\mathrm{T}}=W_{\mathrm{R}}。
+\end{align*}
+装置$\mathrm{T}$が作った仕事をすべて冷凍機$\mathrm{R}$へ供給すれば、外部との正味の仕事の授受は：
+\begin{align*}
+  W_{\mathrm{net}}
+  =W_{\mathrm{T}}-W_{\mathrm{R}}
+  =0
+\end{align*}
+となる。
+
+高温熱源について考えると、装置$\mathrm{T}$は高温熱源から熱量$Q=W_{\mathrm{R}}$を受け取り、冷凍機$\mathrm{R}$は高温熱源へ熱量$Q_{\mathrm{H}}$を放出する。したがって、高温熱源が正味で受け取る熱量は：
+\begin{align*}
+  Q_{\mathrm{H}}-Q
+  &=Q_{\mathrm{H}}-W_{\mathrm{R}} \\
+  &=Q_{\mathrm{L}}。
+\end{align*}
+一方、低温熱源は冷凍機$\mathrm{R}$によって熱量$Q_{\mathrm{L}}$を失う。
+
+したがって、複合装置が外界に残す結果は、外部から仕事を受け取ることなく、低温熱源から熱量$Q_{\mathrm{L}}$を取り出し、それと同じ熱量を高温熱源へ移すことだけである。これはClausiusの表現に反する。
+
+よって：
+\begin{align*}
+  \text{Thomsonの表現に反する}
+  \quad\Longrightarrow\quad
+  \text{Clausiusの表現に反する}
+\end{align*}
+ことが示された。
+
+\subsection{結論}
+
+以上の二つの議論から：
+\begin{align*}
+  \text{Clausiusの表現に反する}
+  &\quad\Longrightarrow\quad
+  \text{Thomsonの表現に反する}, \\
+  \text{Thomsonの表現に反する}
+  &\quad\Longrightarrow\quad
+  \text{Clausiusの表現に反する}
+\end{align*}
+が成り立つ。
+
+これらの対偶をとると：
+\begin{align*}
+  \text{Thomsonの表現が成り立つ}
+  &\quad\Longrightarrow\quad
+  \text{Clausiusの表現が成り立つ}, \\
+  \text{Clausiusの表現が成り立つ}
+  &\quad\Longrightarrow\quad
+  \text{Thomsonの表現が成り立つ}
+\end{align*}
+を得る。したがって：
+\begin{align*}
+  \text{Thomsonの表現が成り立つ}
+  \quad\Longleftrightarrow\quad
+  \text{Clausiusの表現が成り立つ}
+\end{align*}
+である。
+
+以上より、熱力学第二法則におけるThomsonの表現とClausiusの表現は互いに等価であることが示された。
+
+
+\end{document}
