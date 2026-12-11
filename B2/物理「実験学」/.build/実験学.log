@@ -1,10 +1,10 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.euc) (TeX Live 2025) (preloaded format=platex 2025.6.13)  2 DEC 2026 01:59
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.euc) (TeX Live 2025) (preloaded format=platex 2025.6.13)  10 DEC 2026 17:40
 entering extended mode
  restricted \write18 enabled.
  Source specials enabled.
  %&-line parsing enabled.
-**/Users/risin/Documents/science_tokyo/B2/物理実験学/実験学.tex
-(/Users/risin/Documents/science_tokyo/B2/物理実験学/実験学.tex
+**/Users/risin/Documents/science_tokyo/B2/物理「実験学」/実験学.tex
+(/Users/risin/Documents/science_tokyo/B2/物理「実験学」/実験学.tex
 pLaTeX2e <2023-02-14>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-05-26>
@@ -731,11 +731,11 @@ Package rerunfilecheck Info: File `実験学.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  22516 strings out of 468530
- 419297 string characters out of 5449390
- 801122 words of memory out of 5000000
+ 419313 string characters out of 5449390
+ 801123 words of memory out of 5000000
  50703 multiletter control sequences out of 15000+600000
  698850 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 84i,17n,93p,466b,576s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,93p,472b,576s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on .build/実験学.dvi (29 pages, 136988 bytes).
+Output written on .build/実験学.dvi (29 pages, 137780 bytes).

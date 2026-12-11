@@ -1,0 +1,1007 @@
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,a4paper]{jsarticle}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+\usepackage{caption}
+
+\usepackage[%
+  dvipdfmx,%
+  setpagesize=false,%
+  bookmarks=true,%
+  bookmarksdepth=tocdepth,%
+  bookmarksnumbered=true,%
+  colorlinks=false,%
+  pdftitle={},%
+  pdfsubject={},%
+  pdfauthor={},%
+  pdfkeywords={}%
+]{hyperref}
+\usepackage{pxjahyper}
+
+\usepackage{framed}
+\setlength{\OuterFrameSep}{0pt}
+
+\usepackage{physics2}
+\usephysicsmodule{ab}
+\usephysicsmodule{ab.braket}
+
+\newcommand{\hb}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\bbn}[2]{\frac{d #1}{d #2}}
+\newcommand{\nhb}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
+\newcommand{\nbbn}[3]{\frac{d^{#1} #2}{d #3^{#1}}}
+\newcommand{\vectxy}[2]{\begin{bmatrix}#1\#2\end{bmatrix}}
+\newcommand{\vectxyz}[3]{\begin{bmatrix}#1\#2\#3\end{bmatrix}}
+\newcommand{\vect}[1]{\boldsymbol{\mathrm{#1}}}
+
+\newcommand{\ssum}[3]{\sum_{#1=#2}^#3}
+
+\newcommand{\veff}{V_{\mathrm{eff}}(r)}
+
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=red}
+
+\title{量子力学II演習レポート1}
+\author{25B00729　嶋田 悠音}
+
+\begin{document}
+\maketitle
+
+\section*{1-2}
+\subsection*{(4)}
+
+(3)で求めたエネルギー固有値について、相互作用のない極限で(1)、(2)の結果が再現されることを確かめる。また、相互作用の強さを表す $\delta$ を大きくしたとき、縮退がどのように解けるかを考える。
+
+(3)より、重心運動と相対運動の角振動数はそれぞれ
+\begin{align*}
+  \Omega_X &= \omega\sqrt{1+\delta}, &
+  \Omega_x &= \omega\sqrt{1-\delta}
+\end{align*}
+である。したがって、重心運動と相対運動の量子数をそれぞれ $N,n=0,1,2,\ldots$ とすると、全系のエネルギー固有値は次のように表される：
+\begin{align*}
+  E_{N,n}
+  &= \hbar\Omega_X\left(N+\frac{1}{2}\right)
+   + \hbar\Omega_x\left(n+\frac{1}{2}\right) \\
+  &= \hbar\omega\left\{
+       \sqrt{1+\delta}\left(N+\frac{1}{2}\right)
+       +\sqrt{1-\delta}\left(n+\frac{1}{2}\right)
+     \right\}。
+\end{align*}
+
+まず、$\delta\to0$ の極限を考える。このとき $\Omega_X,\Omega_x\to\omega$ であるから、エネルギー固有値は
+\begin{align*}
+  E_{N,n}
+  &\longrightarrow
+  \hbar\omega\left(N+\frac{1}{2}\right)
+  +\hbar\omega\left(n+\frac{1}{2}\right) \\
+  &= \hbar\omega(N+n+1)。
+\end{align*}
+これは、(1)で得た相互作用のない等方的2次元調和振動子のエネルギー固有値
+\begin{align*}
+  E_{m,n}=\hbar\omega(m+n+1)
+\end{align*}
+と一致する。
+
+また、$N+n=q$とすると、$N,n$ はともに非負整数であるから、同じ$q$ に対しての量子数の組は $q+1$ 個である。したがって、第 $q$ 励起状態の縮退度は
+\begin{align*}
+  q+1
+\end{align*}
+となる。よって、$\delta\to0$ の極限では(1)、(2)の結果が再現される。
+
+次に、$\delta$ を $0$ から大きくしたときの縮退の変化を調べる。$0<\delta<1$ では
+\begin{align*}
+  \Omega_X=\omega\sqrt{1+\delta}>\omega,
+  \qquad
+  \Omega_x=\omega\sqrt{1-\delta}<\omega
+\end{align*}
+となる。したがって、重心運動を励起するために必要なエネルギーは増加し、相対運動を励起するために必要なエネルギーは減少する。
+
+この変化を具体的に見るため、エネルギー固有値を $\delta$ の1次まで展開する。$\delta$ が十分小さいとき、
+\begin{align*}
+  \sqrt{1+\delta}
+  &=1+\frac{\delta}{2}+O(\delta^2), &
+  \sqrt{1-\delta}
+  &=1-\frac{\delta}{2}+O(\delta^2)
+\end{align*}
+である。これらをエネルギー固有値に代入する：
+\begin{align*}
+  E_{N,n}
+  &=\hbar\omega\left[
+      \left(1+\frac{\delta}{2}\right)\left(N+\frac{1}{2}\right)
+      +\left(1-\frac{\delta}{2}\right)\left(n+\frac{1}{2}\right)
+    \right]+O(\delta^2) \\
+  &=\hbar\omega(N+n+1)
+    +\frac{\hbar\omega\delta}{2}(N-n)
+    +O(\delta^2)。
+\end{align*}
+したがって、$\delta=0$ において同じ $N+n$ をもち縮退していた状態であっても、$\delta>0$ では $N-n$ に応じて異なるエネルギーをもつ。重心運動の量子数 $N$ が大きい状態はエネルギーが上がり、相対運動の量子数 $n$ が大きい状態はエネルギーが下がる。
+
+例えば、第1励起準位を構成する2状態のエネルギーは
+\begin{align*}
+  E_{1,0}
+  &=\hbar\omega\left(
+      \frac{3}{2}\sqrt{1+\delta}
+      +\frac{1}{2}\sqrt{1-\delta}
+    \right), \\
+  E_{0,1}
+  &=\hbar\omega\left(
+      \frac{1}{2}\sqrt{1+\delta}
+      +\frac{3}{2}\sqrt{1-\delta}
+    \right)
+\end{align*}
+である。両者の差は
+\begin{align*}
+  E_{1,0}-E_{0,1}
+  &=\hbar\omega\left(\sqrt{1+\delta}-\sqrt{1-\delta}\right)>0
+\end{align*}
+となるため、$\delta>0$ では $(N,n)=(1,0)$ の状態が上がり、$(N,n)=(0,1)$ の状態が下がる。よって、第1励起準位の2重縮退は解ける。一般の励起準位についても同様に、相互作用によって重心運動と相対運動の角振動数が異なるため、$\delta=0$ における縮退は一般に解ける。
+
+最後に、$\delta\to1$ の極限を考える。このとき、2つの角振動数は
+\begin{align*}
+  \Omega_X &\longrightarrow \sqrt{2}\omega, &
+  \Omega_x &\longrightarrow 0
+\end{align*}
+となる。相対運動のポテンシャルは
+\begin{align*}
+  V_{\mathrm{rel}}(x)
+  =\frac{1}{2}\mu\omega^2(1-\delta)x^2
+  \longrightarrow 0
+\end{align*}
+となるため、自由粒子となる。一方、重心運動は角振動数 $\sqrt{2}\omega$ の調和振動子として残る。したがって、相対運動のエネルギー準位は連続的な値をとる。
+
+以上より、$\delta\to0$ では相互作用のない等方的2次元調和振動子のエネルギー固有値と縮退度が再現される。また、$\delta$ を大きくすると重心運動に対応する状態は上がり、相対運動に対応する状態は下がることで縮退が解ける。さらに、$\delta\to1$ では相対運動は自由粒子の運動になり、エネルギーが連続となることが示された。
+
+\subsection*{(5)}
+
+閉じ込めポテンシャルがなく、2粒子が相互作用のみによって結びついている系について、(3)と同じ重心座標と相対座標を用いて変数分離を行う。考えるハミルトニアンは
+\begin{align*}
+  \hat H'
+  =\frac{\hat p_1^2}{2m}+\frac{\hat p_2^2}{2m}+\frac{1}{2}k(\hat x_1-\hat x_2)^2
+\end{align*}
+である。座標表示では $\hat p_i=-i\hbar\partial/\partial x_i$ であるから、
+\begin{align*}
+  \hat H'
+  =-\frac{\hbar^2}{2m}\left(\nhb{2}{}{x_1}+\nhb{2}{}{x_2}\right)+\frac{1}{2}k(x_1-x_2)^2
+\end{align*}
+となる。
+
+ここで、重心座標 $X$ と相対座標 $x$ を
+\begin{align*}
+  X=\frac{x_1+x_2}{2},\qquad x=x_1-x_2
+\end{align*}
+と定義する。この逆変換は
+\begin{align*}
+  x_1=X+\frac{x}{2},\qquad x_2=X-\frac{x}{2}
+\end{align*}
+である。まず、運動エネルギー項を書き換える。連鎖律を用いると、微分演算子は
+\begin{align*}
+  \hb{}{x_1}
+  &=\hb{X}{x_1}\hb{}{X}+\hb{x}{x_1}\hb{}{x}
+   =\frac{1}{2}\hb{}{X}+\hb{}{x}, \\
+  \hb{}{x_2}
+  &=\hb{X}{x_2}\hb{}{X}+\hb{x}{x_2}\hb{}{x}
+   =\frac{1}{2}\hb{}{X}-\hb{}{x}
+\end{align*}
+と変換される。したがって、2階微分の和は
+\begin{align*}
+  \nhb{2}{}{x_1}+\nhb{2}{}{x_2}
+  &=\left(\frac{1}{2}\hb{}{X}+\hb{}{x}\right)^2
+    +\left(\frac{1}{2}\hb{}{X}-\hb{}{x}\right)^2 \\
+  &=\frac{1}{2}\nhb{2}{}{X}+2\nhb{2}{}{x}。
+\end{align*}
+ここで、全質量 $M$ と換算質量 $\mu$ を
+\begin{align*}
+  M=2m,\qquad \mu=\frac{m}{2}
+\end{align*}
+と定義すると、運動エネルギー項は
+\begin{align*}
+  -\frac{\hbar^2}{2m}\left(\nhb{2}{}{x_1}+\nhb{2}{}{x_2}\right)
+  &=-\frac{\hbar^2}{4m}\nhb{2}{}{X}-\frac{\hbar^2}{m}\nhb{2}{}{x} \\
+  &=-\frac{\hbar^2}{2M}\nhb{2}{}{X}-\frac{\hbar^2}{2\mu}\nhb{2}{}{x}
+\end{align*}
+となる。また、相互作用ポテンシャルは相対座標のみを用いて
+\begin{align*}
+  \frac{1}{2}k(x_1-x_2)^2=\frac{1}{2}kx^2
+\end{align*}
+と表される。よって、ハミルトニアンは
+\begin{align*}
+  \hat H'
+  &=\hat H_{\mathrm{CM}}+\hat H_{\mathrm{rel}}, \\
+  \hat H_{\mathrm{CM}}
+  &=-\frac{\hbar^2}{2M}\nhb{2}{}{X}, \\
+  \hat H_{\mathrm{rel}}
+  &=-\frac{\hbar^2}{2\mu}\nhb{2}{}{x}+\frac{1}{2}kx^2
+\end{align*}
+と分離される。$\hat H_{\mathrm{CM}}$ は質量 $M=2m$ の自由粒子のハミルトニアンであり、$\hat H_{\mathrm{rel}}$ は質量 $\mu=m/2$ の1次元調和振動子のハミルトニアンである。したがって、重心運動が自由粒子の運動になることがわかる。
+
+次に、定常状態の波動関数を
+\begin{align*}
+  \Psi(X,x)=\Phi(X)\phi(x)
+\end{align*}
+と変数分離し、時間に依存しないシュレディンガー方程式
+\begin{align*}
+  \hat H'\Psi(X,x)=E\Psi(X,x)
+\end{align*}
+に代入する：
+\begin{align*}
+  \phi(x)\hat H_{\mathrm{CM}}\Phi(X)+\Phi(X)\hat H_{\mathrm{rel}}\phi(x)
+  =E\Phi(X)\phi(x)。
+\end{align*}
+両辺を $\Phi(X)\phi(x)$ で割ると、
+\begin{align*}
+  \frac{1}{\Phi(X)}\hat H_{\mathrm{CM}}\Phi(X)
+  +\frac{1}{\phi(x)}\hat H_{\mathrm{rel}}\phi(x)=E
+\end{align*}
+を得る。第1項は $X$ のみに依存し、第2項は $x$ のみに依存するため、それぞれが定数でなければならない。そこで、重心運動と相対運動のエネルギーをそれぞれ $E_{\mathrm{CM}}$、$E_{\mathrm{rel}}$ とおく：
+\begin{align*}
+  \hat H_{\mathrm{CM}}\Phi(X)&=E_{\mathrm{CM}}\Phi(X), \\
+  \hat H_{\mathrm{rel}}\phi(x)&=E_{\mathrm{rel}}\phi(x), \\
+  E&=E_{\mathrm{CM}}+E_{\mathrm{rel}}。
+\end{align*}
+
+まず、重心運動について考える。重心運動のシュレディンガー方程式は
+\begin{align*}
+  -\frac{\hbar^2}{2M}\nhb{2}{\Phi(X)}{X}=E_{\mathrm{CM}}\Phi(X)
+\end{align*}
+であり、これは1次元自由粒子の方程式である。重心運動の波数を $K$ とすると、その固有関数は平面波
+\begin{align*}
+  \Phi_K(X)=\frac{1}{\sqrt{2\pi}}e^{iKX}
+\end{align*}
+で与えられる。これを重心運動のシュレディンガー方程式に代入すると、
+\begin{align*}
+  E_{\mathrm{CM}}(K)=\frac{\hbar^2K^2}{2M}=\frac{\hbar^2K^2}{4m}
+\end{align*}
+を得る。したがって、重心運動のエネルギーは連続的な値をとる。
+
+一方、相対運動のシュレディンガー方程式は
+\begin{align*}
+  \left(-\frac{\hbar^2}{2\mu}\nhb{2}{}{x}+\frac{1}{2}kx^2\right)\phi(x)
+  =E_{\mathrm{rel}}\phi(x)
+\end{align*}
+である。これを質量 $\mu$、角振動数 $\Omega$ の1次元調和振動子の方程式
+\begin{align*}
+  \left(-\frac{\hbar^2}{2\mu}\nhb{2}{}{x}+\frac{1}{2}\mu\Omega^2x^2\right)\phi(x)
+  =E_{\mathrm{rel}}\phi(x)
+\end{align*}
+と比較すると、
+\begin{align*}
+  \mu\Omega^2=k
+\end{align*}
+である。よって、相対運動の角振動数は
+\begin{align*}
+  \Omega=\sqrt{\frac{k}{\mu}}=\sqrt{\frac{2k}{m}}
+\end{align*}
+となる。したがって、相対運動のエネルギー固有値は
+\begin{align*}
+  E_{\mathrm{rel}}(n)
+  =\hbar\Omega\left(n+\frac{1}{2}\right)
+  =\hbar\sqrt{\frac{2k}{m}}\left(n+\frac{1}{2}\right),
+  \qquad n=0,1,2,\ldots
+\end{align*}
+である。
+
+以上より、全系の固有関数は重心運動の平面波と相対運動の調和振動子の固有関数との積
+\begin{align*}
+  \Psi_{K,n}(X,x)=\Phi_K(X)\phi_n(x)
+\end{align*}
+で表され、エネルギー固有値は
+\begin{align*}
+  E_{K,n}
+  &=E_{\mathrm{CM}}(K)+E_{\mathrm{rel}}(n) \\
+  &=\frac{\hbar^2K^2}{4m}
+    +\hbar\sqrt{\frac{2k}{m}}\left(n+\frac{1}{2}\right)
+\end{align*}
+となる。したがって、全エネルギーが重心運動のエネルギーと相対運動のエネルギーの和に書けることが示された。
+
+\section*{1-3}
+
+与えられた期待値から、この系の波動関数を求める。まず、
+\begin{align*}
+  \langle \hat H_0^k\rangle=(3\hbar\omega)^k,\qquad k=1,2,\ldots
+\end{align*}
+がすべての正整数 $k$ について成り立っていることに注目する。特に $k=1,2$ の場合を用いると、エネルギーの分散は
+\begin{align*}
+  \left(\Delta H_0\right)^2
+  &=\langle \hat H_0^2\rangle-\langle \hat H_0\rangle^2 \\
+  &=(3\hbar\omega)^2-(3\hbar\omega)^2=0。
+\end{align*}
+エネルギーの分散が0であるため、考えている状態は $\hat H_0$ の固有状態であり、そのエネルギー固有値は
+\begin{align*}
+  E=3\hbar\omega
+\end{align*}
+である。
+
+等方的な2次元調和振動子の固有関数は、1次元調和振動子の固有関数を用いて
+\begin{align*}
+  \Phi_{n_1,n_2}(x_1,x_2)=\phi_{n_1}(x_1)\phi_{n_2}(x_2)
+\end{align*}
+と表され、そのエネルギー固有値は
+\begin{align*}
+  E_{n_1,n_2}=\hbar\omega(n_1+n_2+1)
+\end{align*}
+である。したがって、$E=3\hbar\omega$ を満たす量子数は
+\begin{align*}
+  n_1+n_2=2
+\end{align*}
+を満たさなければならない。この条件を満たす組は
+\begin{align*}
+  (n_1,n_2)=(0,2),(1,1),(2,0)
+\end{align*}
+であるため、一般の波動関数は
+\begin{align*}
+  \Psi(x_1,x_2)
+  =c_0\phi_0(x_1)\phi_2(x_2)
+  +c_1\phi_1(x_1)\phi_1(x_2)
+  +c_2\phi_2(x_1)\phi_0(x_2)
+\end{align*}
+と書ける。ここで、$c_0,c_1,c_2$ は複素数である。また、波動関数の規格化条件と固有関数の直交性より、
+\begin{align*}
+  |c_0|^2+|c_1|^2+|c_2|^2=1
+\end{align*}
+が成り立つ。
+
+次に、$\hat h_1$ の期待値を用いて各係数の絶対値を決定する。1次元調和振動子の固有状態 $\phi_n(x_1)$ に対して、
+\begin{align*}
+  \hat h_1\phi_n(x_1)=\hbar\omega\left(n+\frac{1}{2}\right)\phi_n(x_1)
+\end{align*}
+が成り立つ。したがって、$\hat h_1$ の期待値は
+\begin{align*}
+  \langle\hat h_1\rangle
+  &=\hbar\omega\left\{
+      \frac{1}{2}|c_0|^2+\frac{3}{2}|c_1|^2+\frac{5}{2}|c_2|^2
+    \right\}。
+\end{align*}
+これが問題文で与えられた $\langle\hat h_1\rangle=3\hbar\omega/2$ に等しいため、
+\begin{align*}
+  |c_0|^2+3|c_1|^2+5|c_2|^2=3
+\end{align*}
+を得る。
+
+同様に、$\hat h_1^2$ の期待値は
+\begin{align*}
+  \langle\hat h_1^2\rangle
+  &=(\hbar\omega)^2\left\{
+      \frac{1}{4}|c_0|^2+\frac{9}{4}|c_1|^2+\frac{25}{4}|c_2|^2
+    \right\}。
+\end{align*}
+これが問題文で与えられた $\langle\hat h_1^2\rangle=11(\hbar\omega)^2/4$ に等しいため、
+\begin{align*}
+  |c_0|^2+9|c_1|^2+25|c_2|^2=11
+\end{align*}
+が成り立つ。ここで、
+\begin{align*}
+  p_0=|c_0|^2,\qquad p_1=|c_1|^2,\qquad p_2=|c_2|^2
+\end{align*}
+とおくと、求めるべき連立方程式は
+\begin{align*}
+  p_0+p_1+p_2&=1, \\
+  p_0+3p_1+5p_2&=3, \\
+  p_0+9p_1+25p_2&=11
+\end{align*}
+となる。第2式から第1式を引き、第3式から第2式を引く：
+\begin{align*}
+  p_1+2p_2&=1, \\
+  3p_1+10p_2&=4。
+\end{align*}
+第1式を3倍したものを第2式から引くと、
+\begin{align*}
+  4p_2=1
+\end{align*}
+となるため、
+\begin{align*}
+  p_2=\frac{1}{4}
+\end{align*}
+を得る。これを $p_1+2p_2=1$ に代入する：
+\begin{align*}
+  p_1=\frac{1}{2}。
+\end{align*}
+さらに、規格化条件から
+\begin{align*}
+  p_0=1-p_1-p_2=\frac{1}{4}
+\end{align*}
+となる。よって、各係数の絶対値は
+\begin{align*}
+  |c_0|=\frac{1}{2},\qquad |c_1|=\frac{1}{\sqrt{2}},\qquad |c_2|=\frac{1}{2}
+\end{align*}
+である。
+
+なお、$\hat h_2$ は第2粒子の量子数 $n_2$ に対して
+\begin{align*}
+  \hat h_2\phi_{n_2}(x_2)=\hbar\omega\left(n_2+\frac{1}{2}\right)\phi_{n_2}(x_2)
+\end{align*}
+と作用するため、求めた係数を用いると、
+\begin{align*}
+  \langle\hat h_2\rangle
+  &=\hbar\omega\left\{
+      \frac{5}{2}|c_0|^2+\frac{3}{2}|c_1|^2+\frac{1}{2}|c_2|^2
+    \right\} \\
+  &=\hbar\omega\left(
+      \frac{5}{8}+\frac{3}{4}+\frac{1}{8}
+    \right)
+   =\frac{3}{2}\hbar\omega
+\end{align*}
+となる。また、
+\begin{align*}
+  \langle\hat h_2^2\rangle
+  &=(\hbar\omega)^2\left\{
+      \frac{25}{4}|c_0|^2+\frac{9}{4}|c_1|^2+\frac{1}{4}|c_2|^2
+    \right\} \\
+  &=(\hbar\omega)^2\left(
+      \frac{25}{16}+\frac{18}{16}+\frac{1}{16}
+    \right)
+   =\frac{11}{4}(\hbar\omega)^2
+\end{align*}
+となり、問題文で与えられた条件を満たすことが確かめられる。
+
+以上の期待値は、係数の絶対値のみを決定し、係数間の相対位相を決定しない。したがって、全体位相を取り除いた一般の波動関数は、任意の実数 $\alpha,\beta$ を用いて
+\begin{align*}
+  \Psi(x_1,x_2)
+  &=\frac{1}{2}\phi_0(x_1)\phi_2(x_2)
+    +\frac{e^{i\alpha}}{\sqrt{2}}\phi_1(x_1)\phi_1(x_2)
+    +\frac{e^{i\beta}}{2}\phi_2(x_1)\phi_0(x_2)
+\end{align*}
+と表される。特に、各係数を実数かつ正に選べば、
+\begin{align*}
+  \Psi(x_1,x_2)
+  =\frac{1}{2}\phi_0(x_1)\phi_2(x_2)
+   +\frac{1}{\sqrt{2}}\phi_1(x_1)\phi_1(x_2)
+   +\frac{1}{2}\phi_2(x_1)\phi_0(x_2)
+\end{align*}
+を得る。以上より、与えられた期待値の条件から波動関数の重ね合わせ係数の絶対値が決定され、相対位相については任意性が残ることが示された。
+
+\section*{1-4\quad 1次元調和振動子のシュレディンガー方程式の固有状態}
+
+\subsection*{(1)}
+
+1次元調和振動子の時間に依存しないシュレディンガー方程式を無次元化し、式(1.11)を導く。もとの方程式は
+\begin{align*}
+  \left(-\frac{\hbar^2}{2m}\nbbn{2}{}{x}+\frac{1}{2}m\omega^2x^2\right)\psi(x)=E\psi(x)
+\end{align*}
+である。ここで、調和振動子の特徴的な長さ
+\begin{align*}
+  a_{\mathrm{h}}=\sqrt{\frac{\hbar}{m\omega}}
+\end{align*}
+を用いて、無次元座標 $\xi$ と無次元波動関数 $\Psi(\xi)$ を
+\begin{align*}
+  \xi=\frac{x}{a_{\mathrm{h}}},\qquad \Psi(\xi)=\sqrt{a_{\mathrm{h}}}\psi(x)
+\end{align*}
+と定義する。この定義から、
+\begin{align*}
+  x=a_{\mathrm{h}}\xi,\qquad \psi(x)=\frac{1}{\sqrt{a_{\mathrm{h}}}}\Psi(\xi)
+\end{align*}
+である。また、$\xi=x/a_{\mathrm{h}}$ であるから、微分演算子は
+\begin{align*}
+  \bbn{}{x}=\bbn{\xi}{x}\bbn{}{\xi}=\frac{1}{a_{\mathrm{h}}}\bbn{}{\xi},\qquad
+  \nbbn{2}{}{x}=\frac{1}{a_{\mathrm{h}}^2}\nbbn{2}{}{\xi}
+\end{align*}
+と変換される。これらをシュレディンガー方程式に代入し、両辺に $\sqrt{a_{\mathrm{h}}}$ を掛ける：
+\begin{align*}
+  -\frac{\hbar^2}{2ma_{\mathrm{h}}^2}\nbbn{2}{\Psi(\xi)}{\xi}
+  +\frac{1}{2}m\omega^2a_{\mathrm{h}}^2\xi^2\Psi(\xi)
+  =E\Psi(\xi)。
+\end{align*}
+ここで、$a_{\mathrm{h}}^2=\hbar/(m\omega)$ より、
+\begin{align*}
+  \frac{\hbar^2}{2ma_{\mathrm{h}}^2}
+  &=\frac{\hbar\omega}{2},&
+  \frac{1}{2}m\omega^2a_{\mathrm{h}}^2
+  &=\frac{\hbar\omega}{2}
+\end{align*}
+が成り立つ。したがって、シュレディンガー方程式は
+\begin{align*}
+  -\frac{\hbar\omega}{2}\nbbn{2}{\Psi(\xi)}{\xi}
+  +\frac{\hbar\omega}{2}\xi^2\Psi(\xi)
+  =E\Psi(\xi)
+\end{align*}
+となる。両辺に $2/(\hbar\omega)$ を掛け、無次元エネルギーを
+\begin{align*}
+  \overline{E}=\frac{2E}{\hbar\omega}
+\end{align*}
+と定義することにより、
+\begin{align*}
+  -\nbbn{2}{\Psi(\xi)}{\xi}+\xi^2\Psi(\xi)=\overline{E}\Psi(\xi)
+\end{align*}
+を得る。これは式(1.11)である。
+
+なお、無次元化の前後で規格化条件が保たれることも確かめられる。$x=a_{\mathrm{h}}\xi$ より $dx=a_{\mathrm{h}}d\xi$ であるから、
+\begin{align*}
+  \int_{-\infty}^{\infty}|\psi(x)|^2dx
+  &=\int_{-\infty}^{\infty}
+    \frac{1}{a_{\mathrm{h}}}|\Psi(\xi)|^2a_{\mathrm{h}}d\xi \\
+  &=\int_{-\infty}^{\infty}|\Psi(\xi)|^2d\xi。
+\end{align*}
+したがって、$\psi(x)$ が規格化されていることと $\Psi(\xi)$ が規格化されていることは同値である。以上より、式(1.9)を無次元化することで式(1.11)が得られた。
+
+\subsection*{(2)}
+
+式(1.11)の解について、$|\xi|\to\infty$ における漸近形を取り出し、残りの部分が満たす微分方程式を求める。式(1.11)は
+\begin{align*}
+  -\nbbn{2}{\Psi(\xi)}{\xi}+\xi^2\Psi(\xi)=\overline{E}\Psi(\xi)
+\end{align*}
+である。$|\xi|$ が十分大きい領域では $\xi^2$ の項が支配的になるため、規格化可能な解はガウス関数のように減衰する。そこで、
+\begin{align*}
+  \Psi(\xi)=F(\xi)e^{-\xi^2/2}
+\end{align*}
+とおく。このとき、1階微分は積の微分を用いて
+\begin{align*}
+  \bbn{\Psi}{\xi}
+  &=\bbn{F}{\xi}e^{-\xi^2/2}
+    +F(\xi)\bbn{}{\xi}e^{-\xi^2/2} \\
+  &=\left(\bbn{F}{\xi}-\xi F\right)e^{-\xi^2/2}
+\end{align*}
+となる。さらに微分する：
+\begin{align*}
+  \nbbn{2}{\Psi}{\xi}
+  &=\bbn{}{\xi}\left[
+      \left(\bbn{F}{\xi}-\xi F\right)e^{-\xi^2/2}
+    \right] \\
+  &=\left(\nbbn{2}{F}{\xi}-F-\xi\bbn{F}{\xi}\right)e^{-\xi^2/2}
+    -\xi\left(\bbn{F}{\xi}-\xi F\right)e^{-\xi^2/2} \\
+  &=\left\{
+      \nbbn{2}{F}{\xi}-2\xi\bbn{F}{\xi}+(\xi^2-1)F
+    \right\}e^{-\xi^2/2}。
+\end{align*}
+これらを式(1.11)に代入する：
+\begin{align*}
+  &-\left\{
+      \nbbn{2}{F}{\xi}-2\xi\bbn{F}{\xi}+(\xi^2-1)F
+    \right\}e^{-\xi^2/2}
+    +\xi^2F e^{-\xi^2/2}
+  =\overline{E}F e^{-\xi^2/2}。
+\end{align*}
+両辺を $e^{-\xi^2/2}$ で割ると、$\xi^2F$ の項が打ち消し合い、
+\begin{align*}
+  -\nbbn{2}{F}{\xi}+2\xi\bbn{F}{\xi}+F=\overline{E}F
+\end{align*}
+を得る。したがって、
+\begin{align*}
+  \nbbn{2}{F(\xi)}{\xi}-2\xi\bbn{F(\xi)}{\xi}
+  +(\overline{E}-1)F(\xi)=0
+\end{align*}
+である。これは式(1.12)であり、エルミート多項式が満たす微分方程式と同じ形をもつ。以上より、波動関数から漸近的な減衰因子 $e^{-\xi^2/2}$ を取り出すことで、$F(\xi)$ の満たすエルミート型微分方程式が得られた。
+
+\subsection*{(3)}
+
+式(1.12)のべき級数解を求め、規格化可能な波動関数が存在するためにエネルギーが量子化されることを示す。まず、$F(\xi)$ を原点のまわりで
+\begin{align*}
+  F(\xi)=\sum_{j=0}^{\infty}a_j\xi^j
+\end{align*}
+と展開する。このとき、
+\begin{align*}
+  \bbn{F}{\xi}
+  &=\sum_{j=1}^{\infty}ja_j\xi^{j-1},&
+  \nbbn{2}{F}{\xi}
+  &=\sum_{j=2}^{\infty}j(j-1)a_j\xi^{j-2}
+\end{align*}
+である。第2式の添字を $j\to j+2$ と置き換えると、
+\begin{align*}
+  \nbbn{2}{F}{\xi}
+  =\sum_{j=0}^{\infty}(j+2)(j+1)a_{j+2}\xi^j
+\end{align*}
+となる。また、
+\begin{align*}
+  -2\xi\bbn{F}{\xi}
+  =-2\sum_{j=1}^{\infty}ja_j\xi^j
+  =-2\sum_{j=0}^{\infty}ja_j\xi^j
+\end{align*}
+と書ける。これらを式(1.12)に代入する：
+\begin{align*}
+  \sum_{j=0}^{\infty}
+  \left[
+    (j+2)(j+1)a_{j+2}
+    +(\overline{E}-1-2j)a_j
+  \right]\xi^j=0。
+\end{align*}
+この式が任意の $\xi$ に対して成り立つためには、各次数の係数が0でなければならない。したがって、
+\begin{align*}
+  (j+2)(j+1)a_{j+2}+(\overline{E}-1-2j)a_j=0
+\end{align*}
+であり、係数の漸化式
+\begin{align*}
+  a_{j+2}=\frac{2j+1-\overline{E}}{(j+2)(j+1)}a_j
+\end{align*}
+を得る。この漸化式では偶数次の係数が $a_0$ から、奇数次の係数が $a_1$ からそれぞれ独立に定まる。したがって、解は偶関数部分と奇関数部分に分かれる。
+
+ここで、級数が無限に続く場合の漸近的な振る舞いを調べる。$j$ が十分大きいとき、漸化式は
+\begin{align*}
+  a_{j+2}\sim\frac{2}{j}a_j
+\end{align*}
+となる。一方、$e^{\xi^2}$ の級数展開は
+\begin{align*}
+  e^{\xi^2}=\sum_{r=0}^{\infty}\frac{\xi^{2r}}{r!}
+\end{align*}
+であり、その係数は大きな次数に対して同じ型の漸化関係を満たす。したがって、級数が有限次数で打ち切られなければ、$F(\xi)$ は漸近的に $e^{\xi^2}$ と同程度に増大する。このとき、
+\begin{align*}
+  \Psi(\xi)=F(\xi)e^{-\xi^2/2}\sim e^{\xi^2/2}
+\end{align*}
+となり、$|\xi|\to\infty$ で発散するため、波動関数は規格化できない。
+
+よって、規格化可能な解を得るには、ある非負整数 $n$ において級数が打ち切られなければならない。最高次の非零係数を $a_n$ とすると、$a_{n+2}=0$ となるため、漸化式の分子が0である必要がある：
+\begin{align*}
+  2n+1-\overline{E}=0。
+\end{align*}
+したがって、無次元エネルギーは
+\begin{align*}
+  \overline{E}=2n+1,\qquad n=0,1,2,\ldots
+\end{align*}
+と量子化される。$\overline{E}=2E/(\hbar\omega)$ であるから、
+\begin{align*}
+  \frac{2E_n}{\hbar\omega}=2n+1
+\end{align*}
+であり、エネルギー固有値は
+\begin{align*}
+  E_n=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots
+\end{align*}
+となる。
+
+このとき、式(1.12)は
+\begin{align*}
+  \nbbn{2}{F}{\xi}-2\xi\bbn{F}{\xi}+2nF=0
+\end{align*}
+となる。この多項式解が $n$ 次のエルミート多項式 $H_n(\xi)$ である。したがって、無次元化された波動関数は
+\begin{align*}
+  \Psi_n(\xi)=A_nH_n(\xi)e^{-\xi^2/2}
+\end{align*}
+と表される。ここで $A_n$ は規格化定数である。
+
+エルミート多項式の直交関係
+\begin{align*}
+  \int_{-\infty}^{\infty}e^{-\xi^2}H_m(\xi)H_n(\xi)d\xi
+  =2^nn!\sqrt{\pi}\,\delta_{mn}
+\end{align*}
+を用いると、規格化条件は
+\begin{align*}
+  1
+  &=\int_{-\infty}^{\infty}|\Psi_n(\xi)|^2d\xi \\
+  &=|A_n|^2\int_{-\infty}^{\infty}e^{-\xi^2}H_n(\xi)^2d\xi \\
+  &=|A_n|^2 2^nn!\sqrt{\pi}
+\end{align*}
+となる。位相を実数かつ正となるように選べば、
+\begin{align*}
+  A_n=\frac{1}{\sqrt{2^nn!\sqrt{\pi}}}
+\end{align*}
+である。よって、規格化された無次元波動関数は
+\begin{align*}
+  \Psi_n(\xi)
+  =\frac{1}{\sqrt{2^nn!\sqrt{\pi}}}H_n(\xi)e^{-\xi^2/2}
+\end{align*}
+となる。
+
+最後に、もとの座標 $x$ における規格化された固有関数を求める。$\Psi(\xi)=\sqrt{a_{\mathrm{h}}}\psi(x)$ および $\xi=x/a_{\mathrm{h}}$ より、
+\begin{align*}
+  \psi_n(x)
+  &=\frac{1}{\sqrt{a_{\mathrm{h}}}}\Psi_n\left(\frac{x}{a_{\mathrm{h}}}\right) \\
+  &=\frac{1}{\sqrt{2^nn!\sqrt{\pi}a_{\mathrm{h}}}}
+    H_n\left(\frac{x}{a_{\mathrm{h}}}\right)
+    \exp\left(-\frac{x^2}{2a_{\mathrm{h}}^2}\right)。
+\end{align*}
+ここで $a_{\mathrm{h}}=\sqrt{\hbar/(m\omega)}$ を代入すれば、
+\begin{align*}
+  \psi_n(x)
+  =\frac{1}{\sqrt{2^nn!}}
+   \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+   H_n\left(\sqrt{\frac{m\omega}{\hbar}}x\right)
+   \exp\left(-\frac{m\omega x^2}{2\hbar}\right)
+\end{align*}
+を得る。
+
+以上より、波動関数が無限遠で発散せず規格化可能であるためには、$F(\xi)$ のべき級数が有限次数で打ち切られなければならない。その条件からエネルギー固有値が
+\begin{align*}
+  E_n=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots
+\end{align*}
+と量子化され、対応する固有関数がエルミート多項式を用いて表されることが示された。
+
+\section*{1-5\quad 1次元調和振動子のダイナミクス}
+
+\subsection*{(1)}
+
+無次元化した調和振動子の固有関数が完全系をなすことを用いて、任意の時刻 $\tau$ における波動関数 $\Psi(\xi,\tau)$ を固有関数 $\phi_n(\xi)$ の重ね合わせで表す。
+
+まず、ディラックのデルタ関数の性質より、波動関数は
+\begin{align*}
+  \Psi(\xi,\tau)
+  =\int_{-\infty}^{\infty}d\eta\,\delta(\xi-\eta)\Psi(\eta,\tau)
+\end{align*}
+と書ける。ここで、調和振動子の固有関数の完全性
+\begin{align*}
+  \sum_{n=0}^{\infty}\phi_n(\xi)\phi_n(\eta)=\delta(\xi-\eta)
+\end{align*}
+を用いる：
+\begin{align*}
+  \Psi(\xi,\tau)
+  &=\int_{-\infty}^{\infty}d\eta
+    \sum_{n=0}^{\infty}\phi_n(\xi)\phi_n(\eta)\Psi(\eta,\tau) \\
+  &=\sum_{n=0}^{\infty}\phi_n(\xi)
+    \int_{-\infty}^{\infty}d\eta\,\phi_n(\eta)\Psi(\eta,\tau)。
+\end{align*}
+したがって、展開係数を
+\begin{align*}
+  C_n(\tau)
+  =\int_{-\infty}^{\infty}d\eta\,\phi_n(\eta)\Psi(\eta,\tau)
+\end{align*}
+と定義すれば、
+\begin{align*}
+  \Psi(\xi,\tau)=\sum_{n=0}^{\infty}C_n(\tau)\phi_n(\xi)
+\end{align*}
+を得る。なお、$\phi_n(\xi)$ は実関数であるため複素共役を省略している。一般の複素関数からなる完全系を用いる場合には、展開係数の被積分関数を $\phi_n^*(\eta)\Psi(\eta,\tau)$ とする。
+
+以上より、完全性を用いることで、任意の波動関数を調和振動子の固有関数の重ね合わせとして表せることが示された。
+
+\subsection*{(2)}
+
+展開係数 $C_n(\tau)$ の時間発展を決める方程式を導く。無次元化された時間に依存するシュレディンガー方程式は
+\begin{align*}
+  i\hb{\Psi(\xi,\tau)}{\tau}
+  =\left(-\frac{1}{2}\nhb{2}{}{\xi}+\frac{1}{2}\xi^2\right)\Psi(\xi,\tau)
+\end{align*}
+である。ここで、無次元ハミルトニアンを
+\begin{align*}
+  \hat{\mathcal{H}}
+  =-\frac{1}{2}\nhb{2}{}{\xi}+\frac{1}{2}\xi^2
+\end{align*}
+とおく。式(1.11)および $\overline{E}_n=2n+1$ より、固有関数 $\phi_n(\xi)$ は
+\begin{align*}
+  \hat{\mathcal{H}}\phi_n(\xi)
+  =\frac{\overline{E}_n}{2}\phi_n(\xi)
+  =\left(n+\frac{1}{2}\right)\phi_n(\xi)
+\end{align*}
+を満たす。
+
+波動関数の展開
+\begin{align*}
+  \Psi(\xi,\tau)=\sum_{n=0}^{\infty}C_n(\tau)\phi_n(\xi)
+\end{align*}
+をシュレディンガー方程式の左辺に代入する。固有関数 $\phi_n(\xi)$ は時間に依存しないため、
+\begin{align*}
+  i\hb{\Psi(\xi,\tau)}{\tau}
+  =i\sum_{n=0}^{\infty}\bbn{C_n(\tau)}{\tau}\phi_n(\xi)
+\end{align*}
+となる。一方、右辺は
+\begin{align*}
+  \hat{\mathcal{H}}\Psi(\xi,\tau)
+  &=\sum_{n=0}^{\infty}C_n(\tau)\hat{\mathcal{H}}\phi_n(\xi) \\
+  &=\sum_{n=0}^{\infty}\left(n+\frac{1}{2}\right)C_n(\tau)\phi_n(\xi)
+\end{align*}
+となる。よって、
+\begin{align*}
+  \sum_{n=0}^{\infty}
+  \left\{
+    i\bbn{C_n(\tau)}{\tau}
+    -\left(n+\frac{1}{2}\right)C_n(\tau)
+  \right\}\phi_n(\xi)=0
+\end{align*}
+を得る。
+
+この式の両辺に $\phi_m(\xi)$ を掛け、$\xi$ について $-\infty$ から $\infty$ まで積分する。固有関数の直交性
+\begin{align*}
+  \int_{-\infty}^{\infty}d\xi\,\phi_m(\xi)\phi_n(\xi)=\delta_{mn}
+\end{align*}
+を用いると、
+\begin{align*}
+  i\bbn{C_m(\tau)}{\tau}
+  =\left(m+\frac{1}{2}\right)C_m(\tau)
+\end{align*}
+となる。添字を $n$ に戻せば、各展開係数が従う方程式は
+\begin{align*}
+  i\bbn{C_n(\tau)}{\tau}
+  =\left(n+\frac{1}{2}\right)C_n(\tau)
+\end{align*}
+である。
+
+以上より、異なる量子数に対応する展開係数は互いに混ざらず、それぞれ独立に時間発展することが示された。
+
+\subsection*{(3)}
+
+(2)で得た方程式を解き、初期時刻 $\tau=0$ の展開係数を用いて波動関数の時間発展を表す。展開係数が従う方程式は
+\begin{align*}
+  i\bbn{C_n(\tau)}{\tau}
+  =\left(n+\frac{1}{2}\right)C_n(\tau)
+\end{align*}
+である。これを変形する：
+\begin{align*}
+  \frac{1}{C_n(\tau)}\bbn{C_n(\tau)}{\tau}
+  =-i\left(n+\frac{1}{2}\right)。
+\end{align*}
+両辺を $0$ から $\tau$ まで積分すると、
+\begin{align*}
+  \int_{C_n(0)}^{C_n(\tau)}\frac{dC_n}{C_n}
+  &=-i\left(n+\frac{1}{2}\right)\int_0^\tau d\tau' \\
+  \log\frac{C_n(\tau)}{C_n(0)}
+  &=-i\left(n+\frac{1}{2}\right)\tau
+\end{align*}
+となる。したがって、
+\begin{align*}
+  C_n(\tau)
+  =C_n(0)e^{-i(n+1/2)\tau}
+\end{align*}
+を得る。これを固有関数展開に代入する：
+\begin{align*}
+  \Psi(\xi,\tau)
+  =\sum_{n=0}^{\infty}C_n(0)e^{-i(n+1/2)\tau}\phi_n(\xi)。
+\end{align*}
+よって、式(1.22)における $\lambda_n$ は
+\begin{align*}
+  \lambda_n=n+\frac{1}{2}
+\end{align*}
+である。
+
+ここで、無次元時間は $\tau=\omega t$ であるため、位相因子は
+\begin{align*}
+  e^{-i(n+1/2)\tau}
+  =e^{-i\omega(n+1/2)t}
+  =e^{-iE_nt/\hbar}
+\end{align*}
+と書ける。ただし、
+\begin{align*}
+  E_n=\hbar\omega\left(n+\frac{1}{2}\right)
+\end{align*}
+を用いた。したがって、通常の時間 $t$ を用いた波動関数は
+\begin{align*}
+  \psi(x,t)
+  =\sum_{n=0}^{\infty}c_n(0)e^{-iE_nt/\hbar}\psi_n(x)
+\end{align*}
+と表される。以上より、各エネルギー固有状態の係数は、その固有エネルギーに対応する位相因子を得て時間発展することが示された。
+
+\subsection*{(4)}
+
+初期状態が調和振動子の第 $n$ 固有状態
+\begin{align*}
+  \Psi(\xi,0)=\phi_n(\xi)
+\end{align*}
+である場合を考える。初期状態を固有関数で展開すると、
+\begin{align*}
+  \Psi(\xi,0)
+  =\sum_{m=0}^{\infty}C_m(0)\phi_m(\xi)
+\end{align*}
+である。両辺に $\phi_m(\xi)$ を掛けて積分し、直交性を用いると、
+\begin{align*}
+  C_m(0)
+  &=\int_{-\infty}^{\infty}d\xi\,\phi_m(\xi)\phi_n(\xi) \\
+  &=\delta_{mn}
+\end{align*}
+を得る。したがって、(3)で求めた一般解において $m=n$ の項のみが残る：
+\begin{align*}
+  \Psi(\xi,\tau)
+  =e^{-i(n+1/2)\tau}\phi_n(\xi)。
+\end{align*}
+
+この時間発展では、波動関数全体に空間座標 $\xi$ に依存しない位相因子が掛かるだけである。したがって、確率密度は
+\begin{align*}
+  |\Psi(\xi,\tau)|^2
+  &=\left|e^{-i(n+1/2)\tau}\right|^2|\phi_n(\xi)|^2 \\
+  &=|\phi_n(\xi)|^2
+\end{align*}
+となり、時間に依存しない。以上より、調和振動子のエネルギー固有状態は定常状態であることが示された。
+
+\subsection*{(5)}
+
+初期状態が基底状態と第1励起状態の重ね合わせ
+\begin{align*}
+  \Psi(\xi,0)=a_0\phi_0(\xi)+a_1\phi_1(\xi)
+\end{align*}
+である場合を考える。ここで、初期状態が規格化されているならば、直交性より
+\begin{align*}
+  |a_0|^2+|a_1|^2=1
+\end{align*}
+が成り立つ。
+
+初期時刻における展開係数は
+\begin{align*}
+  C_0(0)=a_0,\qquad C_1(0)=a_1,\qquad C_n(0)=0\quad(n\geq2)
+\end{align*}
+である。したがって、各成分に(3)で求めた位相因子を掛けることにより、時刻 $\tau$ における波動関数は
+\begin{align*}
+  \Psi(\xi,\tau)
+  =a_0e^{-i\tau/2}\phi_0(\xi)
+   +a_1e^{-3i\tau/2}\phi_1(\xi)
+\end{align*}
+となる。全体位相 $e^{-i\tau/2}$ をくくり出せば、
+\begin{align*}
+  \Psi(\xi,\tau)
+  =e^{-i\tau/2}
+   \left\{
+     a_0\phi_0(\xi)+a_1e^{-i\tau}\phi_1(\xi)
+   \right\}
+\end{align*}
+と書ける。全体位相は物理量に影響しないが、2つの成分の相対位相 $e^{-i\tau}$ は時間とともに変化する。
+
+実際に確率密度を求める。固有関数 $\phi_0(\xi)$、$\phi_1(\xi)$ は実関数であるため、
+\begin{align*}
+  |\Psi(\xi,\tau)|^2
+  &=|a_0|^2\phi_0(\xi)^2+|a_1|^2\phi_1(\xi)^2
+    +a_0^*a_1e^{-i\tau}\phi_0(\xi)\phi_1(\xi)
+    +a_0a_1^*e^{i\tau}\phi_0(\xi)\phi_1(\xi) \\
+  &=|a_0|^2\phi_0(\xi)^2+|a_1|^2\phi_1(\xi)^2
+    +2\operatorname{Re}\left(a_0^*a_1e^{-i\tau}\right)\phi_0(\xi)\phi_1(\xi)。
+\end{align*}
+第3項は2つの固有状態の干渉項であり、相対位相の時間変化により振動する。したがって、一般には確率密度も時間に依存する。
+
+以上より、基底状態と第1励起状態の重ね合わせでは、それぞれの固有状態が異なる位相因子を得るため、両者の相対位相が時間とともに変化することが示された。
+
+\subsection*{(6)}
+
+(4)の固有状態と(5)の重ね合わせ状態について、波動関数および物理量の時間発展の違いを考える。
+
+まず、(4)の固有状態では、
+\begin{align*}
+  \Psi(\xi,\tau)=e^{-i(n+1/2)\tau}\phi_n(\xi)
+\end{align*}
+である。時間依存性は波動関数全体に掛かる位相因子だけであり、任意の時間において
+\begin{align*}
+  |\Psi(\xi,\tau)|^2=|\phi_n(\xi)|^2
+\end{align*}
+が成り立つ。さらに、時間に陽に依存しない演算子 $\hat A$ の期待値は
+\begin{align*}
+  \langle\hat A\rangle_\tau
+  &=\int_{-\infty}^{\infty}d\xi\,
+    \Psi^*(\xi,\tau)\hat A\Psi(\xi,\tau) \\
+  &=\int_{-\infty}^{\infty}d\xi\,
+    e^{i(n+1/2)\tau}\phi_n(\xi)
+    \hat A\left\{e^{-i(n+1/2)\tau}\phi_n(\xi)\right\} \\
+  &=\int_{-\infty}^{\infty}d\xi\,
+    \phi_n(\xi)\hat A\phi_n(\xi)
+\end{align*}
+となる。ここでは、位相因子が $\xi$ に依存しないため、演算子の作用を受けずに打ち消し合う。したがって、時間に陽に依存しない物理量の期待値は時間変化しない。
+
+次に、(5)の重ね合わせ状態では、
+\begin{align*}
+  \Psi(\xi,\tau)
+  =a_0e^{-i\tau/2}\phi_0(\xi)+a_1e^{-3i\tau/2}\phi_1(\xi)
+\end{align*}
+である。基底状態と第1励起状態は異なるエネルギーをもつため、それぞれの位相は異なる速さで変化する。したがって、相対位相 $e^{-i\tau}$ が時間に依存し、異なる固有状態間の干渉項を含む物理量は時間変化する。
+
+ただし、すべての物理量が時間変化するわけではない。例えば、エネルギーの期待値は
+\begin{align*}
+  \langle\hat{\mathcal{H}}\rangle_\tau
+  &=\frac{1}{2}|a_0|^2+\frac{3}{2}|a_1|^2
+\end{align*}
+であり、時間に依存しない。これは、ハミルトニアンが異なるエネルギー固有状態を混ぜず、直交性によって交差項が消えるためである。
+
+一方、位置の期待値は時間変化する。無次元位置 $\xi$ の期待値は
+\begin{align*}
+  \langle\xi\rangle_\tau
+  &=\int_{-\infty}^{\infty}d\xi\,
+    \Psi^*(\xi,\tau)\xi\Psi(\xi,\tau)。
+\end{align*}
+$\phi_0(\xi)$ は偶関数、$\phi_1(\xi)$ は奇関数であるため、
+\begin{align*}
+  \int_{-\infty}^{\infty}d\xi\,\phi_0(\xi)\xi\phi_0(\xi)
+  =\int_{-\infty}^{\infty}d\xi\,\phi_1(\xi)\xi\phi_1(\xi)=0
+\end{align*}
+である。また、調和振動子の固有関数の性質より、
+\begin{align*}
+  \int_{-\infty}^{\infty}d\xi\,\phi_0(\xi)\xi\phi_1(\xi)
+  =\frac{1}{\sqrt{2}}
+\end{align*}
+が成り立つ。したがって、
+\begin{align*}
+  \langle\xi\rangle_\tau
+  &=\frac{1}{\sqrt{2}}
+    \left(a_0^*a_1e^{-i\tau}+a_0a_1^*e^{i\tau}\right) \\
+  &=\sqrt{2}\operatorname{Re}\left(a_0^*a_1e^{-i\tau}\right)。
+\end{align*}
+ここで、
+\begin{align*}
+  a_0^*a_1=|a_0||a_1|e^{i\theta}
+\end{align*}
+とおけば、
+\begin{align*}
+  \langle\xi\rangle_\tau
+  =\sqrt{2}|a_0||a_1|\cos(\tau-\theta)
+\end{align*}
+となる。もとの座標 $x=a_{\mathrm{h}}\xi$ と時間 $\tau=\omega t$ に戻すと、
+\begin{align*}
+  \langle x\rangle_t
+  =\sqrt{2}a_{\mathrm{h}}|a_0||a_1|\cos(\omega t-\theta)
+\end{align*}
+である。したがって、位置の期待値は古典的な調和振動子と同じ角振動数 $\omega$ で振動する。
+
+以上より、単一のエネルギー固有状態では時間発展によって全体位相のみが変化するため、時間に陽に依存しない物理量の期待値は一定である。一方、異なるエネルギー固有状態の重ね合わせでは相対位相が時間変化するため、位置や確率密度などの干渉項を含む物理量は時間変化する。ただし、エネルギーのようにハミルトニアンと可換な物理量の期待値は、重ね合わせ状態であっても時間変化しない。
+
+\end{document}

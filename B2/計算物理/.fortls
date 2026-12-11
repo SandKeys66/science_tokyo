@@ -1,0 +1,5 @@
+{
+  "source_dirs": ["src", "include"],
+  "excl_paths": ["build"],
+  "lowercase_intrinsics": true
+}
